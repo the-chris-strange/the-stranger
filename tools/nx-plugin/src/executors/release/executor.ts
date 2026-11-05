@@ -12,9 +12,7 @@ const runExecutor: PromiseExecutor<ReleaseExecutorSchema> = async options => {
     const { projectsVersionData, releaseGraph } = await releaseVersion(options)
 
     if (options.dryRun) {
-      logger.warn(
-        'The dry run made no changes and did not request an npm one-time password.',
-      )
+      logger.warn('DRY RUN: no changes were applied')
       return { success: true }
     }
 

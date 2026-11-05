@@ -1,10 +1,5 @@
 {
   "executors": {
-    "build-package": {
-      "description": "Build a package with TypeScript and finalize its project-local distribution metadata",
-      "implementation": "./src/executors/build-package/executor",
-      "schema": "./src/executors/build-package/schema.json"
-    },
     "release": {
       "description": "Version and publish workspace packages with Nx Release",
       "implementation": "./src/executors/release/executor",

@@ -15,7 +15,9 @@ import type { ConfigOptions } from './options.js'
 import { languageOptions } from './configs/language-options.js'
 import { reactRules } from './rulesets/react.js'
 
-export function configureReact({ react }: ConfigOptions['source']) {
+export function configureReact({
+  react,
+}: ConfigOptions['source']): ConfigWithExtends[] {
   if (!Object.values(react).includes(true)) {
     return []
   }

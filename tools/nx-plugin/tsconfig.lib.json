@@ -3,7 +3,7 @@
   "compilerOptions": {
     "declaration": true,
     "outDir": "./dist",
-    "rootDir": "./src",
+    "rootDir": ".",
     "tsBuildInfoFile": "./dist/tsconfig.lib.tsbuildinfo",
     "types": ["node"]
   },

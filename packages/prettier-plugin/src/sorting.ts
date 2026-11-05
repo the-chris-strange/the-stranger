@@ -114,15 +114,11 @@ export function createSortingPlugin(rules: SortOptions = {}): Plugin {
     ...parser,
     preprocess(text, format) {
       // Conservatively preserve documents with explicit ignore directives.
-      if (
-        format.orderedSort === false ||
+      return format.orderedSort === false ||
         /^[ \t]*#\s*prettier-ignore\b/m.test(text) ||
         /<!--\s*prettier-ignore\b/.test(text)
-      ) {
-        return text
-      }
-
-      return sort(text, sortingOptions(format))
+        ? text
+        : sort(text, sortingOptions(format))
     },
   })
 

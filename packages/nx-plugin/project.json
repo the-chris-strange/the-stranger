@@ -6,9 +6,51 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@the-stranger/nx-plugin-internal:build-package"
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "assets": [
+          "packages/nx-plugin/*.md",
+          {
+            "glob": "**/*.md",
+            "input": "./packages/nx-plugin/docs",
+            "output": "./docs"
+          },
+          {
+            "glob": "**/!(*.ts)",
+            "ignore": ["**/__snapshots__/**"],
+            "input": "./packages/nx-plugin/src",
+            "output": "./src"
+          },
+          {
+            "glob": "**/*.d.ts",
+            "input": "./packages/nx-plugin/src",
+            "output": "./src"
+          },
+          {
+            "glob": "generators.json",
+            "input": "./packages/nx-plugin",
+            "output": "."
+          },
+          {
+            "glob": "executors.json",
+            "input": "./packages/nx-plugin",
+            "output": "."
+          },
+          {
+            "glob": "package.json",
+            "input": "./packages/nx-plugin",
+            "output": "."
+          }
+        ],
+        "main": "packages/nx-plugin/src/index.ts",
+        "outputPath": "packages/nx-plugin/dist",
+        "rootDir": "packages/nx-plugin",
+        "tsConfig": "packages/nx-plugin/tsconfig.lib.json"
+      }
     },
     "prepare-publish": {},
+    "typecheck": {},
     "watch-tests": {}
   }
 }

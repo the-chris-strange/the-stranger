@@ -88,11 +88,9 @@ export function resolveArrayValueOptions(
 }
 
 export function resolveCandidateKeys(resolved: ResolvedArrayValueOptions): string[] {
-  if (resolved.key) {
-    return [resolved.key, ...resolved.keys.filter(k => k !== resolved.key)]
-  }
-
-  return resolved.keys
+  return resolved.key
+    ? [resolved.key, ...resolved.keys.filter(k => k !== resolved.key)]
+    : resolved.keys
 }
 
 export function resolveObjectKeyOptions(
@@ -229,9 +227,9 @@ export function sortObjectItems<T>(
     const nameB = key(b)
     const rankA = rankByKey.get(nameA)
     const rankB = rankByKey.get(nameB)
-    if (rankA !== undefined || rankB !== undefined)
-      return (rankA ?? Infinity) - (rankB ?? Infinity)
-    return fallback(nameA, nameB)
+    return rankA === undefined && rankB === undefined
+      ? fallback(nameA, nameB)
+      : (rankA ?? Infinity) - (rankB ?? Infinity)
   }
   if (resolved.preserveUnknownKeys && resolved.namedOrder) {
     const result = [...items]
@@ -286,7 +284,7 @@ export function stableStringify(value: unknown, sortKeys: boolean): string {
       result = input.map((entry: unknown) => normalize(entry))
     } else {
       const keys = Object.keys(input)
-      // eslint-disable-next-line unicorn/require-array-sort-compare -- Use canonical UTF-16 property ordering.
+
       if (sortKeys) keys.sort()
       result = Object.fromEntries(
         keys.map(key => [key, normalize((input as Record<string, unknown>)[key])]),
@@ -359,11 +357,11 @@ function sortObject(
     sortNode(v, [...path, k], options),
   ])
 
-  if (entries.length < resolved.minKeys) {
-    return Object.fromEntries(recursed)
-  }
-
-  return Object.fromEntries(sortObjectItems(recursed, resolved, ([name]) => name))
+  return Object.fromEntries(
+    entries.length < resolved.minKeys
+      ? recursed
+      : sortObjectItems(recursed, resolved, ([name]) => name),
+  )
 }
 
 interface ArrayItemAdapter<T> {

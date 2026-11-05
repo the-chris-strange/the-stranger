@@ -9,41 +9,27 @@ Private Nx generators and executors used to maintain this workspace. This packag
 Generate the repository's default root ESLint configuration:
 
 ```shell
-yarn nx generate @the-stranger/nx-plugin-internal:eslint-config --project=
+pnpm nx generate @the-stranger/nx-plugin-internal:eslint-config --project=
 ```
 
 Pass a project name to generate `eslint.config.mjs` in that project's root. By default, it extends the workspace root config; `--extend` selects another base config.
 
 ```shell
-yarn nx generate @the-stranger/nx-plugin-internal:eslint-config --project=eslint-utils
+pnpm nx generate @the-stranger/nx-plugin-internal:eslint-config --project=eslint-utils
 ```
 
 For root generation, `configureOptions` overrides the default `configure()` options and `additionalConfigs` appends JavaScript expressions to that call. Use `force` to overwrite an existing config and `dryRun` to preview changes.
 
 ## Executors
 
-Executors are configured as targets in `project.json` or as shared defaults in `nx.json` and run with `yarn nx run <project>:<target>`.
-
-### Build package
-
-`build-package` delegates TypeScript compilation to `@nx/js:tsc`, then finalizes the generated package metadata so paths resolve relative to the project-local `dist` directory. `main`, `outputPath`, and `tsConfig` are required; it also supports the `@nx/js:tsc` asset, transformer, watch, clean, `rootDir`, and `generatePackageJson` options.
-
-```json
-{
-  "build": {
-    "executor": "@the-stranger/nx-plugin-internal:build-package"
-  }
-}
-```
-
-This workspace supplies the common build options through `targetDefaults` in `nx.json`.
+Executors are configured as targets in `project.json` or as shared defaults in `nx.json` and run with `pnpm nx run <project>:<target>`.
 
 ### Release
 
 `release` versions packages with Nx Release and publishes only when a new version is resolved. A real publish obtains the six-digit npm one-time password from the 1Password CLI item named `NPM`. A dry run changes nothing, does not request an OTP, and does not publish.
 
 ```shell
-yarn nx run root:release --specifier=patch --dryRun
+pnpm nx run root:release --specifier=patch --dryRun
 ```
 
 Options are `specifier`, `preid`, `firstRelease`, `groups`, `projects`, `verbose`, and `dryRun`. `groups` and `projects` are mutually exclusive.
@@ -55,7 +41,7 @@ Options are `specifier`, `preid`, `firstRelease`, `groups`, `projects`, `verbose
 Set `stage` to copy the publish manifest, README, Markdown documentation, workspace license, and runtime `dist` files into a clean destination before resolving dependencies. Staging requires an explicit `destination`. The workspace uses this executor through the shared `prepare-publish` target:
 
 ```shell
-yarn nx run eslint-utils:prepare-publish
+pnpm nx run eslint-utils:prepare-publish
 ```
 
 ### Write file header
@@ -79,6 +65,6 @@ yarn nx run eslint-utils:prepare-publish
 Build and test this project through Nx:
 
 ```shell
-yarn nx build nx-plugin-internal
-yarn nx test nx-plugin-internal
+pnpm nx build nx-plugin-internal
+pnpm nx test nx-plugin-internal
 ```

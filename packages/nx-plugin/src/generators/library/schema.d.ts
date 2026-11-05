@@ -1,10 +1,8 @@
-import type { LibraryGeneratorSchema } from '@nx/js/internal'
-
 import type { GeneratorSchema } from '../../lib/generator-schema'
 import type { ViteConfigSchema } from '../vite-config/schema'
 import type { VitestConfigSchema } from '../vitest-config/schema'
 
-export interface LibrarySchema extends ExternalSchema, GeneratorSchema {
+export interface LibrarySchema extends GeneratorSchema, NxLibOptions, ViteOptions {
   /**
    * The name of the new library.
    */
@@ -27,9 +25,12 @@ export interface LibrarySchema extends ExternalSchema, GeneratorSchema {
   skipEslint?: boolean
 }
 
-type ExternalSchema = Pick<
-  LibraryGeneratorSchema,
-  'bundler' | 'testEnvironment' | 'unitTestRunner'
-> &
-  Pick<ViteConfigSchema, 'react' | 'rollupExternals' | 'swc'> &
+// Keep public options independent of version-specific Nx internal entrypoints.
+interface NxLibOptions {
+  bundler?: 'esbuild' | 'none' | 'rollup' | 'swc' | 'tsc' | 'vite'
+  testEnvironment?: 'jsdom' | 'node'
+  unitTestRunner?: 'jest' | 'none' | 'vitest'
+}
+
+type ViteOptions = Pick<ViteConfigSchema, 'react' | 'rollupExternals' | 'swc'> &
   Pick<VitestConfigSchema, 'globals'>

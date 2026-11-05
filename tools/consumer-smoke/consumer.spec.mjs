@@ -41,8 +41,8 @@ it('loads Ordered and compiled Nx generators from CommonJS', async () => {
     require('@the-stranger/ordered')
     require('@the-stranger/ordered/package-json')
     require('@the-stranger/nx-plugin/generators')
-    require('./packages/nx-plugin/dist/generators/library/generator.js')
-    require('./tools/nx-plugin/dist/executors/workspace-dependencies/executor.js')
+    require('./packages/nx-plugin/dist/src/generators/library/generator.js')
+    require('./tools/nx-plugin/dist/src/executors/workspace-dependencies/executor.js')
   `,
     root,
     'commonjs',

@@ -6,12 +6,13 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@the-stranger/nx-plugin-internal:build-package"
+      "executor": "@nx/js:tsc"
     },
     "prepare-publish": {},
     "test": {
       "dependsOn": ["build", "^build"]
     },
+    "typecheck": {},
     "watch-tests": {}
   }
 }

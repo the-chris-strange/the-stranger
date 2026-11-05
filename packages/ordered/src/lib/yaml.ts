@@ -102,17 +102,16 @@ function pairKey(pair: Pair): boolean | number | string | null {
   if (k === null || k === undefined) return null
   if (isScalar(k)) {
     const v = (k as { value: unknown }).value
-    if (
-      typeof v === 'string' ||
+    return typeof v === 'string' ||
       typeof v === 'number' ||
       typeof v === 'boolean' ||
       v === null
-    )
-      return v
-    return JSON.stringify(v)
+      ? v
+      : JSON.stringify(v)
   }
-  if (typeof k === 'string' || typeof k === 'number' || typeof k === 'boolean') return k
-  return JSON.stringify(k)
+  return typeof k === 'string' || typeof k === 'number' || typeof k === 'boolean'
+    ? k
+    : JSON.stringify(k)
 }
 
 function pickFirstPresentMapKey(map: YAMLMap, keys: string[], doc: Document): unknown {

@@ -11,9 +11,9 @@ import {
 
 import type { WorkspaceDependenciesSchema } from './schema'
 
-import { finalizePublishManifest } from '../build-package/package-metadata'
 import { getWorkspaceDependencies } from './get-workspace-dependencies'
 import { findPackageJson, readPackageJson, writePackageJson } from './package-json'
+import { finalizePublishManifest } from './publish-metadata'
 
 const runExecutor: PromiseExecutor<WorkspaceDependenciesSchema> = async (
   options,

@@ -1,6 +1,6 @@
 # @the-stranger/yarn-config
 
-A small package to assist with yarn constraints configuration.
+A small package to assist with pnpm constraints configuration.
 
 Use `defineConstraints` for each workspace in your Yarn constraint callback:
 

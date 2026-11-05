@@ -51,13 +51,13 @@ export function makeValueComparator(opts: ComparatorOptions): Comparator<unknown
       return direction * (lhs ? 1 : -1)
     }
 
-    if (typeof lhs === 'string' && typeof rhs === 'string') {
-      return compareStrings(lhs, rhs)
-    }
-
-    return 0
+    return typeof lhs === 'string' && typeof rhs === 'string'
+      ? compareStrings(lhs, rhs)
+      : 0
   }
 }
+
+export type Comparator<T> = (lhs: T, rhs: T) => number
 
 export interface ComparatorOptions {
   /**
@@ -91,5 +91,3 @@ function rankOf(v: unknown): number {
 function sortDirection(direction?: ComparatorOptions['direction']) {
   return direction === 'desc' ? -1 : 1
 }
-
-type Comparator<T> = (lhs: T, rhs: T) => number

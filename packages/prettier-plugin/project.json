@@ -6,7 +6,7 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@the-stranger/nx-plugin-internal:build-package"
+      "executor": "@nx/js:tsc"
     },
     "prepare-publish": {},
     "test": {
@@ -24,6 +24,7 @@
         { "env": "GITHUB_ACTIONS" }
       ]
     },
+    "typecheck": {},
     "watch-tests": {}
   }
 }

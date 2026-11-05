@@ -11,7 +11,7 @@ import {
   yarnrcYamlSortConfig,
 } from './configs/yaml/index.js'
 
-export function configureYaml({ yaml }: ConfigOptions) {
+export function configureYaml({ yaml }: ConfigOptions): ConfigWithExtends[] {
   const configs = [
     ['cspellConfig', cspellYamlSortConfig],
     ['dependabotConfig', dependabotYamlSortConfig],

@@ -118,11 +118,13 @@ function registerSyncGenerator(tree: Tree, projectRoot: string) {
     return
   }
 
-  if (nxJson) {
-    nxJson.sync ??= {}
-    nxJson.sync.globalGenerators = [...globalGenerators, syncGenerator]
-    updateNxJson(tree, nxJson)
+  if (!nxJson) {
+    return
   }
+
+  nxJson.sync ??= {}
+  nxJson.sync.globalGenerators = [...globalGenerators, syncGenerator]
+  updateNxJson(tree, nxJson)
 }
 
 export default vitestConfigGenerator

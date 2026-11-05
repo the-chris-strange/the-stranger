@@ -10,56 +10,60 @@
   "type": "commonjs",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
     },
     "./generators": {
-      "types": "./dist/generators.d.ts",
-      "default": "./dist/generators.js"
+      "types": "./dist/src/generators.d.ts",
+      "default": "./dist/src/generators.js"
     },
     "./testing": {
-      "types": "./dist/test/index.d.ts",
-      "default": "./dist/test/index.js"
+      "types": "./dist/src/test/index.d.ts",
+      "default": "./dist/src/test/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
   "files": [
     "dist",
     "docs",
     "!*.tsbuildinfo"
   ],
   "dependencies": {
-    "@the-stranger/ordered": "workspace:^",
+    "@the-stranger/ordered": "workspace:*",
     "get-tsconfig": "^4.14.3",
     "tslib": "^2.8.1",
     "type-fest": "^5.10.0"
   },
   "devDependencies": {
-    "@nx/devkit": "23.1.2",
-    "@nx/js": "23.1.2",
-    "@nx/plugin": "23.1.2",
+    "@nx/devkit": "24.0.3",
+    "@nx/js": "24.0.3",
+    "@nx/plugin": "24.0.3",
+    "@swc-node/register": "1.12.1",
+    "@swc/cli": "0.8.1",
+    "@swc/core": "1.16.2",
+    "@swc/helpers": "0.5.23",
     "@types/node": "^24.13.5",
-    "@vitest/coverage-v8": "4.1.11",
-    "eslint": "^10.10.0",
+    "@vitest/coverage-v8": "5.0.5",
+    "eslint": "^10.14.0",
     "jest": "^30.5.1",
     "jsonc-eslint-parser": "^3.3.0",
-    "nx": "23.1.2",
+    "nx": "24.0.3",
     "typescript": "6.0.3",
-    "vite": "7.3.6",
-    "vitest": "4.1.11"
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
   },
   "peerDependencies": {
-    "@nx/devkit": ">=21 <24",
-    "@nx/js": ">=21 <24",
+    "@nx/devkit": ">=23 <25",
+    "@nx/js": ">=23 <25",
     "jest": ">=29 <31",
-    "nx": ">=21 <24",
-    "vite": "^7",
-    "vitest": "^4"
+    "nx": ">=23 <25",
+    "vite": "^8",
+    "vitest": "^5"
   },
   "engines": {
-    "node": "^24"
+    "node": "^24.16.0 || ^26.3.0"
   },
   "executors": "./executors.json",
   "generators": "./generators.json"

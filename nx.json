@@ -22,7 +22,13 @@
       "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
       "!{projectRoot}/tsconfig.spec.json"
     ],
-    "production": ["default", "noEslintConfigs", "noTestFiles"],
+    "production": [
+      "default",
+      "noEslintConfigs",
+      "noTestFiles",
+      "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
+      "!{projectRoot}/tsconfig.spec.json"
+    ],
     "productionCode": ["production", "!{projectRoot}/**/*.md", "!{projectRoot}/**/*.json"],
     "sharedGlobals": []
   },
@@ -30,19 +36,13 @@
   "parallel": 7,
   "plugins": [
     {
-      "plugin": "@nx/eslint/plugin",
-      "options": {
-        "targetName": "lint"
-      }
-    },
-    {
       "plugin": "@nx/js/typescript",
       "options": {
         "build": {
-          "buildDepsName": "build-deps",
+          "buildDepsName": "tsc:build-deps",
           "configName": "tsconfig.lib.json",
-          "targetName": "build",
-          "watchDepsName": "watch-deps"
+          "targetName": "tsc:build",
+          "watchDepsName": "tsc:watch-deps"
         },
         "typecheck": {
           "targetName": "typecheck"
@@ -50,9 +50,17 @@
       }
     },
     {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "lint"
+      }
+    },
+    {
       "plugin": "@nx/vitest",
       "options": {
-        "testTargetName": "test"
+        "ciTargetName": "test-ci",
+        "testMode": "watch",
+        "testTargetName": "vitest:test"
       }
     }
   ],
@@ -88,10 +96,10 @@
     "disabledTaskSyncGenerators": ["@nx/js:typescript-sync"]
   },
   "targetDefaults": {
-    "@the-stranger/nx-plugin-internal:build-package": {
+    "@nx/js:tsc": {
       "cache": true,
       "dependsOn": ["^build"],
-      "inputs": ["default", "^production"],
+      "inputs": ["production", "^production", { "externalDependencies": ["typescript"] }],
       "outputs": ["{options.outputPath}"],
       "options": {
         "assets": [
@@ -105,14 +113,9 @@
             "glob": "**/*.d.ts",
             "input": "{projectRoot}/src",
             "output": "."
-          },
-          {
-            "glob": "{executors,generators}.json",
-            "input": "{projectRoot}",
-            "output": "."
           }
         ],
-        "generatePackageJson": true,
+        "generatePackageJson": false,
         "main": "{projectRoot}/src/index.ts",
         "outputPath": "{projectRoot}/dist",
         "rootDir": "{projectRoot}/src",
@@ -125,9 +128,7 @@
         "default",
         "eslintConfigs",
         "{workspaceRoot}/tools/eslint-rules/**/*",
-        {
-          "externalDependencies": ["eslint"]
-        }
+        { "externalDependencies": ["eslint"] }
       ],
       "options": {
         "cwd": "{projectRoot}"
@@ -166,15 +167,9 @@
         "default",
         "noEslintConfigs",
         "^productionCode",
-        {
-          "externalDependencies": ["vitest"]
-        },
-        {
-          "env": "CI"
-        },
-        {
-          "env": "GITHUB_ACTIONS"
-        }
+        { "externalDependencies": ["vitest"] },
+        { "env": "CI" },
+        { "env": "GITHUB_ACTIONS" }
       ],
       "outputs": [
         "{workspaceRoot}/coverage/{projectRoot}",
@@ -189,9 +184,19 @@
         }
       }
     },
+    "typecheck": {
+      "cache": true,
+      "dependsOn": ["build", "^typecheck"],
+      "executor": "nx:run-commands",
+      "inputs": ["default", "^production", { "externalDependencies": ["typescript"] }],
+      "options": {
+        "command": "tsc --build --emitDeclarationOnly",
+        "cwd": "{projectRoot}"
+      }
+    },
     "watch-tests": {
       "cache": false,
-      "executor": "@nx/vitest:test",
+      "dependsOn": ["^build"],
       "options": {
         "cwd": "{projectRoot}",
         "watch": true

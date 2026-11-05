@@ -162,6 +162,17 @@ describe('inter-project dependency resolver executor', () => {
     await mkdir(join(projectADir, 'docs', 'guides'), { recursive: true })
     await writeFile(join(projectADir, 'dist/index.js'), 'export default true\n')
     await writeFile(join(projectADir, 'dist/package.json'), '{}\n')
+    await writeFile(
+      join(projectADir, 'dist/generators.json'),
+      JSON.stringify({
+        generators: {
+          example: {
+            factory: './src/generators/example',
+            schema: './src/generators/schema.json',
+          },
+        },
+      }),
+    )
     await writeFile(join(projectADir, 'README.md'), '# Project A\n')
     await writeFile(join(projectADir, 'docs/guides/usage.md'), '# Usage\n')
     await writeFile(join(projectADir, 'docs/internal.txt'), 'not public\n')
@@ -198,6 +209,16 @@ describe('inter-project dependency resolver executor', () => {
     await expect(
       readFile(join(stagedPackage, 'docs/internal.txt'), 'utf8'),
     ).rejects.toThrow()
+    expect(
+      JSON.parse(await readFile(join(stagedPackage, 'dist/generators.json'), 'utf8')),
+    ).toStrictEqual({
+      generators: {
+        example: {
+          factory: './src/generators/example',
+          schema: './src/generators/schema.json',
+        },
+      },
+    })
     const stagedManifest = await readPackageJson(stagedPackage)
     expect(stagedManifest.dependencies?.[projectNames.b]).toBe('^1.0.0')
     expect(stagedManifest.executors).toBe('./dist/executors.json')

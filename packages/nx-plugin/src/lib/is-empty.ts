@@ -29,9 +29,7 @@ export function isEmpty(value: unknown, depth = 3e3): boolean {
     iterator = Object.values(value)
   }
 
-  if (iterator !== undefined) {
-    return [...iterator].every(e => isEmpty(e, depth - 1))
-  }
-
-  return false
+  return iterator === undefined
+    ? false
+    : [...iterator].every(e => isEmpty(e, depth - 1))
 }

@@ -3,8 +3,6 @@
   "name": "root",
   "targets": {
     "constraints": {
-      "cache": true,
-      "dependsOn": ["yarn-config:build"],
       "executor": "nx:run-commands",
       "inputs": [
         "{workspaceRoot}/package.json",
@@ -15,13 +13,18 @@
       ],
       "outputs": ["{workspaceRoot}/package.json", "{workspaceRoot}/packages/*/package.json"],
       "options": {
-        "color": true,
-        "command": "yarn constraints"
+        "command": "node tools/constraints/constraints.mjs"
       },
       "configurations": {
         "fix": {
-          "command": "yarn constraints --fix"
+          "command": "node tools/constraints/constraints.mjs --fix"
         }
+      }
+    },
+    "constraints-test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --test tools/constraints/constraints.test.mjs"
       }
     },
     "cruise-deps": {
@@ -30,7 +33,7 @@
       "inputs": [
         "{workspaceRoot}/.dependency-cruiser.cjs",
         "{workspaceRoot}/package.json",
-        "{workspaceRoot}/yarn.lock",
+        "{workspaceRoot}/pnpm-lock.yaml",
         "{workspaceRoot}/packages/*/package.json",
         {
           "externalDependencies": ["dependency-cruiser"]
@@ -53,17 +56,16 @@
         "!{workspaceRoot}/.gitattributes",
         "!{workspaceRoot}/.prettierignore",
         "!{workspaceRoot}/.vscode/mcp.json",
-        "!{workspaceRoot}/.yarnrc.yml",
         "!{workspaceRoot}/packages/**/*",
         "!{workspaceRoot}/**/LICENSE",
-        "!{workspaceRoot}/yarn.lock",
+        "!{workspaceRoot}/pnpm-lock.yaml",
         {
           "externalDependencies": ["eslint"]
         }
       ],
       "options": {
         "command": "eslint .",
-        "ignore-pattern": "{packages,tools}/**/*"
+        "ignore-pattern": "{packages,tools/nx-plugin}/**/*"
       }
     },
     "local-registry": {

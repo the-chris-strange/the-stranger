@@ -4,9 +4,11 @@ import {
   getFilePatterns,
   namer,
 } from '@the-stranger/eslint-utils'
-import globals from 'globals'
+import * as globalsModule from 'globals'
 
 import type { ConfigOptions } from './options.js'
+
+const globals = globalsModule.default ?? globalsModule
 
 export function configureJs({ js }: ConfigOptions['source']): ConfigWithExtends[] {
   if (!Object.values(js).includes(true)) {

@@ -14,13 +14,15 @@ Favor clear public APIs, predictable generated output, and reusable solutions ov
 
 ## Working Agreements
 
-- This workspace uses Yarn 4 and Node.js 24. Prefix Nx commands with `yarn`, for example `yarn nx show projects`.
-- Keep changes scoped to the affected project unless the behavior is intentionally shared.
-- Treat exported APIs, generator schemas, generated files, and package documentation as public contracts.
-- Validate the affected project through its Nx targets first.
-- For cross-project or workspace-wide changes, run `yarn ci`.
-- Update tests and documentation when public behavior changes.
-- Do not edit content between the Nx-managed configuration markers manually.
+- Use TypeScript 6 for builds, typechecks, Nx, and ESLint compiler APIs.
+- Supported Nx peers are `>=23 <25`; ESLint 10, Vite 8 and Vitest 5 are the supported toolchain majors.
+- Install tools with `mise install`; run commands with an activated mise shell or `mise exec --`.
+- `mise.toml` enables `idiomatic_version_file_enable_tools = ["node", "pnpm"]`.
+- Pin pnpm in root `package.json#packageManager` and development Node in `devEngines.runtime`; do not duplicate pins in mise.toml.
+- Published Node compatibility is `^24.16.0 || ^26.3.0`; keep Node 24 types and validate both majors.
+- Use `pnpm nx` for tasks and `pnpm constraints` for manifest checks.
+- Internal dependencies use `workspace:*`; rely on pnpm packaging to resolve versions.
+- Preserve public Yarn utilities. Obtain approval before optional dependency upgrades.
 
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
