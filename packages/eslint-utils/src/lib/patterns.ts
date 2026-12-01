@@ -39,6 +39,9 @@ export function getFilePatterns(...patterns: (string | FilePatterns)[]): string[
       case FilePatterns.reactJs: {
         return createRecursivePattern('js', 'jsx')
       }
+      case FilePatterns.reactTest: {
+        return createRecursiveTestPattern('jsx', 'tsx')
+      }
       case FilePatterns.reactTs: {
         return createRecursivePattern('ts', 'tsx')
       }
@@ -108,6 +111,10 @@ export enum FilePatterns {
    * JavaScript and TypeScript React files ('.jsx' and '.tsx').
    */
   react,
+  /**
+   * React test files.
+   */
+  reactTest,
   /**
    * React JavaScript files ('.jsx').
    */
