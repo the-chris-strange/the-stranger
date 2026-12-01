@@ -134,6 +134,8 @@ function createCJSConfig(source: ConfigOptions['source']): ConfigWithExtends {
 
   if (source.unicorn) {
     rules['unicorn/prefer-module'] = 'off'
+    rules['unicorn/prefer-top-level-await'] = 'off'
+    rules['unicorn/prefer-await'] = 'off'
   }
 
   return {
