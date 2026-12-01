@@ -5,7 +5,6 @@
   "sourceRoot": "packages/yarn-config/src",
   "tags": [],
   "targets": {
-    "prepare-publish": {},
     "typecheck": {
       "options": {
         "cwd": "{projectRoot}"

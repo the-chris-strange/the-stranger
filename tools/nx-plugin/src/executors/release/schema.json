@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
-  "description": "Version and publish workspace packages with Nx Release.",
+  "description": "Prepare release versions or publish explicitly selected packages.",
   "properties": {
     "dryRun": {
-      "description": "Preview the resolved versions without changing files, requesting an npm OTP, or publishing.",
+      "description": "Preview version changes or review packed artifacts and registry checks without publishing.",
       "type": "boolean"
     },
     "firstRelease": {
@@ -12,8 +12,14 @@
     },
     "groups": {
       "description": "Release only these release groups.",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "type": "array"
+    },
+    "oidc": {
+      "description": "Use GitHub Actions Trusted Publishing for the publish operation.",
+      "type": "boolean"
     },
     "preid": {
       "description": "Prerelease identifier, such as next or beta.",
@@ -21,8 +27,14 @@
     },
     "projects": {
       "description": "Release only these projects.",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "type": "array"
+    },
+    "publish": {
+      "description": "Publish committed manifest versions for the selected projects.",
+      "type": "boolean"
     },
     "specifier": {
       "description": "Explicit semver version or relative bump, such as patch.",

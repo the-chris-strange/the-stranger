@@ -82,7 +82,7 @@
       "git": {
         "commit": false,
         "stageChanges": false,
-        "tag": true
+        "tag": false
       },
       "manifestRootsToUpdate": ["{projectRoot}"],
       "preserveLocalDependencyProtocols": true,
@@ -128,25 +128,6 @@
     },
     "build": {
       "outputs": ["{projectRoot}/dist"]
-    },
-    "nx-release-publish": {
-      "dependsOn": ["prepare-publish"],
-      "options": {
-        "access": "public",
-        "packageRoot": "{workspaceRoot}/tmp/publish/{projectRoot}"
-      }
-    },
-    "prepare-publish": {
-      "cache": true,
-      "dependsOn": ["nx-plugin-internal:build", "build", "^prepare-publish"],
-      "executor": "@the-stranger/nx-plugin-internal:workspace-dependencies",
-      "inputs": ["default", "{workspaceRoot}/LICENSE"],
-      "outputs": ["{workspaceRoot}/tmp/publish/{projectRoot}"],
-      "options": {
-        "destination": "{workspaceRoot}/tmp/publish/{projectRoot}",
-        "source": "{projectRoot}",
-        "stage": true
-      }
     },
     "test-ci--*/**": {
       "dependsOn": ["^build"]

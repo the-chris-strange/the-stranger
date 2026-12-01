@@ -8,28 +8,11 @@
     "build": {
       "executor": "@nx/js:tsc"
     },
-    "prepare-publish": {
-      "dependsOn": ["nx-plugin-internal:build", "write-directive-header", "^prepare-publish"]
-    },
     "typecheck": {
       "options": {
         "cwd": "{projectRoot}"
       },
       "command": "tsc --build --emitDeclarationOnly"
-    },
-    "write-directive-header": {
-      "cache": true,
-      "dependsOn": ["build", "nx-plugin-internal:build"],
-      "executor": "@the-stranger/nx-plugin-internal:write-file-header",
-      "inputs": ["{projectRoot}/dist/index.d.ts"],
-      "outputs": ["{projectRoot}/dist/index.d.ts"],
-      "options": {
-        "files": ["packages/eslint-config/dist/index.d.ts"],
-        "header": [
-          "// this directive is necessary until an official type declaration becomes available for `eslint-plugin-promise`",
-          "/// <reference path=\"./types.d.ts\" preserve=\"true\" />"
-        ]
-      }
     }
   }
 }

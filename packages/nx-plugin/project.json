@@ -10,7 +10,6 @@
       "outputs": ["{options.outputPath}"],
       "options": {
         "assets": [
-          "packages/nx-plugin/*.md",
           {
             "glob": "**/*.md",
             "input": "./packages/nx-plugin/docs",
@@ -36,11 +35,6 @@
             "glob": "executors.json",
             "input": "./packages/nx-plugin",
             "output": "."
-          },
-          {
-            "glob": "package.json",
-            "input": "./packages/nx-plugin",
-            "output": "."
           }
         ],
         "main": "packages/nx-plugin/src/index.ts",
@@ -49,7 +43,6 @@
         "tsConfig": "packages/nx-plugin/tsconfig.lib.json"
       }
     },
-    "prepare-publish": {},
     "typecheck": {
       "options": {
         "cwd": "{projectRoot}"

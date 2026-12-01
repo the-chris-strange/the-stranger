@@ -26,23 +26,20 @@ Executors are configured as targets in `project.json` or as shared defaults in `
 
 ### Release
 
-`release` versions packages with Nx Release and publishes only when a new version is resolved. A real publish obtains the six-digit npm one-time password from the 1Password CLI item named `NPM`. A dry run changes nothing, does not request an OTP, and does not publish.
+`release` prepares versions through Nx Release. Use `publish` with explicit project names to build, pack,
+and publish committed versions. Local publishing uses the 1Password SDK for npm OTPs. GitHub Actions
+uses OIDC with `oidc`. A dry run previews the selected operation.
 
-```shell
-pnpm nx run root:release --specifier=patch --dryRun
+```sh
+pnpm release --projects=ordered --publish --dryRun
 ```
-
-Options are `specifier`, `preid`, `firstRelease`, `groups`, `projects`, `verbose`, and `dryRun`. `groups` and `projects` are mutually exclusive.
 
 ### Workspace dependencies
 
 `workspace-dependencies` replaces workspace dependency ranges in a destination `package.json` with concrete workspace versions. `resolvedVersionPrefix` can be `^` (the default), `~`, or an empty string. Without `source`, it reads the current project's manifest; without `destination`, it searches the project's build output.
 
-Set `stage` to copy the publish manifest, README, Markdown documentation, workspace license, and runtime `dist` files into a clean destination before resolving dependencies. Staging requires an explicit `destination`. The workspace uses this executor through the shared `prepare-publish` target:
-
-```shell
-pnpm nx run eslint-utils:prepare-publish
-```
+Set `stage` with an explicit `destination` to copy the package manifest, README, Markdown documentation,
+workspace license, and runtime `dist` files before resolving dependencies.
 
 ### Write file header
 

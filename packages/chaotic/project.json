@@ -8,7 +8,6 @@
     "build": {
       "executor": "@nx/js:tsc"
     },
-    "prepare-publish": {},
     "typecheck": {
       "options": {
         "cwd": "{projectRoot}"

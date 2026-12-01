@@ -8,6 +8,10 @@ on:
     branches:
       - dev
       - main
+  workflow_call:
+    secrets:
+      NX_CLOUD_CI:
+        required: false
 
 env:
   NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_CI }}

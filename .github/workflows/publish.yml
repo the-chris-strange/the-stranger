@@ -1,34 +1,45 @@
 name: Publish to NPM
 
 on:
-  pull_request:
-    branches:
-      - main
-    types:
-      - closed
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: Comma-separated Nx public project names (for example,
+          prettier-plugin,nx-plugin)
+        required: true
+        type: string
 
-env:
-  NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_CI }}
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
 
 jobs:
   publish:
-    name: Publish npm packages
-    if: github.event.pull_request.merged == true && github.ref == 'refs/heads/main'
+    needs: verify
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     environment: prod-npm
+    env:
+      NX_NO_CLOUD: "true"
+      RELEASE_PROJECTS: ${{ inputs.projects }}
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: nrwl/nx-set-shas@v4
       - uses: jdx/mise-action@v3
         with:
-          cache: true
+          cache: false
       - run: pnpm install --frozen-lockfile
-      - if: success()
-        run: pnpm build
-      - if: success() && github.ref == 'refs/heads/main'
-        run: pnpm nx release publish --access public
+      - name: Preview selected npm releases
+        run: pnpm release --publish --oidc --dryRun --projects="$RELEASE_PROJECTS"
+      - name: Publish selected npm releases
+        run: pnpm release --publish --oidc --projects="$RELEASE_PROJECTS"
+  verify:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    secrets:
+      NX_CLOUD_CI: ${{ secrets.NX_CLOUD_CI }}
+    uses: ./.github/workflows/ci.yml

@@ -83,24 +83,37 @@
     "smoke-test": {
       "cache": true,
       "dependsOn": [
-        "ordered:build",
-        "nx-plugin:build",
-        "nx-plugin-internal:build",
+        "chaotic:build",
         "eslint-config:build",
-        "eslint-plugin:build"
+        "eslint-plugin:build",
+        "eslint-utils:build",
+        "nx-plugin:build",
+        "ordered:build",
+        "prettier-plugin:build",
+        "yarn-config:build",
+        "nx-plugin-internal:build"
       ],
       "executor": "nx:run-commands",
       "inputs": [
         "default",
-        { "dependentTasksOutputFiles": "**/*", "transitive": true },
-        { "runtime": "node --version" },
-        { "externalDependencies": ["vitest"] }
+        {
+          "dependentTasksOutputFiles": "**/*",
+          "transitive": true
+        },
+        {
+          "runtime": "node --version"
+        },
+        {
+          "externalDependencies": ["vitest"]
+        }
       ],
       "options": {
         "command": "vitest run --config tools/consumer-smoke/smoke.config.mts",
         "cwd": "."
       },
-      "metadata": { "description": "Consumer smoke tests" }
+      "metadata": {
+        "description": "Consumer smoke tests"
+      }
     }
   },
   "includedScripts": []

@@ -65,6 +65,6 @@
   "engines": {
     "node": "^24.16.0 || ^26.3.0"
   },
-  "executors": "./executors.json",
-  "generators": "./generators.json"
+  "executors": "./dist/executors.json",
+  "generators": "./dist/generators.json"
 }

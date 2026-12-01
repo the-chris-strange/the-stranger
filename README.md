@@ -33,15 +33,30 @@ target Vite 8 and Vitest 5.
 
 ## Releasing
 
-Preview the versions selected from conventional commits without changing files or publishing:
+Use Nx Release to preview and prepare versions, then commit the manifest changes. For example:
 
 ```shell
-pnpm release --dry-run
+pnpm release --projects=prettier-plugin --specifier=major --dryRun
+pnpm release --projects=prettier-plugin --specifier=major
 ```
 
-When the preview is correct, run the release. The command versions the packages, gets a fresh npm one-time password from
-the `NPM` item in 1Password, and publishes the changed packages publicly:
+From a clean release commit, preview the tarballs and check their registry status:
 
 ```shell
-pnpm release
+pnpm release --publish --dryRun --projects=ordered,chaotic
 ```
+
+The first Ordered and Chaotic releases use their committed `0.0.1` versions. After CI passes, sign in to GitHub CLI, npm,
+and 1Password Desktop, then set `OP_ACCOUNT_NAME` to your 1Password account name. The SDK uses the npm OTP
+field in your Private vault. Set `OP_NPM_OTP_REFERENCE` if that field has a different secret reference.
+
+```shell
+pnpm release --publish --projects=ordered
+pnpm release --publish --projects=chaotic
+```
+
+Install each published version from npm and tag its release commit as `<project>@<version>`.
+For subsequent hosted releases, configure npm Trusted Publishing for the repository's `publish.yml` and
+`prod-npm` environment. Run the workflow manually from `main` with a comma-separated list of Nx project
+names. The workflow verifies CI and previews the selected artifacts before publishing. A retry skips
+packages with matching published integrity. Prerelease versions publish under the `next` dist-tag.

@@ -5,7 +5,6 @@
   "sourceRoot": "packages/eslint-plugin/src",
   "tags": [],
   "targets": {
-    "prepare-publish": {},
     "typecheck": {
       "options": {
         "cwd": "{projectRoot}"
