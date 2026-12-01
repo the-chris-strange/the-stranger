@@ -1,4 +1,5 @@
 import { createRequire } from 'node:module'
+
 import {
   type ConfigWithExtends,
   FilePatterns,
@@ -12,26 +13,6 @@ import type { Config } from 'eslint/config'
 import type { ConfigOptions } from './options.js'
 
 const require = createRequire(import.meta.url)
-
-function getNxPlugin(): Plugin {
-  try {
-    require.resolve('@nx/eslint-plugin')
-  } catch (error) {
-    if (
-      error &&
-      typeof error === 'object' &&
-      'code' in error &&
-      error.code === 'MODULE_NOT_FOUND'
-    ) {
-      throw new Error('Install @nx/eslint-plugin to enable Nx lint rules.', {
-        cause: error,
-      })
-    }
-    throw error
-  }
-  const plugin = require('@nx/eslint-plugin') as { default?: Plugin } & Plugin
-  return plugin.default ?? plugin
-}
 
 export function configureNx(nx: ConfigOptions['nx']): ConfigWithExtends[] {
   if (!nx || (Array.isArray(nx) && nx.length === 0)) {
@@ -198,6 +179,26 @@ export interface ModuleBoundaryOptions {
    * List of source and target project pairs to ignore when checking circular dependencies.
    */
   ignoredCircularDependencies?: [string, string][]
+}
+
+function getNxPlugin(): Plugin {
+  try {
+    require.resolve('@nx/eslint-plugin')
+  } catch (error) {
+    if (
+      error &&
+      typeof error === 'object' &&
+      'code' in error &&
+      error.code === 'MODULE_NOT_FOUND'
+    ) {
+      throw new Error('Install @nx/eslint-plugin to enable Nx lint rules.', {
+        cause: error,
+      })
+    }
+    throw error
+  }
+  const plugin = require('@nx/eslint-plugin') as Plugin & { default?: Plugin }
+  return plugin.default ?? plugin
 }
 
 interface ModuleBoundariesDepConstraint {
