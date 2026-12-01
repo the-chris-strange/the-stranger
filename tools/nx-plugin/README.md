@@ -66,5 +66,5 @@ Build and test this project through Nx:
 
 ```shell
 pnpm nx build nx-plugin-internal
-pnpm nx test nx-plugin-internal
+pnpm nx run nx-plugin-internal:vitest:test
 ```

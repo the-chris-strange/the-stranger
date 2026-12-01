@@ -33,7 +33,6 @@ jobs:
       - if: matrix.node == 24
         run: mise install node@24 && echo "$(mise where node@24)/bin" >> "$GITHUB_PATH"
       - run: pnpm install --frozen-lockfile
-      - name: lint, test, build, typecheck
-        run: pnpm constraints
+      - run: pnpm constraints
       - run: pnpm nx run root:constraints-test
-      - run: mise check
+      - run: pnpm check

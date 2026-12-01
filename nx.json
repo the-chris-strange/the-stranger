@@ -39,14 +39,12 @@
       "plugin": "@nx/js/typescript",
       "options": {
         "build": {
-          "buildDepsName": "tsc:build-deps",
+          "buildDepsName": "build-deps",
           "configName": "tsconfig.lib.json",
-          "targetName": "tsc:build",
-          "watchDepsName": "tsc:watch-deps"
+          "targetName": "build",
+          "watchDepsName": "watch-deps"
         },
-        "typecheck": {
-          "targetName": "typecheck"
-        }
+        "typecheck": false
       }
     },
     {
@@ -59,7 +57,7 @@
       "plugin": "@nx/vitest",
       "options": {
         "ciTargetName": "test-ci",
-        "testMode": "watch",
+        "testMode": "run",
         "testTargetName": "vitest:test"
       }
     }
@@ -99,7 +97,13 @@
     "@nx/js:tsc": {
       "cache": true,
       "dependsOn": ["^build"],
-      "inputs": ["production", "^production", { "externalDependencies": ["typescript"] }],
+      "inputs": [
+        "production",
+        "^production",
+        {
+          "externalDependencies": ["typescript"]
+        }
+      ],
       "outputs": ["{options.outputPath}"],
       "options": {
         "assets": [
@@ -122,25 +126,8 @@
         "tsConfig": "{projectRoot}/tsconfig.lib.json"
       }
     },
-    "lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "eslintConfigs",
-        "{workspaceRoot}/tools/eslint-rules/**/*",
-        { "externalDependencies": ["eslint"] }
-      ],
-      "options": {
-        "cwd": "{projectRoot}"
-      },
-      "configurations": {
-        "fix": {
-          "fix": true
-        },
-        "warnings": {
-          "max-warnings": 0
-        }
-      }
+    "build": {
+      "outputs": ["{projectRoot}/dist"]
     },
     "nx-release-publish": {
       "dependsOn": ["prepare-publish"],
@@ -161,47 +148,17 @@
         "stage": true
       }
     },
-    "test": {
-      "dependsOn": ["^build"],
-      "inputs": [
-        "default",
-        "noEslintConfigs",
-        "^productionCode",
-        { "externalDependencies": ["vitest"] },
-        { "env": "CI" },
-        { "env": "GITHUB_ACTIONS" }
-      ],
-      "outputs": [
-        "{workspaceRoot}/coverage/{projectRoot}",
-        "{workspaceRoot}/node_modules/.vitest/{projectRoot}/test-results.json"
-      ],
-      "options": {
-        "cwd": "{projectRoot}"
-      },
-      "configurations": {
-        "coverage": {
-          "coverage": true
-        }
-      }
+    "test-ci--*/**": {
+      "dependsOn": ["^build"]
     },
     "typecheck": {
       "cache": true,
       "dependsOn": ["build", "^typecheck"],
-      "executor": "nx:run-commands",
-      "inputs": ["default", "^production", { "externalDependencies": ["typescript"] }],
-      "options": {
-        "command": "tsc --build --emitDeclarationOnly",
-        "cwd": "{projectRoot}"
-      }
+      "inputs": ["default", "^production"],
+      "outputs": []
     },
-    "watch-tests": {
-      "cache": false,
-      "dependsOn": ["^build"],
-      "options": {
-        "cwd": "{projectRoot}",
-        "watch": true
-      },
-      "continuous": true
+    "vitest:test": {
+      "dependsOn": ["^build"]
     }
   },
   "tui": {

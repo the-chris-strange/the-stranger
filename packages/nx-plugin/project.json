@@ -50,7 +50,11 @@
       }
     },
     "prepare-publish": {},
-    "typecheck": {},
-    "watch-tests": {}
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    }
   }
 }

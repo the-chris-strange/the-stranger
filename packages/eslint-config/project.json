@@ -11,8 +11,12 @@
     "prepare-publish": {
       "dependsOn": ["nx-plugin-internal:build", "write-directive-header", "^prepare-publish"]
     },
-    "typecheck": {},
-    "watch-tests": {},
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    },
     "write-directive-header": {
       "cache": true,
       "dependsOn": ["build", "nx-plugin-internal:build"],

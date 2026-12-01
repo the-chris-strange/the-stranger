@@ -18,16 +18,14 @@ The root `mise.toml` enables idiomatic version files for Node and pnpm. Exact ve
 Published packages support Node 24 and 26; development uses Node 26. CI runs against all supported versions.
 
 Use `pnpm nx` to run workspace tasks. `pnpm constraints` checks package metadata and shared dependency versions;
-`pnpm constraints --fix` applies corrections. The Nx command wrapper loads optional `.env`, `.env.ci`, `.env.dev`, and
-`.env.production` files in that order; existing shell variables take precedence.
+`pnpm constraints --fix` applies corrections.
 
-Internal dependencies use `workspace:*`. Nx builds packages into `dist`, and pnpm packs/publishes those artifacts using
-each package's `publishConfig.directory`. Pnpm converts workspace protocols to exact versions during packaging. Public
-Yarn configuration helpers remain supported independently of workspace tooling.
+Internal dependencies use `workspace:*`. Nx builds packages into `dist`, and pnpm packs the artifacts from each package root. Pnpm converts workspace protocols to exact versions during packaging.
+Public Yarn configuration helpers remain supported independently of workspace tooling.
 
 ### Compiler and tooling APIs
 
-Builds use the standard `@nx/js:tsc` executor and typechecks run `tsc --build` over library and test configs. Both use
+Nx infers TypeScript builds and uses `@nx/js:tsc` where packages copy assets. Typechecks cover library and test configs. Both use
 the workspace TypeScript 6 installation, shared with Nx and typescript-eslint. Run `pnpm build` and `pnpm typecheck`.
 
 Published Nx integrations support Nx 23 and 24. The ESLint packages require ESLint 10; Vite and Vitest integrations

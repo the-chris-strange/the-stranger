@@ -9,10 +9,11 @@
       "executor": "@nx/js:tsc"
     },
     "prepare-publish": {},
-    "test": {
-      "dependsOn": ["build", "^build"]
-    },
-    "typecheck": {},
-    "watch-tests": {}
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    }
   }
 }

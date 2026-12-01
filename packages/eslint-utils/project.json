@@ -5,11 +5,12 @@
   "sourceRoot": "packages/eslint-utils/src",
   "tags": [],
   "targets": {
-    "build": {
-      "executor": "@nx/js:tsc"
-    },
     "prepare-publish": {},
-    "typecheck": {},
-    "watch-tests": {}
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    }
   }
 }

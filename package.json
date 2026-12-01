@@ -14,17 +14,17 @@
   },
   "scripts": {
     "build": "nx run-many -t build",
-    "check": "nx run-many -t lint test build typecheck smoke-test",
+    "check": "nx run-many -t lint vitest:test build typecheck smoke-test",
     "commit": "commit",
     "commit:lint": "commitlint",
     "constraints": "node tools/constraints/constraints.mjs",
-    "format": "node tools/run-nx.mjs format",
+    "format": "nx format",
     "postinstall": "husky",
     "lint": "nx run-many -t lint",
     "nx": "nx",
     "prepack": "nx run-many -t build",
     "release": "nx run root:release",
-    "test": "nx run-many -t test",
+    "test": "nx run-many -t vitest:test",
     "typecheck": "nx run-many -t typecheck"
   },
   "devDependencies": {
@@ -55,6 +55,7 @@
     "@the-stranger/nx-plugin": "workspace:*",
     "@the-stranger/ordered": "workspace:*",
     "@the-stranger/prettier-plugin": "workspace:*",
+    "@types/eslint-plugin-promise": "^7.3.0",
     "@types/node": "^24.13.5",
     "@types/semver": "^7.8.0",
     "@typescript-eslint/parser": "^8.72.1",
@@ -103,6 +104,7 @@
     "typescript-eslint": "^8.72.1",
     "verdaccio": "6.10.3",
     "vite": "8.3.5",
+    "vite-node": "^6.0.0",
     "vitest": "5.0.5",
     "yaml": "^2.8.1",
     "yaml-eslint-parser": "^2.1.0"

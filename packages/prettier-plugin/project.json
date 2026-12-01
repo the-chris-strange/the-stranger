@@ -5,26 +5,12 @@
   "sourceRoot": "packages/prettier-plugin/src",
   "tags": [],
   "targets": {
-    "build": {
-      "executor": "@nx/js:tsc"
-    },
     "prepare-publish": {},
-    "test": {
-      "inputs": [
-        "default",
-        "^productionCode",
-        "{workspaceRoot}/packages/eslint-config/src/**/*.ts",
-        "{workspaceRoot}/packages/eslint-utils/src/**/*.ts",
-        "{workspaceRoot}/prettier.config.mjs",
-        "{workspaceRoot}/nx.json",
-        {
-          "externalDependencies": ["eslint", "eslint-plugin-jsonc", "eslint-plugin-yml", "jiti", "prettier", "vitest"]
-        },
-        { "env": "CI" },
-        { "env": "GITHUB_ACTIONS" }
-      ]
-    },
-    "typecheck": {},
-    "watch-tests": {}
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    }
   }
 }
