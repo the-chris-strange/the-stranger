@@ -8,12 +8,20 @@ on:
     branches:
       - dev
       - main
+  workflow_call:
+    secrets:
+      NX_CLOUD_CI:
+        required: false
 
 env:
   NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_CI }}
 
 jobs:
   ci:
+    name: node.js@${{ matrix.node }} CI
+    strategy:
+      matrix:
+        node: [24, 26]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -24,11 +32,12 @@ jobs:
           fetch-depth: 0
       - if: startsWith(github.event_name, 'pull_request')
         uses: nrwl/nx-set-shas@v4
-      - run: corepack enable && corepack install
-      - uses: actions/setup-node@v5
+      - uses: jdx/mise-action@v3
         with:
-          cache: yarn
-          node-version: 24
-      - run: yarn install
-      - name: lint, test, build, typecheck
-        run: yarn ci
+          cache: true
+      - if: matrix.node == 24
+        run: mise install node@24 && echo "$(mise where node@24)/bin" >> "$GITHUB_PATH"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm constraints
+      - run: pnpm nx run root:constraints-test
+      - run: pnpm check

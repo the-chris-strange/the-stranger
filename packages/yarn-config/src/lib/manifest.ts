@@ -18,19 +18,17 @@ export function isPrivate(ws: Workspace) {
 
 export function isRepository(value: unknown): value is RepositoryObject {
   const allowedKeys = new Set(['directory', 'type'])
-  if (
-    value &&
+  return value &&
     typeof value === 'object' &&
     'url' in value &&
     typeof value.url === 'string'
-  ) {
-    return Object.keys(value).every(
-      key =>
-        key === 'url' ||
-        (allowedKeys.has(key) && isStringOrUndefined(value[key as keyof typeof value])),
-    )
-  }
-  return false
+    ? Object.keys(value).every(
+        key =>
+          key === 'url' ||
+          (allowedKeys.has(key) &&
+            isStringOrUndefined(value[key as keyof typeof value])),
+      )
+    : false
 }
 
 export interface PackageManifest {
@@ -79,12 +77,7 @@ function isStringOrUndefined(value: unknown): value is string | undefined {
 type Author = string | PersonObject
 
 type JsonValue =
-  | boolean
-  | number
-  | string
-  | JsonValue[]
-  | { [key: string]: JsonValue }
-  | null
+  boolean | number | string | JsonValue[] | { [key: string]: JsonValue } | null
 
 interface NodeEngines {
   node?: string
@@ -102,10 +95,7 @@ interface PackageDirectories {
 }
 
 type PackageExport =
-  | string
-  | PackageExport[]
-  | { [conditionOrSubpath: string]: PackageExport }
-  | null
+  string | PackageExport[] | { [conditionOrSubpath: string]: PackageExport } | null
 
 interface PackageRuntime {
   name: string

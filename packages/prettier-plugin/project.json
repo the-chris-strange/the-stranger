@@ -1,13 +1,15 @@
 {
-  "name": "prettier-plugin",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "prettier-plugin",
   "projectType": "library",
   "sourceRoot": "packages/prettier-plugin/src",
   "tags": [],
   "targets": {
-    "build": {
-      "executor": "@nx/js:tsc"
-    },
-    "watch-tests": {}
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    }
   }
 }

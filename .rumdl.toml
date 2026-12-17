@@ -1,0 +1,24 @@
+[global]
+disable = [
+  "fenced-code-language",
+  "no-inline-html",
+]
+editorconfig = true
+exclude = [
+  "LICENSE",
+  ".agents/**",
+  ".nx/**",
+  "node_modules/**",
+  "AGENTS.md",
+  "**/dist/**",
+  "**/storybook-static/**",
+  "tmp/**",
+]
+line-length = 120
+respect-gitignore = true
+
+[MD013]
+code-blocks = false
+line-length = 120
+reflow = true
+tables = false

@@ -1,0 +1,8 @@
+{
+  "$id": "SyncVitestConfigs",
+  "$schema": "https://json-schema.org/schema",
+  "properties": {},
+  "required": [],
+  "title": "Synchronize workspace Vitest configurations",
+  "type": "object"
+}

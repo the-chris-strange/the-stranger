@@ -1,6 +1,11 @@
 ---
+description: Coordinate practical documentation writing in this Nx workspace.
+  Use when the user asks to add, write, improve, update, or review README files,
+  API documentation, public usage docs, contributor-facing docstrings, JSDoc
+  comments, generated docs guidance, or documentation coverage. Uses an
+  orchestrator agent to plan documentation work and dedicated worker sub-agents
+  for README, docstring/JSDoc, and API documentation tasks.
 name: write-docs
-description: Coordinate practical documentation writing in this Nx workspace. Use when the user asks to add, write, improve, update, or review README files, API documentation, public usage docs, contributor-facing docstrings, JSDoc comments, generated docs guidance, or documentation coverage. Uses an orchestrator agent to plan documentation work and dedicated worker sub-agents for README, docstring/JSDoc, and API documentation tasks.
 ---
 
 # Write Docs
@@ -9,7 +14,7 @@ description: Coordinate practical documentation writing in this Nx workspace. Us
 
 Use an orchestrator-led workflow for documentation work. The main agent stays responsible for final integration, review, validation, and user communication; the orchestrator agent scopes the documentation audience and split; dedicated worker sub-agents write README, docstring/JSDoc, and API documentation in disjoint areas.
 
-Before running Nx commands, read `$nx-workspace` if project or target discovery is needed, and read `$nx-run-tasks` if running lint, typecheck, build, or documentation targets. Prefer `yarn nx ...` in this workspace unless current files prove another package manager is required.
+Before running Nx commands, read `$nx-workspace` if project or target discovery is needed, and read `$nx-run-tasks` if running lint, typecheck, build, or documentation targets. Prefer `pnpm nx ...` in this workspace unless current files prove another package manager is required.
 
 ## Workflow
 
@@ -49,7 +54,7 @@ Each worker should edit directly in its assigned forked workspace and report cha
 - They must run the narrowest relevant validation command when feasible and report exact commands and outcomes.
 - They must stop and report if accurate documentation requires inventing behavior or making broad source changes.
 
-Assign non-overlapping ownership, such as separate README files, separate exported entry points, separate JSDoc files, or README versus API docs.
+Assign non-overlapping ownership, such as separate README files, separate exported entry points, separate source files, or README versus API docs.
 
 ## Documentation Priorities
 
@@ -66,6 +71,8 @@ Avoid documenting private implementation trivia, obvious code, unverified comman
 
 Keep README files concise. Existing package READMEs usually start with the package name, a short purpose statement, and only the sections needed for real usage, such as Installation, Usage, Configurations, Building, and Running Unit Tests.
 
+Do not use the word `tooling` in README files or other documentation. Name the specific tools, commands, or setup instead; `tooling` makes prose sound like a [tool](https://www.urbandictionary.com/define.php?term=tool).
+
 Keep JSDoc imperative and compact. In TypeScript, omit types from `@param` and `@returns` tags because the code already carries them. Use examples only when purpose or usage is not obvious.
 
 Keep API docs user-facing: document stable imports, options, return values, errors, and examples. Do not promise internal behavior that is not part of the package's public contract.
@@ -75,11 +82,11 @@ Keep API docs user-facing: document stable imports, options, return values, erro
 Prefer commands through Nx:
 
 ```bash
-yarn nx show project <project> --json
-yarn nx run <project>:lint --skip-nx-cache
-yarn nx run <project>:typecheck --skip-nx-cache
-yarn nx run <project>:test --skip-nx-cache
-yarn nx run <project>:build --skip-nx-cache
+pnpm nx show project <project> --json
+pnpm nx run <project>:lint --skip-nx-cache
+pnpm nx run <project>:typecheck --skip-nx-cache
+pnpm nx run <project>:test --skip-nx-cache
+pnpm nx run <project>:build --skip-nx-cache
 ```
 
 Never guess unfamiliar Nx flags. Check `--help`, `$nx-workspace`, `$nx-run-tasks`, or Nx docs before using them.

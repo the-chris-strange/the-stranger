@@ -1,0 +1,18 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "chaotic",
+  "projectType": "library",
+  "sourceRoot": "packages/chaotic/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc"
+    },
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    }
+  }
+}

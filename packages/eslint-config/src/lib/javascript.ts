@@ -2,12 +2,13 @@ import {
   type ConfigWithExtends,
   FilePatterns,
   getFilePatterns,
+  namer,
 } from '@the-stranger/eslint-utils'
-import globals from 'globals'
+import * as globalsModule from 'globals'
 
 import type { ConfigOptions } from './options.js'
 
-import { namer } from './namer.js'
+const globals = globalsModule.default ?? globalsModule
 
 export function configureJs({ js }: ConfigOptions['source']): ConfigWithExtends[] {
   if (!Object.values(js).includes(true)) {
@@ -24,6 +25,11 @@ export function configureJs({ js }: ConfigOptions['source']): ConfigWithExtends[
         },
       },
       name: namer('javascript/base'),
+      rules: {
+        'no-array-constructor': 'error',
+        'no-unused-expressions': 'error',
+        'no-unused-vars': 'error',
+      },
     },
   ]
 }

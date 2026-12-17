@@ -15,6 +15,7 @@ describe('getFilePatterns', () => {
     ['testJs', FilePatterns.testJs, ['**/*.{spec,test}.{js,jsx}']],
     ['react', FilePatterns.react, ['**/*.{js,ts,jsx,tsx}']],
     ['reactJs', FilePatterns.reactJs, ['**/*.{js,jsx}']],
+    ['reactTest', FilePatterns.reactTest, ['**/*.{spec,test}.{jsx,tsx}']],
     ['reactTs', FilePatterns.reactTs, ['**/*.{ts,tsx}']],
     ['source', FilePatterns.source, ['**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,astro}']],
     ['test', FilePatterns.test, ['**/*.{spec,test}.{js,jsx,ts,tsx}']],

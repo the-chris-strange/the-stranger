@@ -1,32 +1,56 @@
 {
-  "$schema": "https://json-schema.org/draft-07/schema#",
   "$id": "ESLintConfig",
-  "title": "ESLint configuration file generator",
-  "description": "Generate an ESLint config file for a project.",
-  "type": "object",
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "description": "Generate a standardized ESLint config file.",
   "properties": {
+    "additionalConfigs": {
+      "description": "JavaScript expressions or config objects to append as additional configure() arguments. Only supported for workspace configs.",
+      "items": {
+        "type": ["object", "string"]
+      },
+      "type": "array"
+    },
+    "configType": {
+      "description": "Generate a workspace-level config or a project-level config. Defaults to project when project is provided, otherwise workspace.",
+      "enum": ["workspace", "project"],
+      "type": "string"
+    },
+    "configureOptions": {
+      "additionalProperties": true,
+      "description": "Options to pass as the first argument to configure().",
+      "type": "object"
+    },
+    "dryRun": {
+      "description": "Don't actually write to the file system.",
+      "type": "boolean"
+    },
+    "extend": {
+      "description": "The path to a base ESLint config to extend for project-level configs.",
+      "type": "string"
+    },
+    "force": {
+      "description": "Overwrite existing files.",
+      "type": "boolean"
+    },
     "project": {
-      "type": "string",
-      "description": "The name of the project where the eslint config should be generated.",
       "$default": {
         "$source": "projectName",
         "index": 0
       },
-      "x-prompt": "To which project would you like to add an ESLint configuration file?"
+      "description": "The name of the project where the ESLint config should be generated. If omitted, a workspace config is generated.",
+      "type": "string"
     },
-    "fileExtension": {
-      "type": "string",
-      "description": "The file extension to use for the generated ESLint config file.",
-      "enum": ["ts", "mjs", "cjs"]
-    },
-    "extend": {
-      "type": "string",
-      "description": "The path to a base ESLint config to extend."
-    },
-    "force": {
+    "skipDependencies": {
+      "description": "Skip installing dependencies to the project.",
       "type": "boolean",
-      "description": "Overwrite existing files."
+      "x-priority": "internal"
+    },
+    "skipFormat": {
+      "description": "Skip formatting files.",
+      "type": "boolean",
+      "x-priority": "internal"
     }
   },
-  "required": ["project"]
+  "title": "ESLint configuration file generator",
+  "type": "object"
 }

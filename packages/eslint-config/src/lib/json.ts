@@ -10,11 +10,7 @@ import {
   vscodeJsonSortConfig,
 } from './configs/json/index.js'
 
-export function configureJson({ json }: ConfigOptions) {
-  if (!Object.values(json.sort).includes(true)) {
-    return []
-  }
-
+export function configureJson({ json }: ConfigOptions): ConfigWithExtends[] {
   const configs = [
     ['nx', nxJsonSortConfig],
     ['tsconfig', tsconfigJsonSortConfig],

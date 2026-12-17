@@ -21,9 +21,18 @@ export default defineConfig(
             '{projectRoot}/vite.config.{js,ts,mjs,mts}',
             '{projectRoot}/vitest.config.{js,ts,mjs,mts}',
           ],
+          runtimeHelpers: ['tslib'],
         },
       ],
     },
     languageOptions: { parser: jsoncParser },
+  },
+
+  {
+    files: ['**/*.spec.ts'],
+    name: 'Disable object sort for test files',
+    rules: {
+      'perfectionist/sort-objects': 'off',
+    },
   },
 )

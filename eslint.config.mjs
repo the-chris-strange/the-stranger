@@ -24,7 +24,7 @@ const jiti = createJiti(import.meta.url, {
       'packages/eslint-plugin/src/index.ts',
     ),
   },
-  interopDefault: false,
+  interopDefault: true,
   tsconfigPaths: true,
 })
 
@@ -40,11 +40,6 @@ const { getFilePatterns, FilePatterns } = await jiti.import(
 const wsPlugin = await jiti.import('@the-stranger/eslint-plugin')
 
 const configureOptions = {
-  json: {
-    nx: true,
-    tsconfig: true,
-    vscode: true,
-  },
   nx: true,
   source: {
     agentSkills: true,
@@ -55,7 +50,11 @@ const configureOptions = {
     jsdoc: true,
     node: true,
     promise: true,
-    react: false,
+    react: {
+      astro: false,
+      typeChecked: false,
+      typescript: false,
+    },
     regexp: true,
     sort: true,
     ts: {
@@ -68,13 +67,6 @@ const configureOptions = {
   tests: {
     disallowedWords: ['should'],
     unitTestRunner: 'vitest',
-  },
-  yaml: {
-    cspellConfig: true,
-    dependabotConfig: true,
-    githubActions: true,
-    markdownlintConfig: true,
-    yarnrc: true,
   },
 }
 
@@ -108,7 +100,7 @@ export default configure(
 
   {
     name: 'the-stranger/source/config-files',
-    files: ['eslint.config.*', 'prettier.config.mjs', 'yarn.config.cjs'],
+    files: ['eslint.config.*', 'prettier.config.mjs'],
     rules: {
       'perfectionist/sort-objects': 'off',
     },

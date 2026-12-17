@@ -3,8 +3,9 @@
   "compilerOptions": {
     "declaration": true,
     "declarationMap": false,
-    "outDir": "../../dist",
-    "tsBuildInfoFile": "../../out-tsc/packages/nx-plugin/tsconfig.lib.tsbuildinfo",
+    "outDir": "./dist",
+    "rootDir": ".",
+    "tsBuildInfoFile": "./dist/tsconfig.lib.tsbuildinfo",
     "types": ["node"]
   },
   "include": ["src/**/*.ts"],
@@ -21,5 +22,6 @@
     "src/**/*.spec.js",
     "src/**/*.test.jsx",
     "src/**/*.spec.jsx"
-  ]
+  ],
+  "references": [{ "path": "../ordered/tsconfig.lib.json" }]
 }

@@ -1,25 +1,46 @@
 {
-  "name": "root",
   "$schema": "node_modules/nx/schemas/project-schema.json",
+  "name": "root",
   "targets": {
     "constraints": {
-      "cache": true,
-      "dependsOn": ["yarn-config:build"],
       "executor": "nx:run-commands",
       "inputs": [
         "{workspaceRoot}/package.json",
         "{workspaceRoot}/packages/*/package.json",
-        { "dependentTasksOutputFiles": "**/*.{js,cjs}" }
+        {
+          "dependentTasksOutputFiles": "**/*.{js,cjs}"
+        }
       ],
       "outputs": ["{workspaceRoot}/package.json", "{workspaceRoot}/packages/*/package.json"],
       "options": {
-        "color": true,
-        "command": "yarn constraints"
+        "command": "node tools/constraints/constraints.mjs"
       },
       "configurations": {
         "fix": {
-          "command": "yarn constraints --fix"
+          "command": "node tools/constraints/constraints.mjs --fix"
         }
+      }
+    },
+    "constraints-test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --test tools/constraints/constraints.test.mjs"
+      }
+    },
+    "cruise-deps": {
+      "cache": true,
+      "executor": "nx:run-commands",
+      "inputs": [
+        "{workspaceRoot}/.dependency-cruiser.cjs",
+        "{workspaceRoot}/package.json",
+        "{workspaceRoot}/pnpm-lock.yaml",
+        "{workspaceRoot}/packages/*/package.json",
+        {
+          "externalDependencies": ["dependency-cruiser"]
+        }
+      ],
+      "options": {
+        "command": "dependency-cruiser ."
       }
     },
     "lint": {
@@ -35,15 +56,16 @@
         "!{workspaceRoot}/.gitattributes",
         "!{workspaceRoot}/.prettierignore",
         "!{workspaceRoot}/.vscode/mcp.json",
-        "!{workspaceRoot}/.yarnrc.yml",
         "!{workspaceRoot}/packages/**/*",
         "!{workspaceRoot}/**/LICENSE",
-        "!{workspaceRoot}/yarn.lock",
-        { "externalDependencies": ["eslint"] }
+        "!{workspaceRoot}/pnpm-lock.yaml",
+        {
+          "externalDependencies": ["eslint"]
+        }
       ],
       "options": {
         "command": "eslint .",
-        "ignore-pattern": "{packages,tools}/**/*"
+        "ignore-pattern": "{packages,tools/nx-plugin}/**/*"
       }
     },
     "local-registry": {
@@ -52,6 +74,45 @@
         "config": ".verdaccio/config.yml",
         "port": 4873,
         "storage": "node_modules/.local-registry/storage"
+      }
+    },
+    "release": {
+      "cache": false,
+      "executor": "@the-stranger/nx-plugin-internal:release"
+    },
+    "smoke-test": {
+      "cache": true,
+      "dependsOn": [
+        "chaotic:build",
+        "eslint-config:build",
+        "eslint-plugin:build",
+        "eslint-utils:build",
+        "nx-plugin:build",
+        "ordered:build",
+        "prettier-plugin:build",
+        "yarn-config:build",
+        "nx-plugin-internal:build"
+      ],
+      "executor": "nx:run-commands",
+      "inputs": [
+        "default",
+        {
+          "dependentTasksOutputFiles": "**/*",
+          "transitive": true
+        },
+        {
+          "runtime": "node --version"
+        },
+        {
+          "externalDependencies": ["vitest"]
+        }
+      ],
+      "options": {
+        "command": "vitest run --config tools/consumer-smoke/smoke.config.mts",
+        "cwd": "."
+      },
+      "metadata": {
+        "description": "Consumer smoke tests"
       }
     }
   },

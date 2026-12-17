@@ -1,13 +1,15 @@
 {
-  "name": "eslint-utils",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "eslint-utils",
   "projectType": "library",
   "sourceRoot": "packages/eslint-utils/src",
   "tags": [],
   "targets": {
-    "build": {
-      "executor": "@nx/js:tsc"
-    },
-    "watch-tests": {}
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    }
   }
 }

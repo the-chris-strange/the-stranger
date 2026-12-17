@@ -1,8 +1,10 @@
-import nxPlugin from '@nx/eslint-plugin'
+import { createRequire } from 'node:module'
+
 import {
   type ConfigWithExtends,
   FilePatterns,
   getFilePatterns,
+  namer,
 } from '@the-stranger/eslint-utils'
 import * as jsoncParser from 'jsonc-eslint-parser'
 
@@ -10,32 +12,34 @@ import type { Config } from 'eslint/config'
 
 import type { ConfigOptions } from './options.js'
 
-import { namer } from './namer.js'
+const require = createRequire(import.meta.url)
 
 export function configureNx(nx: ConfigOptions['nx']): ConfigWithExtends[] {
-  if (nx === false || nx === undefined) {
+  if (!nx || (Array.isArray(nx) && nx.length === 0)) {
     return []
   }
 
-  const configs = [
+  const configs: ConfigWithExtends[] = [
     {
       name: namer('nx'),
-      plugins: { '@nx': nxPlugin as unknown as Plugin },
+      plugins: { '@nx': getNxPlugin() },
     },
-
-    moduleBoundaries({
-      allow: [String.raw`^.*/eslint(\.base)?\.config\.[cm]?[jt]s$`],
-      depConstraints: [
-        {
-          onlyDependOnLibsWithTags: ['*'],
-          sourceTag: '*',
-        },
-      ],
-    }),
   ]
 
   if (Array.isArray(nx)) {
     configs.push(...nx)
+  } else if (nx === true || nx.moduleBoundaries) {
+    configs.push(
+      moduleBoundaries({
+        allow: [String.raw`^.*/eslint(\.base)?\.config\.[cm]?[jt]s$`],
+        depConstraints: [
+          {
+            onlyDependOnLibsWithTags: ['*'],
+            sourceTag: '*',
+          },
+        ],
+      }),
+    )
   }
 
   return configs
@@ -53,7 +57,7 @@ export function dependencyChecks(options?: DependencyCheckOptions): ConfigWithEx
       parser: jsoncParser,
     },
     name: namer('nx/dependency-checks'),
-    plugins: { '@nx': nxPlugin as unknown as Plugin },
+    plugins: { '@nx': getNxPlugin() },
     rules: {
       '@nx/dependency-checks': ['error', options],
     },
@@ -69,9 +73,27 @@ export function moduleBoundaries(options?: ModuleBoundaryOptions): ConfigWithExt
   return {
     files: getFilePatterns(FilePatterns.js, FilePatterns.ts, FilePatterns.react),
     name: namer('nx/module-boundaries'),
-    plugins: { '@nx': nxPlugin as unknown as Plugin },
+    plugins: { '@nx': getNxPlugin() },
     rules: {
       '@nx/enforce-module-boundaries': ['error', options ?? {}],
+    },
+  }
+}
+
+/**
+ * Create a config object that enables the `@nx/nx-plugin-checks` rule.
+ * @returns the config object
+ */
+export function pluginChecks(): ConfigWithExtends {
+  return {
+    files: ['**/package.json', '**/generators.json', '**/executors.json'],
+    languageOptions: {
+      parser: jsoncParser,
+    },
+    name: namer('nx/nx-plugin-checks'),
+    plugins: { '@nx': getNxPlugin() },
+    rules: {
+      '@nx/nx-plugin-checks': 'error',
     },
   }
 }
@@ -157,6 +179,26 @@ export interface ModuleBoundaryOptions {
    * List of source and target project pairs to ignore when checking circular dependencies.
    */
   ignoredCircularDependencies?: [string, string][]
+}
+
+function getNxPlugin(): Plugin {
+  try {
+    require.resolve('@nx/eslint-plugin')
+  } catch (error) {
+    if (
+      error &&
+      typeof error === 'object' &&
+      'code' in error &&
+      error.code === 'MODULE_NOT_FOUND'
+    ) {
+      throw new Error('Install @nx/eslint-plugin to enable Nx lint rules.', {
+        cause: error,
+      })
+    }
+    throw error
+  }
+  const plugin = require('@nx/eslint-plugin') as Plugin & { default?: Plugin }
+  return plugin.default ?? plugin
 }
 
 interface ModuleBoundariesDepConstraint {

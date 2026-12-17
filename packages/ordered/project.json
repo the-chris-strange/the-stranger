@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "ordered",
+  "projectType": "library",
+  "sourceRoot": "packages/ordered/src",
+  "tags": [],
+  "targets": {
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    }
+  }
+}

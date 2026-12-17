@@ -1,6 +1,6 @@
-import { type Tree } from '@nx/devkit'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { Tree } from '@nx/devkit'
 import type { TsConfigJson } from 'get-tsconfig'
 
 import type { ViteConfigSchema } from './schema'
@@ -34,11 +34,13 @@ describe('tsconfig generators', () => {
         compilerOptions: {
           forceConsistentCasingInFileNames: true,
           importHelpers: true,
+          jsx: 'react-jsx',
           module: 'commonjs',
           noFallthroughCasesInSwitch: true,
           noImplicitOverride: true,
           noImplicitReturns: true,
           noPropertyAccessFromIndexSignature: true,
+          paths: { '@app/*': ['src/*'] },
           strict: true,
         },
         extends: '../../tsconfig.base.json',
@@ -55,7 +57,7 @@ describe('tsconfig generators', () => {
         compilerOptions: {
           declaration: true,
           outDir: '../../dist/out-tsc',
-          types: ['node', 'vite/client'],
+          types: ['node', 'vite/client', 'custom'],
         },
         exclude: [
           'vite.config.ts',
@@ -122,12 +124,25 @@ describe('tsconfig generators', () => {
       tree,
     )
 
+  it('preserves consumer compiler options and repeated output', async () => {
+    const original = readConfig('tsconfig.json')
+    await viteConfigGenerator(tree, options)
+    expect(readConfig('tsconfig.json').compilerOptions).toStrictEqual(
+      original.compilerOptions,
+    )
+    expect(readConfig('tsconfig.json').extends).toBe('../../tsconfig.base.json')
+    expect(readConfig('tsconfig.lib.json').extends).toBe('./tsconfig.json')
+    const base = readConfig('tsconfig.json')
+    const build = readConfig('tsconfig.lib.json')
+    await viteConfigGenerator(tree, options)
+    expect(readConfig('tsconfig.json')).toStrictEqual(base)
+    expect(readConfig('tsconfig.lib.json')).toStrictEqual(build)
+  })
+
   it('includes .tsx files in compilation if using react', async () => {
     options.react = true
 
     await viteConfigGenerator(tree, options)
-
-    console.log(readConfig('packages/test/tsconfig.lib.json'))
 
     const tsconfig = readConfig('tsconfig.lib.json')
     expect(tsconfig.include).toContain('src/**/*.tsx')
@@ -144,9 +159,21 @@ describe('tsconfig generators', () => {
 
   it('removes vite/client from build types if only targeting node', async () => {
     options.target = ['node24']
+
     await viteConfigGenerator(tree, options)
-    expect(readConfig('tsconfig.lib.json').compilerOptions?.types).not.toContain(
-      'vite/client',
-    )
+
+    expect(readConfig('tsconfig.lib.json').compilerOptions?.types).toStrictEqual([
+      'node',
+      'custom',
+    ])
+  })
+
+  it('does not duplicate an existing build reference', async () => {
+    await viteConfigGenerator(tree, options)
+
+    expect(readConfig('tsconfig.json').references).toStrictEqual([
+      { path: './tsconfig.lib.json' },
+      { path: './tsconfig.spec.json' },
+    ])
   })
 })

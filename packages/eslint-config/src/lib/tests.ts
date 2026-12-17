@@ -1,8 +1,8 @@
 import {
   type ConfigWithExtends,
-  type InfiniteConfigArray,
   FilePatterns,
   getFilePatterns,
+  namer,
 } from '@the-stranger/eslint-utils'
 import vitestPlugin from '@vitest/eslint-plugin'
 import cypressPlugin from 'eslint-plugin-cypress'
@@ -13,7 +13,6 @@ import unicornPlugin from 'eslint-plugin-unicorn'
 import type { ConfigOptions } from './options.js'
 import type { Rules } from './rulesets/rules.js'
 
-import { namer } from './namer.js'
 import { playwrightRules } from './rulesets/playwright.js'
 import { jestTestFileRules, vitestTestFileRules } from './rulesets/tests.js'
 import { typeCheckedTestFileRules } from './rulesets/type-checked.js'
@@ -25,7 +24,7 @@ const jestConfigs = getPluginConfigs(jestPlugin)
 const playwrightConfigs = getPluginConfigs(playwrightPlugin)
 const vitestConfigs = getPluginConfigs(vitestPlugin)
 
-export function configureTests({ source, tests }: ConfigOptions) {
+export function configureTests({ source, tests }: ConfigOptions): ConfigWithExtends[] {
   const { disallowedWords = ['should'], e2eTestRunner, unitTestRunner } = tests ?? {}
   const configs: ConfigWithExtends[] = []
 
@@ -34,7 +33,7 @@ export function configureTests({ source, tests }: ConfigOptions) {
   }
 
   const baseConfig = {
-    extends: [] as InfiniteConfigArray[],
+    extends: [] as NonNullable<ConfigWithExtends['extends']>,
     files: getFilePatterns(FilePatterns.test),
     name: namer('tests/base'),
     plugins: {} as Exclude<ConfigWithExtends['plugins'], undefined>,
@@ -63,7 +62,7 @@ export function configureTests({ source, tests }: ConfigOptions) {
       Object.assign(baseConfig.rules, typescriptTestFileRules)
     }
 
-    if (source.ts.typeChecked) {
+    if (source.ts.typescript && source.ts.typeChecked) {
       Object.assign(baseConfig.rules, typeCheckedTestFileRules)
     }
   }

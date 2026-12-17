@@ -2,17 +2,17 @@ import { defineConfig } from 'vitest/config'
 
 const name = 'nx-plugin-internal' as const
 const projectPath = 'tools/nx-plugin' as const
-const cacheDir = `../../node_modules/.vitest/${projectPath}` as const
+const cacheDir = './node_modules/.vitest' as const
 
-export default defineConfig(() => ({
+export default defineConfig({
   cacheDir,
 
-  root: __dirname,
+  root: import.meta.dirname,
 
   test: {
     coverage: {
-      exclude: ['src/test/**'],
-      provider: 'v8' as const,
+      exclude: ['src/test/**', 'src/**/*.d.ts'],
+      include: ['src/**/*.ts'],
       reportsDirectory: `../../coverage/${projectPath}`,
     },
     environment: 'node',
@@ -28,4 +28,4 @@ export default defineConfig(() => ({
     },
     watch: false,
   },
-}))
+})

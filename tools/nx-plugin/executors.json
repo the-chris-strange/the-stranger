@@ -1,5 +1,10 @@
 {
   "executors": {
+    "release": {
+      "description": "Version and publish workspace packages with Nx Release",
+      "implementation": "./src/executors/release/executor",
+      "schema": "./src/executors/release/schema.json"
+    },
     "workspace-dependencies": {
       "description": "Resolve workspace dependencies to concrete versions",
       "implementation": "./src/executors/workspace-dependencies/executor",

@@ -1,6 +1,6 @@
 {
-  "name": "nx-plugin",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "nx-plugin",
   "projectType": "library",
   "sourceRoot": "packages/nx-plugin/src",
   "tags": [],
@@ -10,7 +10,6 @@
       "outputs": ["{options.outputPath}"],
       "options": {
         "assets": [
-          "packages/nx-plugin/*.md",
           {
             "glob": "**/*.md",
             "input": "./packages/nx-plugin/docs",
@@ -18,6 +17,7 @@
           },
           {
             "glob": "**/!(*.ts)",
+            "ignore": ["**/__snapshots__/**"],
             "input": "./packages/nx-plugin/src",
             "output": "./src"
           },
@@ -35,18 +35,19 @@
             "glob": "executors.json",
             "input": "./packages/nx-plugin",
             "output": "."
-          },
-          {
-            "glob": "package.json",
-            "input": "./packages/nx-plugin",
-            "output": "."
           }
         ],
         "main": "packages/nx-plugin/src/index.ts",
-        "outputPath": "dist/packages/nx-plugin",
+        "outputPath": "packages/nx-plugin/dist",
+        "rootDir": "packages/nx-plugin",
         "tsConfig": "packages/nx-plugin/tsconfig.lib.json"
       }
     },
-    "watch-tests": {}
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    }
   }
 }

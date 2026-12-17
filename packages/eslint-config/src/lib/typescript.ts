@@ -1,8 +1,8 @@
 import {
   type ConfigWithExtends,
-  type InfiniteConfigArray,
   FilePatterns,
   getFilePatterns,
+  namer,
 } from '@the-stranger/eslint-utils'
 import jsdocPlugin from 'eslint-plugin-jsdoc'
 import tseslintPlugin from 'typescript-eslint'
@@ -10,7 +10,6 @@ import tseslintPlugin from 'typescript-eslint'
 import type { ConfigOptions } from './options.js'
 
 import { languageOptions } from './configs/language-options.js'
-import { namer } from './namer.js'
 import { typeCheckedRules } from './rulesets/type-checked.js'
 import { typescriptRules } from './rulesets/typescript.js'
 
@@ -20,16 +19,20 @@ export function configureTs({
   jsdoc,
   ts,
 }: ConfigOptions['source']): ConfigWithExtends[] {
-  if (!Object.values(ts).includes(true)) {
+  if (!ts.typescript) {
     return []
   }
 
   const config = {
-    extends: [] as InfiniteConfigArray[],
+    extends: [tseslintPlugin.configs['recommended']] as NonNullable<
+      ConfigWithExtends['extends']
+    >,
     files: getFilePatterns(FilePatterns.ts),
-    languageOptions,
+    languageOptions: ts.typeChecked
+      ? languageOptions
+      : { parser: languageOptions.parser },
     name: namer('typescript/base'),
-    rules: typescriptRules,
+    rules: { ...typescriptRules },
   } satisfies ConfigWithExtends
 
   if (ts.typeChecked) {
@@ -41,6 +44,7 @@ export function configureTs({
 
   if (jsdoc) {
     config.extends.push(jsdocConfigs['flat/recommended-typescript'])
+    Object.assign(config.rules, { 'jsdoc/require-yields-type': 'off' })
   }
 
   return [config]

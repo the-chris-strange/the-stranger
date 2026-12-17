@@ -24,6 +24,8 @@ export default defineConfig(
             'yaml-eslint-parser',
             'toml-eslint-parser',
             'astro-eslint-parser',
+            // @eslint-react loads its TypeScript peer when the config is imported.
+            'typescript',
           ],
         },
       ],
