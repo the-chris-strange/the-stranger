@@ -104,7 +104,7 @@
     "typescript": "6.0.3",
     "typescript-eslint": "^8.72.1",
     "verdaccio": "6.10.3",
-    "vite": "8.3.5",
+    "vite": "8.3.7",
     "vite-node": "^6.0.0",
     "vitest": "5.0.5",
     "yaml": "^2.8.1",
