@@ -18,6 +18,7 @@ env:
 
 jobs:
   ci:
+    name: node.js@${{ matrix.node }} CI
     strategy:
       matrix:
         node: [24, 26]
