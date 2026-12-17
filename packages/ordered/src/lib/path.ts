@@ -79,7 +79,7 @@ function regexPathToString(path: PathSegment[]): string {
 
 function tokenize(pattern: string): Token[] {
   const tokens: Token[] = []
-  const expression = /([^.[\]]+)|\[([^\]]+)\]/g
+  const expression = /([^.[\]]+)|\[([^[\]]+)\]/g
 
   let consumed = 0
   for (const match of pattern.matchAll(expression)) {
