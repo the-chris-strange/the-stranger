@@ -142,7 +142,6 @@
   "python.analysis.stubPath": "stubs",
   "python.analysis.typeCheckingMode": "off",
   "search.exclude": {
-    "**/.pnp.*": true,
     "**/node_modules/**": true,
     ".reports": true,
     "coverage": true,

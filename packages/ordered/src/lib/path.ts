@@ -103,4 +103,7 @@ function tokenize(pattern: string): Token[] {
   return tokens
 }
 
-type Token = { kind: 'index' | 'key'; value: string }
+interface Token {
+  kind: 'index' | 'key'
+  value: string
+}

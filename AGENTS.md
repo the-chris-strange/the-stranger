@@ -1,6 +1,6 @@
 # Workspace Context
 
-The Stranger is a TypeScript monorepo containing opinionated, reusable developer tools packages. Its goal is to encode shared conventions once and expose them through consumer-facing ESLint, Prettier, Yarn, and Nx packages.
+The Stranger is a TypeScript monorepo containing opinionated, reusable developer tools. Its goal is to encode shared conventions once and expose them through consumer-facing ESLint, Prettier, Yarn, and Nx packages.
 
 Favor clear public APIs, predictable generated output, and reusable solutions over workspace-specific shortcuts.
 

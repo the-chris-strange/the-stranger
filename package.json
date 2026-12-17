@@ -110,7 +110,7 @@
     "yaml": "^2.8.1",
     "yaml-eslint-parser": "^2.1.0"
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": "^24.16.0 || ^26.3.0"
   },
