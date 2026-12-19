@@ -32,7 +32,7 @@ jobs:
           fetch-depth: 0
       - if: startsWith(github.event_name, 'pull_request')
         uses: nrwl/nx-set-shas@v5
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@v5
         with:
           cache: true
       - if: matrix.node == 24

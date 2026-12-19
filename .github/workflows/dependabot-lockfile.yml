@@ -32,7 +32,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
 
       - if: steps.dependabot-metadata.outputs.package-ecosystem == 'npm'
-        uses: jdx/mise-action@v4
+        uses: jdx/mise-action@v5
         with:
           cache: true
       - name: Update lockfile
