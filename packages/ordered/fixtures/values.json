@@ -1,0 +1,917 @@
+[
+  {
+    "name": "later path overrides replace the comparison mode",
+    "options": {
+      "arrayValues": {
+        "sortType": "lexical",
+        "overrides": [
+          {
+            "pathPattern": "locale",
+            "sortType": "locale"
+          },
+          {
+            "pathPattern": "natural",
+            "sortType": "locale"
+          },
+          {
+            "pathPattern": "natural",
+            "sortType": "natural"
+          }
+        ]
+      }
+    },
+    "input": {
+      "lexical": [
+        "a",
+        "Z"
+      ],
+      "locale": [
+        "Z",
+        "a"
+      ],
+      "natural": [
+        "item10",
+        "item2"
+      ]
+    },
+    "expected": {
+      "lexical": [
+        "Z",
+        "a"
+      ],
+      "locale": [
+        "a",
+        "Z"
+      ],
+      "natural": [
+        "item2",
+        "item10"
+      ]
+    }
+  },
+  {
+    "name": "lexical order uses UTF-16 code units",
+    "options": {
+      "arrayValues": {
+        "sortType": "lexical"
+      }
+    },
+    "input": [
+      "a",
+      "Z",
+      "_",
+      "😀",
+      "～",
+      "A"
+    ],
+    "expected": [
+      "A",
+      "Z",
+      "_",
+      "a",
+      "😀",
+      "～"
+    ]
+  },
+  {
+    "name": "locale order does not treat digits as numbers",
+    "options": {},
+    "input": [
+      "item2",
+      "item10",
+      "Z",
+      "a"
+    ],
+    "expected": [
+      "a",
+      "item10",
+      "item2",
+      "Z"
+    ]
+  },
+  {
+    "name": "priority values come first",
+    "options": {
+      "arrayValues": {
+        "sortType": "lexical",
+        "priority": [
+          ".env?"
+        ]
+      }
+    },
+    "input": [
+      ".aaa",
+      "z",
+      ".env?",
+      "a"
+    ],
+    "expected": [
+      ".env?",
+      ".aaa",
+      "a",
+      "z"
+    ]
+  },
+  {
+    "name": "priority values keep duplicates and ignore direction",
+    "options": {
+      "arrayValues": {
+        "sortType": "lexical",
+        "order": "desc",
+        "priority": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    "input": [
+      "Z",
+      "second",
+      "first",
+      "a",
+      "first"
+    ],
+    "expected": [
+      "first",
+      "first",
+      "second",
+      "a",
+      "Z"
+    ]
+  },
+  {
+    "name": "nested keys and arrays",
+    "options": {},
+    "input": {
+      "z": {
+        "z": 1,
+        "a": 2
+      },
+      "a": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "a": [
+        "a",
+        "b"
+      ],
+      "z": {
+        "a": 2,
+        "z": 1
+      }
+    }
+  },
+  {
+    "name": "own __proto__ keys",
+    "options": {},
+    "input": {
+      "z": 1,
+      "__proto__": {
+        "polluted": true
+      },
+      "a": 2
+    },
+    "expected": {
+      "__proto__": {
+        "polluted": true
+      },
+      "a": 2,
+      "z": 1
+    }
+  },
+  {
+    "name": "descending natural keys",
+    "options": {
+      "objectKeys": {
+        "sortType": "natural",
+        "order": "desc"
+      }
+    },
+    "input": {
+      "a1": 1,
+      "a2": 3,
+      "a10": 2
+    },
+    "expected": {
+      "a10": 2,
+      "a2": 3,
+      "a1": 1
+    }
+  },
+  {
+    "name": "ignoring case preserves ties",
+    "options": {
+      "arrayValues": {
+        "caseSensitive": false
+      }
+    },
+    "input": [
+      "B",
+      "b",
+      "a"
+    ],
+    "expected": [
+      "a",
+      "B",
+      "b"
+    ]
+  },
+  {
+    "name": "ignoring case in lexical order preserves ties",
+    "options": {
+      "arrayValues": {
+        "caseSensitive": false,
+        "sortType": "lexical",
+        "order": "desc"
+      }
+    },
+    "input": [
+      "a",
+      "B",
+      "b",
+      "_"
+    ],
+    "expected": [
+      "B",
+      "b",
+      "a",
+      "_"
+    ]
+  },
+  {
+    "name": "ignoring case still distinguishes accents",
+    "options": {
+      "arrayValues": {
+        "caseSensitive": false
+      }
+    },
+    "input": [
+      "é",
+      "E",
+      "e"
+    ],
+    "expected": [
+      "E",
+      "e",
+      "é"
+    ]
+  },
+  {
+    "name": "collections below the thresholds keep their order",
+    "options": {
+      "arrayValues": {
+        "minValues": 3
+      },
+      "objectKeys": {
+        "minKeys": 3
+      }
+    },
+    "input": {
+      "z": {
+        "b": 1,
+        "a": 2
+      },
+      "a": [
+        "b",
+        "a"
+      ]
+    },
+    "expected": {
+      "z": {
+        "b": 1,
+        "a": 2
+      },
+      "a": [
+        "b",
+        "a"
+      ]
+    }
+  },
+  {
+    "name": "small collections do not stop nested sorting",
+    "options": {
+      "objectKeys": {
+        "minKeys": 3
+      }
+    },
+    "input": {
+      "z": {
+        "c": 1,
+        "b": 2,
+        "a": 3
+      },
+      "a": 1
+    },
+    "expected": {
+      "z": {
+        "a": 3,
+        "b": 2,
+        "c": 1
+      },
+      "a": 1
+    }
+  },
+  {
+    "name": "named keys come first and can change how the rest compare",
+    "options": {
+      "objectKeys": {
+        "overrides": [
+          {
+            "order": [
+              "name",
+              {
+                "key": "version",
+                "sortType": "natural"
+              }
+            ],
+            "pathPattern": ""
+          }
+        ]
+      }
+    },
+    "input": {
+      "item10": 10,
+      "item2": 2,
+      "version": "1",
+      "name": "x"
+    },
+    "expected": {
+      "name": "x",
+      "version": "1",
+      "item2": 2,
+      "item10": 10
+    }
+  },
+  {
+    "name": "named keys can reverse the rest",
+    "options": {
+      "objectKeys": {
+        "overrides": [
+          {
+            "order": [
+              {
+                "key": "name",
+                "order": "desc"
+              }
+            ],
+            "pathPattern": ""
+          }
+        ]
+      }
+    },
+    "input": {
+      "a": 1,
+      "b": 2,
+      "name": "x"
+    },
+    "expected": {
+      "name": "x",
+      "b": 2,
+      "a": 1
+    }
+  },
+  {
+    "name": "overrides apply only at matching paths",
+    "options": {
+      "objectKeys": {
+        "overrides": [
+          {
+            "order": "desc",
+            "pathPattern": "scripts"
+          }
+        ]
+      }
+    },
+    "input": {
+      "scripts": {
+        "a": 1,
+        "z": 2
+      },
+      "other": {
+        "z": 1,
+        "a": 2
+      }
+    },
+    "expected": {
+      "other": {
+        "a": 2,
+        "z": 1
+      },
+      "scripts": {
+        "z": 2,
+        "a": 1
+      }
+    }
+  },
+  {
+    "name": "a later direction clears an earlier named order",
+    "options": {
+      "objectKeys": {
+        "overrides": [
+          {
+            "order": [
+              "a"
+            ],
+            "pathPattern": "**"
+          },
+          {
+            "order": "desc",
+            "pathPattern": ""
+          }
+        ]
+      }
+    },
+    "input": {
+      "a": 1,
+      "m": 3,
+      "z": 2
+    },
+    "expected": {
+      "z": 2,
+      "m": 3,
+      "a": 1
+    }
+  },
+  {
+    "name": "regular expression paths",
+    "options": {
+      "objectKeys": {
+        "order": "desc",
+        "overrides": [
+          {
+            "order": "asc",
+            "pathPattern": {
+              "regex": "^JOBS\\[\"build-test\"\\]\\.steps\\[\\d+\\]$",
+              "flags": "i"
+            }
+          }
+        ]
+      }
+    },
+    "input": {
+      "jobs": {
+        "build-test": {
+          "steps": [
+            {
+              "b": 1,
+              "a": 2
+            }
+          ]
+        },
+        "lint": {
+          "steps": [
+            {
+              "a": 1,
+              "b": 2
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "jobs": {
+        "lint": {
+          "steps": [
+            {
+              "b": 2,
+              "a": 1
+            }
+          ]
+        },
+        "build-test": {
+          "steps": [
+            {
+              "a": 2,
+              "b": 1
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "preserved unknown keys stay beside their neighbors",
+    "options": {
+      "objectKeys": {
+        "overrides": [
+          {
+            "order": [
+              "a",
+              "b",
+              "c"
+            ],
+            "pathPattern": "",
+            "preserveUnknownKeys": true
+          }
+        ]
+      }
+    },
+    "input": {
+      "x": 1,
+      "c": 2,
+      "y": 3,
+      "a": 4,
+      "z": 5,
+      "b": 6
+    },
+    "expected": {
+      "x": 1,
+      "y": 3,
+      "a": 4,
+      "z": 5,
+      "b": 6,
+      "c": 2
+    }
+  },
+  {
+    "name": "preserving unknown keys without a named order sorts everything",
+    "options": {
+      "objectKeys": {
+        "preserveUnknownKeys": true
+      }
+    },
+    "input": {
+      "b": 1,
+      "a": 2
+    },
+    "expected": {
+      "a": 2,
+      "b": 1
+    }
+  },
+  {
+    "name": "numbers compare by value",
+    "options": {},
+    "input": [
+      10,
+      2,
+      -1,
+      1.5
+    ],
+    "expected": [
+      -1,
+      1.5,
+      2,
+      10
+    ]
+  },
+  {
+    "name": "mixed scalars group by type",
+    "options": {},
+    "input": [
+      true,
+      null,
+      "a",
+      2,
+      false
+    ],
+    "expected": [
+      null,
+      false,
+      true,
+      2,
+      "a"
+    ]
+  },
+  {
+    "name": "nested arrays follow scalars and keep their order",
+    "options": {},
+    "input": [
+      [
+        "b"
+      ],
+      "z",
+      [
+        "a"
+      ]
+    ],
+    "expected": [
+      "z",
+      [
+        "b"
+      ],
+      [
+        "a"
+      ]
+    ]
+  },
+  {
+    "name": "objects compare by the first present key",
+    "options": {
+      "arrayValues": {
+        "keys": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "input": [
+      {
+        "id": 2,
+        "label": "first"
+      },
+      {
+        "name": 1
+      },
+      {
+        "id": 2,
+        "label": "second"
+      }
+    ],
+    "expected": [
+      {
+        "name": 1
+      },
+      {
+        "id": 2,
+        "label": "first"
+      },
+      {
+        "id": 2,
+        "label": "second"
+      }
+    ]
+  },
+  {
+    "name": "objects compare by a single key before the fallback keys",
+    "options": {
+      "arrayValues": {
+        "key": "id",
+        "keys": [
+          "name"
+        ]
+      }
+    },
+    "input": [
+      {
+        "id": 3,
+        "name": "a"
+      },
+      {
+        "name": 2
+      },
+      {
+        "id": 1,
+        "name": "z"
+      }
+    ],
+    "expected": [
+      {
+        "id": 1,
+        "name": "z"
+      },
+      {
+        "name": 2
+      },
+      {
+        "id": 3,
+        "name": "a"
+      }
+    ]
+  },
+  {
+    "name": "objects without the comparison key follow null",
+    "options": {
+      "arrayValues": {
+        "key": "id"
+      }
+    },
+    "input": [
+      {
+        "id": 1
+      },
+      {
+        "other": 1
+      },
+      {
+        "id": null
+      }
+    ],
+    "expected": [
+      {
+        "id": null
+      },
+      {
+        "other": 1
+      },
+      {
+        "id": 1
+      }
+    ]
+  },
+  {
+    "name": "natural object fields with fallback keys and ties",
+    "options": {
+      "arrayValues": {
+        "sortType": "natural",
+        "keys": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "input": [
+      {
+        "name": "item10",
+        "label": "last"
+      },
+      {
+        "id": "item2",
+        "label": "first"
+      },
+      {
+        "name": "item2",
+        "label": "second"
+      }
+    ],
+    "expected": [
+      {
+        "id": "item2",
+        "label": "first"
+      },
+      {
+        "label": "second",
+        "name": "item2"
+      },
+      {
+        "label": "last",
+        "name": "item10"
+      }
+    ]
+  },
+  {
+    "name": "objects compare by their serialized text",
+    "options": {},
+    "input": [
+      {
+        "z": 1
+      },
+      {
+        "a": 1
+      }
+    ],
+    "expected": [
+      {
+        "a": 1
+      },
+      {
+        "z": 1
+      }
+    ]
+  },
+  {
+    "name": "lexical serialized objects",
+    "options": {
+      "arrayValues": {
+        "sortType": "lexical"
+      }
+    },
+    "input": [
+      {
+        "a": 1
+      },
+      {
+        "Z": 1
+      }
+    ],
+    "expected": [
+      {
+        "Z": 1
+      },
+      {
+        "a": 1
+      }
+    ]
+  },
+  {
+    "name": "serialized text can follow written key order",
+    "options": {
+      "arrayValues": {
+        "sortType": "lexical",
+        "sortObjectKeysBeforeSerialize": false
+      },
+      "objectKeys": {
+        "minKeys": 9
+      }
+    },
+    "input": [
+      {
+        "b": 1,
+        "a": 1
+      },
+      {
+        "a": 2,
+        "b": 2
+      }
+    ],
+    "expected": [
+      {
+        "a": 2,
+        "b": 2
+      },
+      {
+        "b": 1,
+        "a": 1
+      }
+    ]
+  },
+  {
+    "name": "scalars precede objects",
+    "options": {},
+    "input": [
+      "z",
+      {
+        "a": 1
+      },
+      "a"
+    ],
+    "expected": [
+      "a",
+      "z",
+      {
+        "a": 1
+      }
+    ]
+  },
+  {
+    "name": "descending order puts objects first",
+    "options": {
+      "arrayValues": {
+        "order": "desc"
+      }
+    },
+    "input": [
+      "z",
+      {
+        "a": 1
+      },
+      "a"
+    ],
+    "expected": [
+      {
+        "a": 1
+      },
+      "z",
+      "a"
+    ]
+  },
+  {
+    "name": "objects keep their order without serialization",
+    "options": {
+      "arrayValues": {
+        "serialize": false
+      }
+    },
+    "input": [
+      {
+        "z": 1
+      },
+      "b",
+      {
+        "a": 2
+      },
+      "a"
+    ],
+    "expected": [
+      "a",
+      "b",
+      {
+        "z": 1
+      },
+      {
+        "a": 2
+      }
+    ]
+  },
+  {
+    "name": "descending mixed arrays without serialization",
+    "options": {
+      "arrayValues": {
+        "order": "desc",
+        "serialize": false
+      }
+    },
+    "input": [
+      {
+        "z": 1
+      },
+      "a",
+      {
+        "a": 2
+      },
+      "b"
+    ],
+    "expected": [
+      {
+        "z": 1
+      },
+      {
+        "a": 2
+      },
+      "b",
+      "a"
+    ]
+  }
+]

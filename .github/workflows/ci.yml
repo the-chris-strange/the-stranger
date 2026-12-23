@@ -18,10 +18,10 @@ env:
 
 jobs:
   ci:
-    name: node.js@${{ matrix.node }} CI
     strategy:
       matrix:
         node: [24, 26]
+    name: node.js@${{ matrix.node }} CI
     runs-on: ubuntu-latest
     permissions:
       contents: read

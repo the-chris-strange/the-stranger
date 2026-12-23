@@ -1,0 +1,258 @@
+[
+  {
+    "pattern": "",
+    "path": [],
+    "matches": true
+  },
+  {
+    "pattern": "",
+    "path": [
+      "a"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": "scripts",
+    "path": [
+      "scripts"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "scripts",
+    "path": [
+      "scripts",
+      "a"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": "users[*]",
+    "path": [
+      "users",
+      3
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "users[*]",
+    "path": [
+      "users",
+      "3"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": "users[*]",
+    "path": [
+      "users",
+      3,
+      "name"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": "users[0].name",
+    "path": [
+      "users",
+      0,
+      "name"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "users[0].name",
+    "path": [
+      "users",
+      1,
+      "name"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": "dependencies.*",
+    "path": [
+      "dependencies",
+      "a"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "dependencies.*",
+    "path": [
+      "dependencies",
+      0
+    ],
+    "matches": false
+  },
+  {
+    "pattern": "ts*.json",
+    "path": [
+      "tsconfig"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": "*Dependencies",
+    "path": [
+      "devDependencies"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "a+b",
+    "path": [
+      "a+b"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "a+b",
+    "path": [
+      "aab"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": "**",
+    "path": [],
+    "matches": true
+  },
+  {
+    "pattern": "**",
+    "path": [
+      "a",
+      0,
+      "b"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "**.name",
+    "path": [
+      "name"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "**.name",
+    "path": [
+      "users",
+      0,
+      "name"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "app.**.name",
+    "path": [
+      "app",
+      "name"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "app.**",
+    "path": [
+      "app"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": "app.**.name",
+    "path": [
+      "other",
+      "name"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": {
+      "regex": "eslint\\.probe",
+      "flags": "g"
+    },
+    "path": [
+      "eslint.probe"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": {
+      "regex": "eslint\\.probe",
+      "flags": "g"
+    },
+    "path": [
+      "other"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": {
+      "regex": "^jobs\\[\"build-test\"\\]\\.steps$"
+    },
+    "path": [
+      "jobs",
+      "build-test",
+      "steps"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": {
+      "regex": "^jobs\\..+steps"
+    },
+    "path": [
+      "jobs",
+      "build-test",
+      "steps"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": {
+      "regex": "^$"
+    },
+    "path": [],
+    "matches": true
+  },
+  {
+    "pattern": {
+      "regex": "^tasks\\[\\d+\\]$"
+    },
+    "path": [
+      "tasks",
+      12
+    ],
+    "matches": true
+  },
+  {
+    "pattern": {
+      "regex": "^A\\.b$",
+      "flags": "i"
+    },
+    "path": [
+      "a",
+      "B"
+    ],
+    "matches": true
+  },
+  {
+    "pattern": {
+      "regex": "^(?!private)"
+    },
+    "path": [
+      "private",
+      "a"
+    ],
+    "matches": false
+  },
+  {
+    "pattern": {
+      "regex": "^(?!private)"
+    },
+    "path": [
+      "public"
+    ],
+    "matches": true
+  }
+]

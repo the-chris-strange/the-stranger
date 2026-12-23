@@ -9,6 +9,7 @@
     { "path": "./packages/nx-plugin" },
     { "path": "./packages/ordered" },
     { "path": "./packages/prettier-plugin" },
+    { "path": "./packages/reordered" },
     { "path": "./packages/yarn-config" },
     { "path": "./tools/nx-plugin" }
   ]

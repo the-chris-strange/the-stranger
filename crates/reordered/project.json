@@ -1,0 +1,18 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "reordered",
+  "projectType": "library",
+  "sourceRoot": "crates/reordered/src",
+  "tags": [],
+  "targets": {
+    "format-native": {},
+    "lint-native": {
+      "command": "cargo clippy --locked --all-features --all-targets -- -D warnings && cargo clippy --locked --no-default-features -- -D warnings"
+    },
+    "test-native": {
+      "options": {
+        "all-features": true
+      }
+    }
+  }
+}
