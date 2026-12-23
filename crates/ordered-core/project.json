@@ -1,0 +1,21 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "ordered-core",
+  "projectType": "library",
+  "sourceRoot": "crates/ordered-core/src",
+  "tags": [],
+  "targets": {
+    "cargo:lint": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "cargo fmt --check && cargo clippy --all-features --all-targets -- -D warnings"
+    },
+    "cargo:test": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "cargo test --all-features"
+    }
+  }
+}

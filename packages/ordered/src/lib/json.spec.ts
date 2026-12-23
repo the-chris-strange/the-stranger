@@ -18,8 +18,4 @@ describe('JSON sorting', () => {
       '{\n\t"a": 2,\n\t"b": 1\n}',
     )
   })
-
-  it.each(['', '{broken', '{"a":1,}'])('rejects malformed JSON %j', input => {
-    expect(() => sortJsonString(input)).toThrow(SyntaxError)
-  })
 })

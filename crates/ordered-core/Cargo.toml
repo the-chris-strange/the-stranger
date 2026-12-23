@@ -1,0 +1,27 @@
+[package]
+name = "ordered-core"
+version = "0.0.0"
+description = "Sort JSON with per-path ordering rules, keeping comments and formatting."
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version = "1.88"
+# The name is a placeholder: `ordered` is taken on crates.io.
+publish = false
+
+[features]
+default = ["json"]
+json = ["dep:jsonc-parser", "dep:serde", "dep:serde_json"]
+serde = ["dep:serde", "serde/derive"]
+
+[dependencies]
+icu_collator = "2.4"
+icu_locale_core = "2"
+jsonc-parser = { version = "0.34.2", default-features = false, features = ["cst"], optional = true }
+regress = "0.12"
+ryu-js = "1"
+serde = { version = "1", optional = true }
+serde_json = { version = "1", optional = true }
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }

@@ -22,3 +22,6 @@
 pnpm-workspace.yaml
 
 .nx/self-healing
+
+# sorting would change what these test
+/packages/ordered/fixtures
