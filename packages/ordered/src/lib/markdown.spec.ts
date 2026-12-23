@@ -18,12 +18,8 @@ describe('Markdown frontmatter', () => {
     expect(output.indexOf('b: 2')).toBeLessThan(output.indexOf('a: 1'))
   })
 
-  it.each([
-    '# Heading\n',
-    '--- not a fence\na: 1\n',
-    '---\na: 1\n',
-    '---\na: 1\na: 2\n---\nbody\n',
-  ])('returns unchanged input for absent or invalid frontmatter %j', input => {
+  it('returns invalid frontmatter unchanged', () => {
+    const input = '---\na: 1\na: 2\n---\nbody\n'
     expect(sortFrontmatter(input)).toBe(input)
   })
 })

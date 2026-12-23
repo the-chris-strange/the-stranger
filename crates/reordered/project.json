@@ -1,8 +1,8 @@
 {
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "name": "ordered-core",
+  "name": "reordered",
   "projectType": "library",
-  "sourceRoot": "crates/ordered-core/src",
+  "sourceRoot": "crates/reordered/src",
   "tags": [],
   "targets": {
     "cargo:lint": {

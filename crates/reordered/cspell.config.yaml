@@ -3,7 +3,9 @@ import:
   - ../../cspell.config.yaml
 ignoreWords:
   - dgimsuvy
+  - feff
 words:
   - clippy
   - regress
+  - rfind
   - serde

@@ -1,27 +1,31 @@
 [package]
-name = "ordered-core"
+name = "reordered"
 version = "0.0.0"
-description = "Sort JSON with per-path ordering rules, keeping comments and formatting."
+description = "Sort JSON, YAML and Markdown frontmatter with per-path ordering rules, keeping comments and formatting."
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version = "1.88"
-# The name is a placeholder: `ordered` is taken on crates.io.
+# Unpublished until the port is complete.
 publish = false
 
 [features]
-default = ["json"]
+default = ["frontmatter", "json", "yaml"]
+frontmatter = ["yaml"]
 json = ["dep:jsonc-parser", "dep:serde", "dep:serde_json"]
 serde = ["dep:serde", "serde/derive"]
+yaml = ["dep:rowan", "dep:yaml-edit"]
 
 [dependencies]
 icu_collator = "2.4"
 icu_locale_core = "2"
 jsonc-parser = { version = "0.34.2", default-features = false, features = ["cst"], optional = true }
 regress = "0.12"
+rowan = { version = "0.16", optional = true }
 ryu-js = "1"
 serde = { version = "1", optional = true }
 serde_json = { version = "1", optional = true }
+yaml-edit = { version = "0.3.6", optional = true }
 
 [dev-dependencies]
 serde_json = { version = "1", features = ["preserve_order"] }

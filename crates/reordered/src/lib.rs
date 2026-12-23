@@ -1,16 +1,20 @@
 #![doc = include_str!("../README.md")]
 #![forbid(unsafe_code)]
 // Ordering has no callers when every document format is turned off.
-#![cfg_attr(not(feature = "json"), allow(dead_code))]
+#![cfg_attr(not(any(feature = "json", feature = "yaml")), allow(dead_code))]
 
 mod compare;
 mod error;
+#[cfg(feature = "frontmatter")]
+mod frontmatter;
 #[cfg(feature = "json")]
 mod json;
 pub mod options;
 mod path;
 mod sorter;
 mod value;
+#[cfg(feature = "yaml")]
+mod yaml;
 
 pub use error::Error;
 pub use options::SortOptions;

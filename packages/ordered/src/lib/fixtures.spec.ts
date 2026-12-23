@@ -9,10 +9,11 @@ import type { SortOptions } from './types.js'
 
 import { sortValue } from './core.js'
 import { sortJsonString } from './json.js'
+import { sortFrontmatter } from './markdown.js'
 import { matchesPattern } from './path.js'
 import { sortYamlString } from './yaml.js'
 
-// The Rust crate in crates/ordered-core runs the same cases.
+// The Rust crate in crates/reordered runs the same cases.
 function loadFixtures<T>(name: string): T[] {
   const file = join(import.meta.dirname, '../../fixtures', name)
   // JSON cannot hold regular expressions, so fixtures write them as objects.
@@ -36,6 +37,13 @@ interface PathFixture {
 interface RegexFixture {
   regex: string
   flags?: string
+}
+
+interface TextFixture {
+  expected: string
+  input: string
+  name: string
+  options: SortOptions
 }
 
 interface ValueFixture {
@@ -64,6 +72,22 @@ describe('fixtures shared with the Rust crate', () => {
     },
   )
 
+  it.each(loadFixtures<TextFixture>('yaml.json'))(
+    'sorts YAML text: $name',
+    ({ expected, input, options }) => {
+      // The Rust crate keeps text as written, without the spaces that `yaml` adds.
+      const added = /(?<=\[) | (?=\])| $/gm
+      expect(sortYamlString(input, options).replaceAll(added, '')).toBe(expected)
+    },
+  )
+
+  it.each(loadFixtures<TextFixture>('frontmatter.json'))(
+    'sorts frontmatter: $name',
+    ({ expected, input, options }) => {
+      expect(sortFrontmatter(input, options)).toBe(expected)
+    },
+  )
+
   it.each(loadFixtures<PathFixture>('paths.json'))(
     'matches $pattern against $path: $matches',
     ({ matches, path, pattern }) => {
@@ -73,6 +97,10 @@ describe('fixtures shared with the Rust crate', () => {
 
   it.each(loadFixtures<string>('invalid-json.json'))('rejects JSON %j', input => {
     expect(() => sortJsonString(input)).toThrow(SyntaxError)
+  })
+
+  it.each(loadFixtures<string>('invalid-yaml.json'))('rejects YAML %j', input => {
+    expect(() => sortYamlString(input)).toThrow()
   })
 
   it.each(loadFixtures<string>('invalid-patterns.json'))(

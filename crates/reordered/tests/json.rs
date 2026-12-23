@@ -1,8 +1,8 @@
 //! Text-level behavior that the shared fixtures, which compare compact JSON, cannot show.
 #![cfg(feature = "json")]
 
-use ordered_core::options::{ArrayValueOptions, ObjectKeyOptions, SortOptions};
-use ordered_core::{Error, Sorter};
+use reordered::options::{ArrayValueOptions, ObjectKeyOptions, SortOptions};
+use reordered::{Error, Sorter};
 
 fn sorter() -> Sorter {
     Sorter::new(SortOptions::default()).unwrap()
@@ -73,7 +73,7 @@ fn compares_escaped_keys_by_their_meaning() {
 fn integer_like_keys_follow_the_requested_order() {
     let options = SortOptions {
         object_keys: ObjectKeyOptions {
-            order: Some(ordered_core::options::SortOrder::Desc),
+            order: Some(reordered::options::SortOrder::Desc),
             ..Default::default()
         },
         ..Default::default()
