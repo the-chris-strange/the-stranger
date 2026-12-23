@@ -1,10 +1,10 @@
 //! Runs the cases shared with the TypeScript package.
-#![cfg(all(feature = "frontmatter", feature = "json", feature = "serde"))]
+#![cfg(all(feature = "frontmatter", feature = "package-json", feature = "serde"))]
 
 use std::path::Path;
 
 use reordered::options::PathPattern;
-use reordered::{Error, PathMatcher, PathSegment, SortOptions, Sorter};
+use reordered::{Error, PackageJsonSorter, PathMatcher, PathSegment, SortOptions, Sorter};
 use serde_json::Value;
 
 fn load(name: &str) -> Vec<Value> {
@@ -95,6 +95,26 @@ fn sorts_text() {
                 case["name"]
             );
         }
+    }
+}
+
+#[test]
+fn sorts_package_json() {
+    for case in load("package-json.json") {
+        let first = match case.get("sortOrder") {
+            Some(order) => serde_json::from_value(order.clone()).unwrap(),
+            None => Vec::new(),
+        };
+        let sorter = PackageJsonSorter::new(first);
+        let expected = case["expected"].to_string();
+        let output = sorter.sort(&case["input"].to_string(), None).unwrap();
+        assert_eq!(output, expected, "{}", case["name"]);
+        assert_eq!(
+            sorter.sort(&expected, None).unwrap(),
+            expected,
+            "{} again",
+            case["name"]
+        );
     }
 }
 

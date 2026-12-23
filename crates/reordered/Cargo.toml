@@ -1,7 +1,7 @@
 [package]
 name = "reordered"
 version = "0.0.0"
-description = "Sort JSON, YAML and Markdown frontmatter with per-path ordering rules, keeping comments and formatting."
+description = "Sort JSON, YAML, Markdown frontmatter and package.json with per-path ordering rules, keeping comments and formatting."
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
@@ -10,9 +10,10 @@ rust-version = "1.88"
 publish = false
 
 [features]
-default = ["frontmatter", "json", "yaml"]
+default = ["frontmatter", "json", "package-json", "yaml"]
 frontmatter = ["yaml"]
 json = ["dep:jsonc-parser", "dep:serde", "dep:serde_json"]
+package-json = ["json"]
 serde = ["dep:serde", "serde/derive"]
 yaml = ["dep:rowan", "dep:yaml-edit"]
 

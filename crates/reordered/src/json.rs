@@ -33,9 +33,7 @@ impl Sorter {
     ///
     /// Fails when the text is not standard JSON.
     pub fn json(&self, text: &str) -> Result<String, Error> {
-        // The syntax tree's parser accepts comments and raw line breaks in strings at any setting.
-        serde_json::from_str::<serde::de::IgnoredAny>(text)
-            .map_err(|error| Error::Parse(error.to_string()))?;
+        check_json(text)?;
         self.jsonc(text)
     }
 
@@ -47,11 +45,7 @@ impl Sorter {
     ///
     /// Fails when the text is malformed.
     pub fn jsonc(&self, text: &str) -> Result<String, Error> {
-        let root =
-            CstRootNode::parse(text, &SYNTAX).map_err(|error| Error::Parse(error.to_string()))?;
-        let value = root
-            .value()
-            .ok_or_else(|| Error::Parse("the document is empty".to_owned()))?;
+        let (root, value) = parse(text)?;
         self.sort_node(&value, &mut Vec::new());
         Ok(root.to_string())
     }
@@ -75,10 +69,7 @@ impl Sorter {
             }
         }
         if let Some(order) = self.object_order(path, &keys) {
-            let ranks = ranks(&order, |index| properties[index].child_index());
-            object
-                .sort_properties()
-                .by_key(|property| ranks[&property.child_index()]);
+            move_properties(object, &properties, &order);
         }
     }
 
@@ -91,12 +82,52 @@ impl Sorter {
         }
         let values = || elements.iter().map(value_of).collect();
         if let Some(order) = self.array_order(path, elements.len(), values) {
-            let ranks = ranks(&order, |index| elements[index].child_index());
-            array
-                .sort_elements()
-                .by_key(|element| ranks[&element.child_index()]);
+            sort_array_by(array, &order);
         }
     }
+}
+
+/// Reject text that is not standard JSON.
+///
+/// The syntax tree's parser accepts comments and raw line breaks in strings at any setting.
+pub(crate) fn check_json(text: &str) -> Result<(), Error> {
+    serde_json::from_str::<serde::de::IgnoredAny>(text)
+        .map(|_| ())
+        .map_err(|error| Error::Parse(error.to_string()))
+}
+
+/// Parse text into a syntax tree and its top-level value.
+pub(crate) fn parse(text: &str) -> Result<(CstRootNode, CstNode), Error> {
+    let root =
+        CstRootNode::parse(text, &SYNTAX).map_err(|error| Error::Parse(error.to_string()))?;
+    let value = root
+        .value()
+        .ok_or_else(|| Error::Parse("the document is empty".to_owned()))?;
+    Ok((root, value))
+}
+
+/// Reorder an object, given a function from its keys to the order of their positions.
+#[cfg(feature = "package-json")]
+pub(crate) fn sort_object_by(object: &CstObject, order: impl FnOnce(&[String]) -> Vec<usize>) {
+    let properties = object.properties();
+    let keys: Vec<String> = properties.iter().map(property_name).collect();
+    move_properties(object, &properties, &order(&keys));
+}
+
+fn move_properties(object: &CstObject, properties: &[CstObjectProp], order: &[usize]) {
+    let ranks = ranks(order, |index| properties[index].child_index());
+    object
+        .sort_properties()
+        .by_key(|property| ranks[&property.child_index()]);
+}
+
+/// Reorder an array, given the order of its elements' positions.
+pub(crate) fn sort_array_by(array: &CstArray, order: &[usize]) {
+    let elements = array.elements();
+    let ranks = ranks(order, |index| elements[index].child_index());
+    array
+        .sort_elements()
+        .by_key(|element| ranks[&element.child_index()]);
 }
 
 /// New positions, looked up by where each node sits among its parent's children.
@@ -108,11 +139,11 @@ fn ranks(order: &[usize], child_index: impl Fn(usize) -> usize) -> HashMap<usize
 }
 
 /// Parsing has already rejected names and strings that cannot be decoded.
-fn property_name(property: &CstObjectProp) -> String {
+pub(crate) fn property_name(property: &CstObjectProp) -> String {
     property.decoded_name().unwrap_or_default()
 }
 
-fn value_of(node: &CstNode) -> Value {
+pub(crate) fn value_of(node: &CstNode) -> Value {
     if let CstNode::Container(container) = node {
         return match container {
             CstContainerNode::Array(array) => {

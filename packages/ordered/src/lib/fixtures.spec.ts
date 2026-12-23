@@ -10,6 +10,7 @@ import type { SortOptions } from './types.js'
 import { sortValue } from './core.js'
 import { sortJsonString } from './json.js'
 import { sortFrontmatter } from './markdown.js'
+import { sortPackageJson } from './package-json.js'
 import { matchesPattern } from './path.js'
 import { sortYamlString } from './yaml.js'
 
@@ -26,6 +27,13 @@ function loadFixtures<T>(name: string): T[] {
 
 function toRegExp({ flags, regex }: RegexFixture): RegExp {
   return new RegExp(regex, flags)
+}
+
+interface PackageJsonFixture {
+  expected: unknown
+  input: unknown
+  name: string
+  sortOrder?: string[]
 }
 
 interface PathFixture {
@@ -85,6 +93,15 @@ describe('fixtures shared with the Rust crate', () => {
     'sorts frontmatter: $name',
     ({ expected, input, options }) => {
       expect(sortFrontmatter(input, options)).toBe(expected)
+    },
+  )
+
+  it.each(loadFixtures<PackageJsonFixture>('package-json.json'))(
+    'sorts package.json: $name',
+    ({ expected, input, sortOrder }) => {
+      // This directory has no Yarn or pnpm files.
+      const output = sortPackageJson(input, { cwd: import.meta.dirname, sortOrder })
+      expect(JSON.stringify(output)).toBe(JSON.stringify(expected))
     },
   )
 

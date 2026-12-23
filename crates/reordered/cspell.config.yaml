@@ -2,10 +2,19 @@ version: "0.2"
 import:
   - ../../cspell.config.yaml
 ignoreWords:
+  - Cheung
+  - Cirkel
+  - Schlueter
   - dgimsuvy
   - feff
+  - fisker
 words:
   - clippy
+  - examplestyle
+  - jsnext
+  - npmpkgjsonlint
   - regress
   - rfind
+  - sendemail
   - serde
+  - wireit

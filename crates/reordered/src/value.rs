@@ -14,6 +14,28 @@ pub(crate) enum Value {
 }
 
 impl Value {
+    /// A property's value, if this is an object that has it. A repeated key takes its last value.
+    #[cfg(feature = "package-json")]
+    pub(crate) fn get(&self, key: &str) -> Option<&Value> {
+        let Self::Object(entries) = self else {
+            return None;
+        };
+        let (_, value) = entries.iter().rev().find(|(name, _)| name == key)?;
+        Some(value)
+    }
+
+    /// Whether JavaScript treats this value as true in a condition.
+    #[cfg(feature = "package-json")]
+    pub(crate) fn is_truthy(&self) -> bool {
+        match self {
+            Self::Array(_) | Self::Object(_) => true,
+            Self::Bool(value) => *value,
+            Self::Null => false,
+            Self::Number(value) => *value != 0.0 && !value.is_nan(),
+            Self::String(value) => !value.is_empty(),
+        }
+    }
+
     /// The value of the first of `keys` this object has. A repeated key takes its last value.
     pub(crate) fn first_present(&self, keys: &[String]) -> Option<&Value> {
         let Self::Object(entries) = self else {

@@ -1,6 +1,6 @@
 # reordered
 
-Sort JSON, YAML and Markdown frontmatter with configurable key and array ordering, moving text without reformatting it. This is the Rust version of [Ordered](../../packages/ordered/README.md), in progress: `package.json` is not implemented and the crate is not published yet.
+Sort JSON, YAML, Markdown frontmatter and `package.json` with configurable key and array ordering, moving text without reformatting it. This is the Rust version of [Ordered](../../packages/ordered/README.md), and is not published yet.
 
 ## Usage
 
@@ -52,14 +52,31 @@ A `Sorter` validates its rules once, so reuse it across documents.
 
 In YAML, a comment moves with the entry below it, or with the entry above it when it is indented further than the entries. An anchor stays before its aliases, even if the requested order says otherwise.
 
+### package.json
+
+`PackageJsonSorter` orders a manifest by the conventions of each field instead of by configurable rules. Pass the fields you want before the default order, `PACKAGE_JSON_ORDER`.
+
+```rust
+use reordered::PackageJsonSorter;
+
+let sorter = PackageJsonSorter::new(vec!["type".into()]);
+let sorted = sorter.sort(r#"{ "version": "1.0.0", "name": "example", "type": "module" }"#, None)?;
+
+assert_eq!(sorted, r#"{ "type": "module", "name": "example", "version": "1.0.0" }"#);
+# Ok::<(), reordered::Error>(())
+```
+
+npm orders dependencies differently from Yarn and pnpm. When a manifest does not say which it uses, the second argument is the directory to check for Yarn or pnpm files.
+
 ## Features
 
-| Feature       | Default | Adds                                                       |
-| ------------- | ------- | ---------------------------------------------------------- |
-| `frontmatter` | Yes     | `Sorter::frontmatter`. Also turns on `yaml`.               |
-| `json`        | Yes     | `Sorter::json` and `Sorter::jsonc`                         |
-| `serde`       | No      | Reading and writing options in the TypeScript JSON format. |
-| `yaml`        | Yes     | `Sorter::yaml`                                             |
+| Feature        | Default | Adds                                                       |
+| -------------- | ------- | ---------------------------------------------------------- |
+| `frontmatter`  | Yes     | `Sorter::frontmatter`. Also turns on `yaml`.               |
+| `json`         | Yes     | `Sorter::json` and `Sorter::jsonc`                         |
+| `package-json` | Yes     | `PackageJsonSorter`. Also turns on `json`.                 |
+| `serde`        | No      | Reading and writing options in the TypeScript JSON format. |
+| `yaml`         | Yes     | `Sorter::yaml`                                             |
 
 In serialized options, write a regular expression path pattern as `{ "regex": "^jobs", "flags": "i" }`.
 
@@ -79,6 +96,11 @@ In serialized options, write a regular expression path pattern as `{ "regex": "^
 - **YAML follows version 1.2 more strictly**, so some malformed documents that `sortYamlString` accepts are errors, and a carriage return must come before a line feed.
 - `allowLineSeparatedGroups`, which has no effect in the TypeScript package, is not accepted.
 
+For `package.json`:
+
+- **The working directory is never read.** `sortPackageJson` looks for Yarn and pnpm files there by default; this crate assumes npm unless you pass a directory.
+- **It takes text, not parsed data**, and returns text with its formatting kept.
+
 ## Development
 
 ```bash
@@ -88,3 +110,7 @@ cargo fmt --check
 ```
 
 Both versions run the cases in [`packages/ordered/fixtures`](../../packages/ordered/fixtures). Add a case there when a behavior applies to both.
+
+## License
+
+MIT. The `package.json` support includes work from other projects, listed in the [third-party notices](THIRD_PARTY_NOTICES.md).

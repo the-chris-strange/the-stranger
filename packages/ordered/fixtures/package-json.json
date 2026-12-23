@@ -1,0 +1,3798 @@
+[
+  {
+    "name": "known fields come first, then unknown and private fields",
+    "input": {
+      "_z": 1,
+      "z": 2,
+      "dependencies": {},
+      "_a": 3,
+      "name": "x",
+      "version": "1",
+      "A": 4,
+      "a": 5,
+      "$schema": "s",
+      "exports": "."
+    },
+    "expected": {
+      "$schema": "s",
+      "name": "x",
+      "version": "1",
+      "exports": ".",
+      "dependencies": {},
+      "A": 4,
+      "a": 5,
+      "z": 2,
+      "_a": 3,
+      "_z": 1
+    }
+  },
+  {
+    "name": "requested fields come before the default order",
+    "sortOrder": [
+      "custom",
+      "_custom",
+      "scripts",
+      "custom"
+    ],
+    "input": {
+      "_custom": 1,
+      "scripts": {},
+      "version": "1",
+      "name": "x",
+      "custom": 2
+    },
+    "expected": {
+      "custom": 2,
+      "_custom": 1,
+      "scripts": {},
+      "name": "x",
+      "version": "1"
+    }
+  },
+  {
+    "name": "every field sorts objects by its own rules",
+    "input": {
+      "pnpm": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "markdown": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "preview": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "galleryBanner": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "badges": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "icon": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "publishConfig": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "preferGlobal": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "cpu": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "os": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "languageName": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "volta": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "devEngines": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "engineStrict": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "engines": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "packageManager": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "flat": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "extensionDependencies": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "extensionPack": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "bundleDependencies": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "bundledDependencies": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "optionalDependencies": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "peerDependenciesMeta": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "peerDependencies": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "dependenciesMeta": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "devDependencies": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "dependencies": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "overrides": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "resolutions": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "oclif": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "tap": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "c8": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "nyc": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "mocha": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "jest-stare": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "jest-junit": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "jest": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "ava": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "stylelint": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "remarkConfig": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "release": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "npmpackagejsonlint": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "npmPackageJsonLintConfig": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "npmpkgjsonlint": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "eslintIgnore": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "eslintConfig": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "prettier": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "xo": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "browserslist": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "babel": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "browserify": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "nodemonConfig": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "config": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "nano-staged": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "lint-staged": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "commitlint": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "pre-commit": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "simple-git-hooks": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "husky": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "activationEvents": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "contributes": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "l10n": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "wireit": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "betterScripts": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "scripts": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "binary": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "workspaces": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "files": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "directories": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "man": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "bin": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "assets": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "examplestyle": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "example": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "style": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "typings": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "typesVersions": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "types": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "react-native": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "browser": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "jsnext:main": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "source": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "module": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "unpkg": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "jsdelivr": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "umd:main": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "svelte": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "main": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "exports": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "imports": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "type": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "sideEffects": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "publisher": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "contributors": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "maintainers": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "author": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "qna": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "license": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "funding": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "repository": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "bugs": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "homepage": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "keywords": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "categories": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "description": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "private": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "stableVersion": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "version": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "displayName": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "name": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "$schema": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      }
+    },
+    "expected": {
+      "$schema": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "name": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "displayName": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "version": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "stableVersion": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "private": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "description": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "categories": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "keywords": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "homepage": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "bugs": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "repository": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "funding": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "license": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "qna": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "author": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "maintainers": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "contributors": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "publisher": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "sideEffects": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "type": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "imports": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "exports": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "main": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "svelte": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "umd:main": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "jsdelivr": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "unpkg": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "module": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "source": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "jsnext:main": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "browser": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "react-native": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "types": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "typesVersions": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "typings": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "style": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "example": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "examplestyle": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "assets": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "bin": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "man": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "directories": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "files": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "workspaces": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "binary": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "scripts": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "betterScripts": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "wireit": {
+        "a": 3,
+        "z": {
+          "a": 2,
+          "b": 1
+        }
+      },
+      "l10n": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "contributes": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "activationEvents": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "husky": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "simple-git-hooks": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "pre-commit": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "commitlint": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "lint-staged": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "nano-staged": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "config": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "nodemonConfig": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "browserify": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "babel": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "browserslist": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "xo": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "prettier": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "eslintConfig": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "eslintIgnore": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "npmpkgjsonlint": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "npmPackageJsonLintConfig": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "npmpackagejsonlint": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "release": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "remarkConfig": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "stylelint": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "ava": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "jest": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "jest-junit": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "jest-stare": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "mocha": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "nyc": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "c8": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "tap": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "oclif": {
+        "a": 3,
+        "z": {
+          "a": 2,
+          "b": 1
+        }
+      },
+      "resolutions": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "overrides": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "dependencies": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "devDependencies": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "dependenciesMeta": {
+        "a": 3,
+        "z": {
+          "a": 2,
+          "b": 1
+        }
+      },
+      "peerDependencies": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "peerDependenciesMeta": {
+        "a": 3,
+        "z": {
+          "a": 2,
+          "b": 1
+        }
+      },
+      "optionalDependencies": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "bundledDependencies": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "bundleDependencies": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "extensionPack": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "extensionDependencies": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "flat": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "packageManager": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "engines": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "engineStrict": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "devEngines": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "volta": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "languageName": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "os": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "cpu": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "preferGlobal": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "publishConfig": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "icon": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "badges": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "galleryBanner": {
+        "a": 3,
+        "z": {
+          "b": 1,
+          "a": 2
+        }
+      },
+      "preview": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "markdown": {
+        "z": {
+          "b": 1,
+          "a": 2
+        },
+        "a": 3
+      },
+      "pnpm": {
+        "a": 3,
+        "z": {
+          "a": 2,
+          "b": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "every field sorts lists by its own rules",
+    "input": {
+      "pnpm": [
+        "b",
+        "a",
+        "b"
+      ],
+      "markdown": [
+        "b",
+        "a",
+        "b"
+      ],
+      "preview": [
+        "b",
+        "a",
+        "b"
+      ],
+      "galleryBanner": [
+        "b",
+        "a",
+        "b"
+      ],
+      "badges": [
+        "b",
+        "a",
+        "b"
+      ],
+      "icon": [
+        "b",
+        "a",
+        "b"
+      ],
+      "publishConfig": [
+        "b",
+        "a",
+        "b"
+      ],
+      "preferGlobal": [
+        "b",
+        "a",
+        "b"
+      ],
+      "cpu": [
+        "b",
+        "a",
+        "b"
+      ],
+      "os": [
+        "b",
+        "a",
+        "b"
+      ],
+      "languageName": [
+        "b",
+        "a",
+        "b"
+      ],
+      "volta": [
+        "b",
+        "a",
+        "b"
+      ],
+      "devEngines": [
+        "b",
+        "a",
+        "b"
+      ],
+      "engineStrict": [
+        "b",
+        "a",
+        "b"
+      ],
+      "engines": [
+        "b",
+        "a",
+        "b"
+      ],
+      "packageManager": [
+        "b",
+        "a",
+        "b"
+      ],
+      "flat": [
+        "b",
+        "a",
+        "b"
+      ],
+      "extensionDependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "extensionPack": [
+        "b",
+        "a",
+        "b"
+      ],
+      "bundleDependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "bundledDependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "optionalDependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "peerDependenciesMeta": [
+        "b",
+        "a",
+        "b"
+      ],
+      "peerDependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "dependenciesMeta": [
+        "b",
+        "a",
+        "b"
+      ],
+      "devDependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "dependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "overrides": [
+        "b",
+        "a",
+        "b"
+      ],
+      "resolutions": [
+        "b",
+        "a",
+        "b"
+      ],
+      "oclif": [
+        "b",
+        "a",
+        "b"
+      ],
+      "tap": [
+        "b",
+        "a",
+        "b"
+      ],
+      "c8": [
+        "b",
+        "a",
+        "b"
+      ],
+      "nyc": [
+        "b",
+        "a",
+        "b"
+      ],
+      "mocha": [
+        "b",
+        "a",
+        "b"
+      ],
+      "jest-stare": [
+        "b",
+        "a",
+        "b"
+      ],
+      "jest-junit": [
+        "b",
+        "a",
+        "b"
+      ],
+      "jest": [
+        "b",
+        "a",
+        "b"
+      ],
+      "ava": [
+        "b",
+        "a",
+        "b"
+      ],
+      "stylelint": [
+        "b",
+        "a",
+        "b"
+      ],
+      "remarkConfig": [
+        "b",
+        "a",
+        "b"
+      ],
+      "release": [
+        "b",
+        "a",
+        "b"
+      ],
+      "npmpackagejsonlint": [
+        "b",
+        "a",
+        "b"
+      ],
+      "npmPackageJsonLintConfig": [
+        "b",
+        "a",
+        "b"
+      ],
+      "npmpkgjsonlint": [
+        "b",
+        "a",
+        "b"
+      ],
+      "eslintIgnore": [
+        "b",
+        "a",
+        "b"
+      ],
+      "eslintConfig": [
+        "b",
+        "a",
+        "b"
+      ],
+      "prettier": [
+        "b",
+        "a",
+        "b"
+      ],
+      "xo": [
+        "b",
+        "a",
+        "b"
+      ],
+      "browserslist": [
+        "b",
+        "a",
+        "b"
+      ],
+      "babel": [
+        "b",
+        "a",
+        "b"
+      ],
+      "browserify": [
+        "b",
+        "a",
+        "b"
+      ],
+      "nodemonConfig": [
+        "b",
+        "a",
+        "b"
+      ],
+      "config": [
+        "b",
+        "a",
+        "b"
+      ],
+      "nano-staged": [
+        "b",
+        "a",
+        "b"
+      ],
+      "lint-staged": [
+        "b",
+        "a",
+        "b"
+      ],
+      "commitlint": [
+        "b",
+        "a",
+        "b"
+      ],
+      "pre-commit": [
+        "b",
+        "a",
+        "b"
+      ],
+      "simple-git-hooks": [
+        "b",
+        "a",
+        "b"
+      ],
+      "husky": [
+        "b",
+        "a",
+        "b"
+      ],
+      "activationEvents": [
+        "b",
+        "a",
+        "b"
+      ],
+      "contributes": [
+        "b",
+        "a",
+        "b"
+      ],
+      "l10n": [
+        "b",
+        "a",
+        "b"
+      ],
+      "wireit": [
+        "b",
+        "a",
+        "b"
+      ],
+      "betterScripts": [
+        "b",
+        "a",
+        "b"
+      ],
+      "scripts": [
+        "b",
+        "a",
+        "b"
+      ],
+      "binary": [
+        "b",
+        "a",
+        "b"
+      ],
+      "workspaces": [
+        "b",
+        "a",
+        "b"
+      ],
+      "files": [
+        "b",
+        "a",
+        "b"
+      ],
+      "directories": [
+        "b",
+        "a",
+        "b"
+      ],
+      "man": [
+        "b",
+        "a",
+        "b"
+      ],
+      "bin": [
+        "b",
+        "a",
+        "b"
+      ],
+      "assets": [
+        "b",
+        "a",
+        "b"
+      ],
+      "examplestyle": [
+        "b",
+        "a",
+        "b"
+      ],
+      "example": [
+        "b",
+        "a",
+        "b"
+      ],
+      "style": [
+        "b",
+        "a",
+        "b"
+      ],
+      "typings": [
+        "b",
+        "a",
+        "b"
+      ],
+      "typesVersions": [
+        "b",
+        "a",
+        "b"
+      ],
+      "types": [
+        "b",
+        "a",
+        "b"
+      ],
+      "react-native": [
+        "b",
+        "a",
+        "b"
+      ],
+      "browser": [
+        "b",
+        "a",
+        "b"
+      ],
+      "jsnext:main": [
+        "b",
+        "a",
+        "b"
+      ],
+      "source": [
+        "b",
+        "a",
+        "b"
+      ],
+      "module": [
+        "b",
+        "a",
+        "b"
+      ],
+      "unpkg": [
+        "b",
+        "a",
+        "b"
+      ],
+      "jsdelivr": [
+        "b",
+        "a",
+        "b"
+      ],
+      "umd:main": [
+        "b",
+        "a",
+        "b"
+      ],
+      "svelte": [
+        "b",
+        "a",
+        "b"
+      ],
+      "main": [
+        "b",
+        "a",
+        "b"
+      ],
+      "exports": [
+        "b",
+        "a",
+        "b"
+      ],
+      "imports": [
+        "b",
+        "a",
+        "b"
+      ],
+      "type": [
+        "b",
+        "a",
+        "b"
+      ],
+      "sideEffects": [
+        "b",
+        "a",
+        "b"
+      ],
+      "publisher": [
+        "b",
+        "a",
+        "b"
+      ],
+      "contributors": [
+        "b",
+        "a",
+        "b"
+      ],
+      "maintainers": [
+        "b",
+        "a",
+        "b"
+      ],
+      "author": [
+        "b",
+        "a",
+        "b"
+      ],
+      "qna": [
+        "b",
+        "a",
+        "b"
+      ],
+      "license": [
+        "b",
+        "a",
+        "b"
+      ],
+      "funding": [
+        "b",
+        "a",
+        "b"
+      ],
+      "repository": [
+        "b",
+        "a",
+        "b"
+      ],
+      "bugs": [
+        "b",
+        "a",
+        "b"
+      ],
+      "homepage": [
+        "b",
+        "a",
+        "b"
+      ],
+      "keywords": [
+        "b",
+        "a",
+        "b"
+      ],
+      "categories": [
+        "b",
+        "a",
+        "b"
+      ],
+      "description": [
+        "b",
+        "a",
+        "b"
+      ],
+      "private": [
+        "b",
+        "a",
+        "b"
+      ],
+      "stableVersion": [
+        "b",
+        "a",
+        "b"
+      ],
+      "version": [
+        "b",
+        "a",
+        "b"
+      ],
+      "displayName": [
+        "b",
+        "a",
+        "b"
+      ],
+      "name": [
+        "b",
+        "a",
+        "b"
+      ],
+      "$schema": [
+        "b",
+        "a",
+        "b"
+      ]
+    },
+    "expected": {
+      "$schema": [
+        "b",
+        "a",
+        "b"
+      ],
+      "name": [
+        "b",
+        "a",
+        "b"
+      ],
+      "displayName": [
+        "b",
+        "a",
+        "b"
+      ],
+      "version": [
+        "b",
+        "a",
+        "b"
+      ],
+      "stableVersion": [
+        "b",
+        "a",
+        "b"
+      ],
+      "private": [
+        "b",
+        "a",
+        "b"
+      ],
+      "description": [
+        "b",
+        "a",
+        "b"
+      ],
+      "categories": [
+        "b",
+        "a"
+      ],
+      "keywords": [
+        "b",
+        "a"
+      ],
+      "homepage": [
+        "b",
+        "a",
+        "b"
+      ],
+      "bugs": [
+        "b",
+        "a",
+        "b"
+      ],
+      "repository": [
+        "b",
+        "a",
+        "b"
+      ],
+      "funding": [
+        "b",
+        "a",
+        "b"
+      ],
+      "license": [
+        "b",
+        "a",
+        "b"
+      ],
+      "qna": [
+        "b",
+        "a",
+        "b"
+      ],
+      "author": [
+        "b",
+        "a",
+        "b"
+      ],
+      "maintainers": [
+        "b",
+        "a",
+        "b"
+      ],
+      "contributors": [
+        "b",
+        "a",
+        "b"
+      ],
+      "publisher": [
+        "b",
+        "a",
+        "b"
+      ],
+      "sideEffects": [
+        "b",
+        "a",
+        "b"
+      ],
+      "type": [
+        "b",
+        "a",
+        "b"
+      ],
+      "imports": [
+        "b",
+        "a",
+        "b"
+      ],
+      "exports": [
+        "b",
+        "a",
+        "b"
+      ],
+      "main": [
+        "b",
+        "a",
+        "b"
+      ],
+      "svelte": [
+        "b",
+        "a",
+        "b"
+      ],
+      "umd:main": [
+        "b",
+        "a",
+        "b"
+      ],
+      "jsdelivr": [
+        "b",
+        "a",
+        "b"
+      ],
+      "unpkg": [
+        "b",
+        "a",
+        "b"
+      ],
+      "module": [
+        "b",
+        "a",
+        "b"
+      ],
+      "source": [
+        "b",
+        "a",
+        "b"
+      ],
+      "jsnext:main": [
+        "b",
+        "a",
+        "b"
+      ],
+      "browser": [
+        "b",
+        "a",
+        "b"
+      ],
+      "react-native": [
+        "b",
+        "a",
+        "b"
+      ],
+      "types": [
+        "b",
+        "a",
+        "b"
+      ],
+      "typesVersions": [
+        "b",
+        "a",
+        "b"
+      ],
+      "typings": [
+        "b",
+        "a",
+        "b"
+      ],
+      "style": [
+        "b",
+        "a",
+        "b"
+      ],
+      "example": [
+        "b",
+        "a",
+        "b"
+      ],
+      "examplestyle": [
+        "b",
+        "a",
+        "b"
+      ],
+      "assets": [
+        "b",
+        "a",
+        "b"
+      ],
+      "bin": [
+        "b",
+        "a",
+        "b"
+      ],
+      "man": [
+        "b",
+        "a",
+        "b"
+      ],
+      "directories": [
+        "b",
+        "a",
+        "b"
+      ],
+      "files": [
+        "b",
+        "a"
+      ],
+      "workspaces": [
+        "b",
+        "a",
+        "b"
+      ],
+      "binary": [
+        "b",
+        "a",
+        "b"
+      ],
+      "scripts": [
+        "b",
+        "a",
+        "b"
+      ],
+      "betterScripts": [
+        "b",
+        "a",
+        "b"
+      ],
+      "wireit": [
+        "b",
+        "a",
+        "b"
+      ],
+      "l10n": [
+        "b",
+        "a",
+        "b"
+      ],
+      "contributes": [
+        "b",
+        "a",
+        "b"
+      ],
+      "activationEvents": [
+        "b",
+        "a"
+      ],
+      "husky": [
+        "b",
+        "a",
+        "b"
+      ],
+      "simple-git-hooks": [
+        "b",
+        "a",
+        "b"
+      ],
+      "pre-commit": [
+        "b",
+        "a",
+        "b"
+      ],
+      "commitlint": [
+        "b",
+        "a",
+        "b"
+      ],
+      "lint-staged": [
+        "b",
+        "a",
+        "b"
+      ],
+      "nano-staged": [
+        "b",
+        "a",
+        "b"
+      ],
+      "config": [
+        "b",
+        "a",
+        "b"
+      ],
+      "nodemonConfig": [
+        "b",
+        "a",
+        "b"
+      ],
+      "browserify": [
+        "b",
+        "a",
+        "b"
+      ],
+      "babel": [
+        "b",
+        "a",
+        "b"
+      ],
+      "browserslist": [
+        "b",
+        "a",
+        "b"
+      ],
+      "xo": [
+        "b",
+        "a",
+        "b"
+      ],
+      "prettier": [
+        "b",
+        "a",
+        "b"
+      ],
+      "eslintConfig": [
+        "b",
+        "a",
+        "b"
+      ],
+      "eslintIgnore": [
+        "b",
+        "a",
+        "b"
+      ],
+      "npmpkgjsonlint": [
+        "b",
+        "a",
+        "b"
+      ],
+      "npmPackageJsonLintConfig": [
+        "b",
+        "a",
+        "b"
+      ],
+      "npmpackagejsonlint": [
+        "b",
+        "a",
+        "b"
+      ],
+      "release": [
+        "b",
+        "a",
+        "b"
+      ],
+      "remarkConfig": [
+        "b",
+        "a",
+        "b"
+      ],
+      "stylelint": [
+        "b",
+        "a",
+        "b"
+      ],
+      "ava": [
+        "b",
+        "a",
+        "b"
+      ],
+      "jest": [
+        "b",
+        "a",
+        "b"
+      ],
+      "jest-junit": [
+        "b",
+        "a",
+        "b"
+      ],
+      "jest-stare": [
+        "b",
+        "a",
+        "b"
+      ],
+      "mocha": [
+        "b",
+        "a",
+        "b"
+      ],
+      "nyc": [
+        "b",
+        "a",
+        "b"
+      ],
+      "c8": [
+        "b",
+        "a",
+        "b"
+      ],
+      "tap": [
+        "b",
+        "a",
+        "b"
+      ],
+      "oclif": [
+        "b",
+        "a",
+        "b"
+      ],
+      "resolutions": [
+        "b",
+        "a",
+        "b"
+      ],
+      "overrides": [
+        "b",
+        "a",
+        "b"
+      ],
+      "dependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "devDependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "dependenciesMeta": [
+        "b",
+        "a",
+        "b"
+      ],
+      "peerDependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "peerDependenciesMeta": [
+        "b",
+        "a",
+        "b"
+      ],
+      "optionalDependencies": [
+        "b",
+        "a",
+        "b"
+      ],
+      "bundledDependencies": [
+        "a",
+        "b"
+      ],
+      "bundleDependencies": [
+        "a",
+        "b"
+      ],
+      "extensionPack": [
+        "a",
+        "b"
+      ],
+      "extensionDependencies": [
+        "a",
+        "b"
+      ],
+      "flat": [
+        "b",
+        "a",
+        "b"
+      ],
+      "packageManager": [
+        "b",
+        "a",
+        "b"
+      ],
+      "engines": [
+        "b",
+        "a",
+        "b"
+      ],
+      "engineStrict": [
+        "b",
+        "a",
+        "b"
+      ],
+      "devEngines": [
+        "b",
+        "a",
+        "b"
+      ],
+      "volta": [
+        "b",
+        "a",
+        "b"
+      ],
+      "languageName": [
+        "b",
+        "a",
+        "b"
+      ],
+      "os": [
+        "b",
+        "a",
+        "b"
+      ],
+      "cpu": [
+        "b",
+        "a",
+        "b"
+      ],
+      "preferGlobal": [
+        "b",
+        "a",
+        "b"
+      ],
+      "publishConfig": [
+        "b",
+        "a",
+        "b"
+      ],
+      "icon": [
+        "b",
+        "a",
+        "b"
+      ],
+      "badges": [
+        "b",
+        "a",
+        "b"
+      ],
+      "galleryBanner": [
+        "b",
+        "a",
+        "b"
+      ],
+      "preview": [
+        "b",
+        "a",
+        "b"
+      ],
+      "markdown": [
+        "b",
+        "a",
+        "b"
+      ],
+      "pnpm": [
+        "b",
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "lists with other values are unchanged",
+    "input": {
+      "keywords": [
+        "z",
+        1,
+        "z"
+      ],
+      "bundledDependencies": [
+        "z",
+        1,
+        "a"
+      ]
+    },
+    "expected": {
+      "keywords": [
+        "z",
+        1,
+        "z"
+      ],
+      "bundledDependencies": [
+        "z",
+        1,
+        "a"
+      ]
+    }
+  },
+  {
+    "name": "records with conventional keys",
+    "input": {
+      "bugs": {
+        "extra": 1,
+        "email": "",
+        "url": ""
+      },
+      "repository": {
+        "z": 1,
+        "url": "",
+        "type": ""
+      },
+      "author": {
+        "z": 1,
+        "url": "",
+        "email": "",
+        "name": ""
+      },
+      "maintainers": [
+        {
+          "url": "",
+          "name": ""
+        },
+        "text"
+      ],
+      "directories": {
+        "extra": "",
+        "test": "",
+        "bin": "",
+        "lib": ""
+      },
+      "binary": {
+        "z": "",
+        "host": "",
+        "module_name": ""
+      },
+      "badges": [
+        {
+          "extra": "",
+          "href": "",
+          "url": "",
+          "description": ""
+        }
+      ],
+      "volta": {
+        "z": "",
+        "yarn": "",
+        "npm": "",
+        "node": ""
+      },
+      "devEngines": {
+        "runtime": {
+          "z": 1,
+          "a": 2
+        },
+        "packageManager": {
+          "extra": "",
+          "onFail": "",
+          "version": "",
+          "name": ""
+        }
+      }
+    },
+    "expected": {
+      "bugs": {
+        "url": "",
+        "email": "",
+        "extra": 1
+      },
+      "repository": {
+        "type": "",
+        "url": "",
+        "z": 1
+      },
+      "author": {
+        "name": "",
+        "email": "",
+        "url": "",
+        "z": 1
+      },
+      "maintainers": [
+        {
+          "name": "",
+          "url": ""
+        },
+        "text"
+      ],
+      "directories": {
+        "lib": "",
+        "bin": "",
+        "test": "",
+        "extra": ""
+      },
+      "binary": {
+        "module_name": "",
+        "host": "",
+        "z": ""
+      },
+      "devEngines": {
+        "runtime": {
+          "z": 1,
+          "a": 2
+        },
+        "packageManager": {
+          "name": "",
+          "version": "",
+          "onFail": "",
+          "extra": ""
+        }
+      },
+      "volta": {
+        "node": "",
+        "npm": "",
+        "yarn": "",
+        "z": ""
+      },
+      "badges": [
+        {
+          "description": "",
+          "url": "",
+          "href": "",
+          "extra": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "exports keep condition order with default last",
+    "input": {
+      "exports": {
+        "default": {
+          "default": "",
+          "require": "",
+          "import": ""
+        },
+        "./z": {
+          "default": "",
+          "node": {
+            "default": "",
+            "custom": ""
+          },
+          "import": ""
+        },
+        "./a": [
+          {
+            "default": "",
+            "import": ""
+          }
+        ],
+        "node": ""
+      }
+    },
+    "expected": {
+      "exports": {
+        "./z": {
+          "node": {
+            "custom": "",
+            "default": ""
+          },
+          "import": "",
+          "default": ""
+        },
+        "./a": [
+          {
+            "default": "",
+            "import": ""
+          }
+        ],
+        "node": "",
+        "default": {
+          "require": "",
+          "import": "",
+          "default": ""
+        }
+      }
+    }
+  },
+  {
+    "name": "scripts stay with their variants and hooks",
+    "input": {
+      "scripts": {
+        "build:types": "",
+        "build-other": "",
+        "posttest": "",
+        "pretest": "",
+        "test": "",
+        "build:js:min": "",
+        "build": "",
+        "build:js": "",
+        "foo": "",
+        "prefoo": "",
+        "postfoo": "",
+        "prepublishOnly": "",
+        "build::x": ""
+      },
+      "betterScripts": {
+        "postinstall": "",
+        "z": "",
+        "preinstall": ""
+      }
+    },
+    "expected": {
+      "scripts": {
+        "build": "",
+        "build::x": "",
+        "build:js": "",
+        "build:js:min": "",
+        "build:types": "",
+        "build-other": "",
+        "prefoo": "",
+        "foo": "",
+        "postfoo": "",
+        "prepublishOnly": "",
+        "pretest": "",
+        "test": "",
+        "posttest": ""
+      },
+      "betterScripts": {
+        "preinstall": "",
+        "postinstall": "",
+        "z": ""
+      }
+    }
+  },
+  {
+    "name": "scripts keep their order when one runs others in sequence",
+    "input": {
+      "devDependencies": {
+        "npm-run-all2": "1"
+      },
+      "scripts": {
+        "task:z": "",
+        "all": "echo && run-s task:*",
+        "task:a": "",
+        "prez": "",
+        "z": ""
+      }
+    },
+    "expected": {
+      "scripts": {
+        "task:z": "",
+        "all": "echo && run-s task:*",
+        "task:a": "",
+        "prez": "",
+        "z": ""
+      },
+      "devDependencies": {
+        "npm-run-all2": "1"
+      }
+    }
+  },
+  {
+    "name": "scripts keep their order for npm-run-all in sequence",
+    "input": {
+      "devDependencies": {
+        "npm-run-all2": "1"
+      },
+      "scripts": {
+        "task:z": "",
+        "all": "npm-run-all --serial task:*",
+        "task:a": "",
+        "prez": "",
+        "z": ""
+      }
+    },
+    "expected": {
+      "scripts": {
+        "task:z": "",
+        "all": "npm-run-all --serial task:*",
+        "task:a": "",
+        "prez": "",
+        "z": ""
+      },
+      "devDependencies": {
+        "npm-run-all2": "1"
+      }
+    }
+  },
+  {
+    "name": "scripts sort when others run in parallel",
+    "input": {
+      "devDependencies": {
+        "npm-run-all2": "1"
+      },
+      "scripts": {
+        "task:z": "",
+        "all": "run-p task:*",
+        "task:a": "",
+        "prez": "",
+        "z": ""
+      }
+    },
+    "expected": {
+      "scripts": {
+        "all": "run-p task:*",
+        "task:a": "",
+        "task:z": "",
+        "prez": "",
+        "z": ""
+      },
+      "devDependencies": {
+        "npm-run-all2": "1"
+      }
+    }
+  },
+  {
+    "name": "npm sorts dependencies by locale",
+    "input": {
+      "packageManager": "npm@11",
+      "overrides": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      },
+      "dependencies": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      },
+      "devDependencies": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      },
+      "peerDependencies": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      },
+      "optionalDependencies": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      }
+    },
+    "expected": {
+      "overrides": {
+        "a": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "a-b": 1,
+        "B": 1,
+        "z": 1,
+        "Z": 1
+      },
+      "dependencies": {
+        "a": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "a-b": 1,
+        "B": 1,
+        "z": 1,
+        "Z": 1
+      },
+      "devDependencies": {
+        "a": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "a-b": 1,
+        "B": 1,
+        "z": 1,
+        "Z": 1
+      },
+      "peerDependencies": {
+        "a": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "a-b": 1,
+        "B": 1,
+        "z": 1,
+        "Z": 1
+      },
+      "optionalDependencies": {
+        "a": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "a-b": 1,
+        "B": 1,
+        "z": 1,
+        "Z": 1
+      },
+      "packageManager": "npm@11"
+    }
+  },
+  {
+    "name": "other managers sort dependencies by code unit",
+    "input": {
+      "packageManager": "pnpm@10",
+      "overrides": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      },
+      "dependencies": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      },
+      "devDependencies": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      },
+      "peerDependencies": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      },
+      "optionalDependencies": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      }
+    },
+    "expected": {
+      "overrides": {
+        "B": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "z": 1
+      },
+      "dependencies": {
+        "B": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "z": 1
+      },
+      "devDependencies": {
+        "B": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "z": 1
+      },
+      "peerDependencies": {
+        "B": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "z": 1
+      },
+      "optionalDependencies": {
+        "B": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "z": 1
+      },
+      "packageManager": "pnpm@10"
+    }
+  },
+  {
+    "name": "devEngines decides the manager before pnpm and engines",
+    "input": {
+      "devEngines": {
+        "packageManager": {
+          "name": "npm"
+        }
+      },
+      "pnpm": {},
+      "dependencies": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      }
+    },
+    "expected": {
+      "dependencies": {
+        "a": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "a-b": 1,
+        "B": 1,
+        "z": 1,
+        "Z": 1
+      },
+      "devEngines": {
+        "packageManager": {
+          "name": "npm"
+        }
+      },
+      "pnpm": {}
+    }
+  },
+  {
+    "name": "a pnpm field decides the manager before engines",
+    "input": {
+      "pnpm": {
+        "x": 1
+      },
+      "engines": {
+        "npm": "*"
+      },
+      "dependencies": {
+        "z": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "B": 1
+      }
+    },
+    "expected": {
+      "dependencies": {
+        "B": 1,
+        "Z": 1,
+        "a": 1,
+        "a-b": 1,
+        "a_b": {
+          "z": 1,
+          "a": 2
+        },
+        "z": 1
+      },
+      "engines": {
+        "npm": "*"
+      },
+      "pnpm": {
+        "x": 1
+      }
+    }
+  },
+  {
+    "name": "dependency metadata sorts by package and recurses",
+    "input": {
+      "dependenciesMeta": {
+        "z@1": {
+          "z": {
+            "z": 1,
+            "a": 2
+          },
+          "a": 1
+        },
+        "@s/a@2": {},
+        "a@2": {},
+        "a@1": {}
+      },
+      "peerDependenciesMeta": {
+        "z": {
+          "z": 1,
+          "a": 2
+        },
+        "a": [
+          "z",
+          "a"
+        ]
+      },
+      "oclif": {
+        "z": {
+          "z": 1,
+          "a": 2
+        },
+        "a": [
+          {
+            "z": 1,
+            "a": 2
+          }
+        ]
+      }
+    },
+    "expected": {
+      "oclif": {
+        "a": [
+          {
+            "z": 1,
+            "a": 2
+          }
+        ],
+        "z": {
+          "a": 2,
+          "z": 1
+        }
+      },
+      "dependenciesMeta": {
+        "@s/a@2": {},
+        "a@2": {},
+        "a@1": {},
+        "z@1": {
+          "a": 1,
+          "z": {
+            "a": 2,
+            "z": 1
+          }
+        }
+      },
+      "peerDependenciesMeta": {
+        "a": [
+          "z",
+          "a"
+        ],
+        "z": {
+          "a": 2,
+          "z": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "workspaces sort packages and the catalog",
+    "input": {
+      "workspaces": {
+        "z": 1,
+        "catalog": {
+          "Z": {
+            "z": 1,
+            "a": 2
+          },
+          "a": "1"
+        },
+        "packages": [
+          "z",
+          "a",
+          "z"
+        ]
+      }
+    },
+    "expected": {
+      "workspaces": {
+        "packages": [
+          "a",
+          "z"
+        ],
+        "catalog": {
+          "a": "1",
+          "Z": {
+            "z": 1,
+            "a": 2
+          }
+        },
+        "z": 1
+      }
+    }
+  },
+  {
+    "name": "ESLint and Prettier configuration",
+    "input": {
+      "eslintConfig": {
+        "globals": {
+          "z": 1,
+          "a": 1
+        },
+        "overrides": [
+          {
+            "rules": {
+              "@s/p/z": 1,
+              "p/a": 1,
+              "z": [
+                {
+                  "z": 1,
+                  "a": 2
+                }
+              ],
+              "a": 1
+            },
+            "extends": [
+              "z",
+              "a"
+            ],
+            "files": [
+              "z",
+              "a"
+            ],
+            "env": {
+              "z": 1,
+              "a": 1
+            }
+          }
+        ],
+        "settings": {
+          "z": {
+            "z": 1,
+            "a": 2
+          },
+          "a": 1
+        },
+        "custom": 1,
+        "env": {
+          "z": 1,
+          "a": 1
+        }
+      },
+      "prettier": {
+        "overrides": [
+          {
+            "options": {
+              "z": 1,
+              "a": 1
+            },
+            "files": [
+              "z",
+              "a"
+            ]
+          }
+        ],
+        "z": 1,
+        "a": 1
+      }
+    },
+    "expected": {
+      "prettier": {
+        "a": 1,
+        "z": 1,
+        "overrides": [
+          {
+            "files": [
+              "z",
+              "a"
+            ],
+            "options": {
+              "a": 1,
+              "z": 1
+            }
+          }
+        ]
+      },
+      "eslintConfig": {
+        "env": {
+          "a": 1,
+          "z": 1
+        },
+        "settings": {
+          "a": 1,
+          "z": {
+            "z": 1,
+            "a": 2
+          }
+        },
+        "overrides": [
+          {
+            "files": [
+              "z",
+              "a"
+            ],
+            "env": {
+              "a": 1,
+              "z": 1
+            },
+            "extends": [
+              "z",
+              "a"
+            ],
+            "rules": {
+              "a": 1,
+              "z": [
+                {
+                  "z": 1,
+                  "a": 2
+                }
+              ],
+              "p/a": 1,
+              "@s/p/z": 1
+            }
+          }
+        ],
+        "globals": {
+          "a": 1,
+          "z": 1
+        },
+        "custom": 1
+      }
+    }
+  },
+  {
+    "name": "wireit scripts and git hooks",
+    "input": {
+      "wireit": {
+        "z": {
+          "service": {
+            "z": 1,
+            "readyWhen": {
+              "z": 1,
+              "a": 1
+            }
+          },
+          "env": {
+            "Z": {
+              "default": "",
+              "external": true,
+              "z": ""
+            },
+            "A": ""
+          },
+          "output": [
+            "z",
+            "a"
+          ],
+          "dependencies": [
+            {
+              "cascade": false,
+              "script": "z"
+            },
+            "a"
+          ],
+          "command": ""
+        },
+        "a": {}
+      },
+      "husky": {
+        "z": 1,
+        "hooks": {
+          "pre-push": "",
+          "z": "",
+          "commit-msg": "",
+          "pre-commit": ""
+        },
+        "a": 1
+      },
+      "simple-git-hooks": {
+        "pre-push": "",
+        "z": "",
+        "commit-msg": "",
+        "pre-commit": ""
+      }
+    },
+    "expected": {
+      "wireit": {
+        "a": {},
+        "z": {
+          "command": "",
+          "dependencies": [
+            {
+              "script": "z",
+              "cascade": false
+            },
+            "a"
+          ],
+          "output": [
+            "z",
+            "a"
+          ],
+          "env": {
+            "A": "",
+            "Z": {
+              "external": true,
+              "default": "",
+              "z": ""
+            }
+          },
+          "service": {
+            "readyWhen": {
+              "a": 1,
+              "z": 1
+            },
+            "z": 1
+          }
+        }
+      },
+      "husky": {
+        "z": 1,
+        "hooks": {
+          "pre-commit": "",
+          "commit-msg": "",
+          "pre-push": "",
+          "z": ""
+        },
+        "a": 1
+      },
+      "simple-git-hooks": {
+        "pre-commit": "",
+        "commit-msg": "",
+        "pre-push": "",
+        "z": ""
+      }
+    }
+  },
+  {
+    "name": "pnpm settings and overrides",
+    "input": {
+      "pnpm": {
+        "packageExtensions": {
+          "z": {
+            "z": 1,
+            "a": 1
+          },
+          "a": 1
+        },
+        "overrides": {
+          "foo@^10": "",
+          "foo@^2": "",
+          "@s/foo@>=1": "",
+          "foo": "",
+          "bar@latest": "",
+          "foo@^2>bar": "",
+          "foo@> 10": "",
+          "foo@^2 || >10": "",
+          "parent@>10>child@>=10": "",
+          "parent@>=10 > child@^1": "",
+          "parent@^2>child@>100": ""
+        },
+        "peerDependencyRules": {
+          "z": 1,
+          "a": 1
+        },
+        "z": {
+          "overrides": 1,
+          "peerDependencyRules": 1,
+          "a": 1
+        }
+      }
+    },
+    "expected": {
+      "pnpm": {
+        "peerDependencyRules": {
+          "a": 1,
+          "z": 1
+        },
+        "overrides": {
+          "@s/foo@>=1": "",
+          "bar@latest": "",
+          "foo": "",
+          "foo@^2": "",
+          "foo@^2 || >10": "",
+          "foo@^2>bar": "",
+          "foo@^10": "",
+          "foo@> 10": "",
+          "parent@^2>child@>100": "",
+          "parent@>=10 > child@^1": "",
+          "parent@>10>child@>=10": ""
+        },
+        "packageExtensions": {
+          "a": 1,
+          "z": {
+            "a": 1,
+            "z": 1
+          }
+        },
+        "z": {
+          "peerDependencyRules": 1,
+          "overrides": 1,
+          "a": 1
+        }
+      }
+    }
+  },
+  {
+    "name": "values other than objects are unchanged",
+    "input": [
+      "z",
+      "a"
+    ],
+    "expected": [
+      "z",
+      "a"
+    ]
+  }
+]
