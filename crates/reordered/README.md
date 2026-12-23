@@ -1,6 +1,6 @@
 # reordered
 
-Sort JSON, YAML, Markdown frontmatter and `package.json` with configurable key and array ordering, moving text without reformatting it. This is the Rust version of [Ordered](../../packages/ordered/README.md), and is not published yet.
+Sort JSON, YAML, Markdown frontmatter and `package.json` with configurable key and array ordering, moving text without reformatting it. This is the Rust version of [Ordered](../../packages/ordered/README.md), and is not published yet. For Node.js, use [its bindings](../../packages/reordered/README.md).
 
 ## Usage
 
@@ -104,9 +104,7 @@ For `package.json`:
 ## Development
 
 ```bash
-cargo test --all-features
-cargo clippy --all-features --all-targets -- -D warnings
-cargo fmt --check
+pnpm nx run-many -p reordered -t format-native lint-native test-native
 ```
 
 Both versions run the cases in [`packages/ordered/fixtures`](../../packages/ordered/fixtures). Add a case there when a behavior applies to both.

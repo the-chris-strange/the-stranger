@@ -9,12 +9,10 @@ ignoreWords:
   - feff
   - fisker
 words:
-  - clippy
   - examplestyle
   - jsnext
   - npmpkgjsonlint
   - regress
   - rfind
   - sendemail
-  - serde
   - wireit

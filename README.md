@@ -13,8 +13,8 @@ mise exec -- pnpm install --frozen-lockfile
 pnpm check
 ```
 
-The root `mise.toml` enables idiomatic version files for Node and pnpm. Exact versions live in root `package.json`:
-`devEngines.runtime` selects development Node and `packageManager` selects pnpm. No global mise setting is required.
+The root `mise.toml` enables idiomatic version files for Node, pnpm and Rust. Exact versions live in root `package.json`:
+`devEngines.runtime` selects development Node and `packageManager` selects pnpm. `rust-toolchain.toml` selects Rust. No global mise setting is required.
 Published packages support Node 24 and 26; development uses Node 26. CI runs against all supported versions.
 
 Use `pnpm nx` to run workspace tasks. `pnpm constraints` checks package metadata and shared dependency versions;
@@ -30,6 +30,15 @@ the workspace TypeScript 6 installation, shared with Nx and typescript-eslint. R
 
 Published Nx integrations support Nx 23 and 24. The ESLint packages require ESLint 10; Vite and Vitest integrations
 target Vite 8 and Vitest 5.
+
+### Rust
+
+`@monodon/rust` adds the Cargo workspace to the Nx project graph. Targets follow the names Nx uses in its own repository:
+
+- `format-native`, `lint-native` and `test-native` run `cargo fmt`, Clippy and `cargo test`. `pnpm check` includes them.
+- `build-native` compiles a Node.js addon with napi-rs. TypeScript targets that load the addon depend on it.
+
+Use `pnpm nx run-many -t format-native --configuration=fix` to format Rust code.
 
 ## Releasing
 

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "reordered-napi",
+  "projectType": "library",
+  "sourceRoot": "packages/reordered/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "dependsOn": ["build-native", "^build"]
+    },
+    "build-native": {
+      "executor": "@monodon/rust:napi",
+      "outputs": ["{projectRoot}/native"],
+      "options": {
+        "dist": "packages/reordered/native",
+        "dts": "bindings.d.cts",
+        "jsFile": "bindings.cjs",
+        "release": true
+      },
+      "configurations": {
+        "local": {
+          "release": false
+        }
+      }
+    },
+    "format-native": {},
+    "lint": {
+      "dependsOn": ["build-native"]
+    },
+    "lint-native": {},
+    "typecheck": {
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "tsc --build --emitDeclarationOnly"
+    },
+    "vitest:test": {
+      "dependsOn": ["build-native", "^build"]
+    }
+  }
+}

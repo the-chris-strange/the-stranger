@@ -5,17 +5,14 @@
   "sourceRoot": "crates/reordered/src",
   "tags": [],
   "targets": {
-    "cargo:lint": {
-      "options": {
-        "cwd": "{projectRoot}"
-      },
-      "command": "cargo fmt --check && cargo clippy --all-features --all-targets -- -D warnings"
+    "format-native": {},
+    "lint-native": {
+      "command": "cargo clippy --locked --all-features --all-targets -- -D warnings && cargo clippy --locked --no-default-features -- -D warnings"
     },
-    "cargo:test": {
+    "test-native": {
       "options": {
-        "cwd": "{projectRoot}"
-      },
-      "command": "cargo test --all-features"
+        "all-features": true
+      }
     }
   }
 }
