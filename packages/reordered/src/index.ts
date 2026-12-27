@@ -72,6 +72,18 @@ export class Sorter {
   }
 
   /**
+   * Sort frontmatter like `frontmatter`, but return nothing when it is invalid.
+   *
+   * A document without frontmatter is not invalid, and is returned as it is.
+   * @param text the Markdown document
+   * @returns the sorted text, or `undefined` for invalid frontmatter or text that is not valid
+   * Unicode
+   */
+  safeParse(text: string): string | undefined {
+    return this.#native.safeParse(text) ?? undefined
+  }
+
+  /**
    * Sort every document in a YAML file.
    * @param text the YAML file
    * @returns the sorted text

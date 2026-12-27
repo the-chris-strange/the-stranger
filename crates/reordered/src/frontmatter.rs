@@ -17,6 +17,13 @@ impl Sorter {
         let sorted = self.yaml(&text[start..end])?;
         Ok([&text[..start], &sorted, &text[end..]].concat())
     }
+
+    /// Sort frontmatter like [`Sorter::frontmatter`], but return `None` when it is not valid YAML.
+    ///
+    /// A document without frontmatter is not invalid, and is returned as it is.
+    pub fn safe_parse(&self, text: &str) -> Option<String> {
+        self.frontmatter(text).ok()
+    }
 }
 
 /// The byte range between the fences, including the line break before the closing one.

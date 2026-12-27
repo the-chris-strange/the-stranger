@@ -35,6 +35,11 @@ impl Sorter {
     }
 
     #[napi(catch_unwind)]
+    pub fn safe_parse(&self, text: Utf16String) -> Option<String> {
+        self.0.safe_parse(&decode(&text).ok()?)
+    }
+
+    #[napi(catch_unwind)]
     pub fn yaml(&self, text: Utf16String) -> Result<String> {
         self.0.yaml(&decode(&text)?).map_err(failure)
     }

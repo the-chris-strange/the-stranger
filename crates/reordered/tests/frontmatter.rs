@@ -19,3 +19,14 @@ fn rejects_malformed_frontmatter() {
     let result = sorter.frontmatter("---\na: 1\na: 2\n---\nbody\n");
     assert!(matches!(result, Err(Error::Parse(_))));
 }
+
+#[test]
+fn safe_parse_returns_none_for_malformed_frontmatter() {
+    let sorter = Sorter::new(SortOptions::default()).unwrap();
+    assert_eq!(sorter.safe_parse("---\na: 1\na: 2\n---\nbody\n"), None);
+    assert_eq!(
+        sorter.safe_parse("---\nb: 1\na: 2\n---\nbody\n").as_deref(),
+        Some("---\na: 2\nb: 1\n---\nbody\n")
+    );
+    assert_eq!(sorter.safe_parse("body\n").as_deref(), Some("body\n"));
+}

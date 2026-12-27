@@ -95,6 +95,18 @@ describe('Sorter', () => {
     // Converting this to UTF-8 would silently change it.
     expect(() => sorter.jsonc(`["${'😀'.charAt(0)}"]`)).toThrow('surrogate pair')
   })
+
+  it('returns nothing for invalid frontmatter with safeParse', () => {
+    const sorter = new Sorter()
+    const invalid = '---\na: 1\na: 2\n---\nbody\n'
+    expect(() => sorter.frontmatter(invalid)).toThrow('cannot parse document')
+    expect(sorter.safeParse(invalid)).toBeUndefined()
+    expect(sorter.safeParse('😀'.charAt(0))).toBeUndefined()
+    expect(sorter.safeParse('---\nb: 1\na: 2\n---\nbody\n')).toBe(
+      '---\na: 2\nb: 1\n---\nbody\n',
+    )
+    expect(sorter.safeParse('body\n')).toBe('body\n')
+  })
 })
 
 describe('PackageJsonSorter', () => {
