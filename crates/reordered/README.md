@@ -43,13 +43,13 @@ assert_eq!(
 
 A `Sorter` validates its rules once, so reuse it across documents.
 
-| Method                | Accepts                                                                        |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `Sorter::json`        | Standard JSON only.                                                            |
-| `Sorter::jsonc`       | JSON with comments, trailing commas or JSON5 syntax.                           |
-| `Sorter::yaml`        | YAML 1.2, with any number of documents.                                        |
-| `Sorter::frontmatter` | Markdown, sorting the YAML between `---` lines at the start, if there are.     |
-| `Sorter::safe_parse`  | The same as `frontmatter`, but returns `None` when the frontmatter is invalid. |
+| Method                    | Accepts                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------ |
+| `Sorter::json`            | Standard JSON only.                                                            |
+| `Sorter::jsonc`           | JSON with comments, trailing commas or JSON5 syntax.                           |
+| `Sorter::yaml`            | YAML 1.2, with any number of documents.                                        |
+| `Sorter::frontmatter`     | Markdown, sorting the YAML between `---` lines at the start, if there are.     |
+| `Sorter::try_frontmatter` | The same as `frontmatter`, but returns `None` when the frontmatter is invalid. |
 
 In YAML, a comment moves with the entry below it, or with the entry above it when it is indented further than the entries. An anchor stays before its aliases, even if the requested order says otherwise.
 
@@ -73,13 +73,13 @@ npm orders dependencies differently from Yarn and pnpm. When a manifest does not
 
 ## Features
 
-| Feature        | Default | Adds                                                                  |
-| -------------- | ------- | --------------------------------------------------------------------- |
-| `frontmatter`  | Yes     | `Sorter::frontmatter` and `Sorter::safe_parse`. Also turns on `yaml`. |
-| `json`         | Yes     | `Sorter::json` and `Sorter::jsonc`                                    |
-| `package-json` | Yes     | `PackageJsonSorter`. Also turns on `json`.                            |
-| `serde`        | No      | Reading and writing options in the TypeScript JSON format.            |
-| `yaml`         | Yes     | `Sorter::yaml`                                                        |
+| Feature        | Default | Adds                                                                       |
+| -------------- | ------- | -------------------------------------------------------------------------- |
+| `frontmatter`  | Yes     | `Sorter::frontmatter` and `Sorter::try_frontmatter`. Also turns on `yaml`. |
+| `json`         | Yes     | `Sorter::json` and `Sorter::jsonc`                                         |
+| `package-json` | Yes     | `PackageJsonSorter`. Also turns on `json`.                                 |
+| `serde`        | No      | Reading and writing options in the TypeScript JSON format.                 |
+| `yaml`         | Yes     | `Sorter::yaml`                                                             |
 
 In serialized options, write a regular expression path pattern as `{ "regex": "^jobs", "flags": "i" }`.
 
@@ -93,7 +93,7 @@ In serialized options, write a regular expression path pattern as `{ "regex": "^
 - **`*` in a path matches any property name.** In the TypeScript package it skips names containing a line break.
 - **Half surrogate pairs are errors.** JavaScript accepts strings such as `"\ud800"`, which Rust strings cannot hold.
 - **YAML comments move with their entry.** `sortYamlString` can leave the comment above a nested collection's first entry behind.
-- **Invalid frontmatter is an error.** `sortFrontmatter` returns such a document unchanged. Use `Sorter::safe_parse` to get `None` instead of an error.
+- **Invalid frontmatter is an error.** `sortFrontmatter` returns such a document unchanged. Use `Sorter::try_frontmatter` to get `None` instead of an error.
 - **A YAML alias sorts as what it refers to.** In the TypeScript package, an alias to an object is not compared as an object.
 - **YAML keys such as `1.5` are property names in paths.** The TypeScript package treats every number as an index. Both treat whole numbers from 0 that way.
 - **YAML follows version 1.2 more strictly**, so some malformed documents that `sortYamlString` accepts are errors, and a carriage return must come before a line feed.

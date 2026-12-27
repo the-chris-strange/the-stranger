@@ -21,7 +21,7 @@ impl Sorter {
     /// Sort frontmatter like [`Sorter::frontmatter`], but return `None` when it is not valid YAML.
     ///
     /// A document without frontmatter is not invalid, and is returned as it is.
-    pub fn safe_parse(&self, text: &str) -> Option<String> {
+    pub fn try_frontmatter(&self, text: &str) -> Option<String> {
         self.frontmatter(text).ok()
     }
 }

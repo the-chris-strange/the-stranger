@@ -79,8 +79,8 @@ export class Sorter {
    * @returns the sorted text, or `undefined` for invalid frontmatter or text that is not valid
    * Unicode
    */
-  safeParse(text: string): string | undefined {
-    return this.#native.safeParse(text) ?? undefined
+  tryFrontmatter(text: string): string | undefined {
+    return this.#native.tryFrontmatter(text) ?? undefined
   }
 
   /**

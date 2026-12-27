@@ -24,7 +24,7 @@ new PackageJsonSorter().sort('{ "version": "1.0.0", "name": "example" }')
 
 Set `yamlLineWidth` to 80 to rewrap long YAML strings the way Ordered does. Without it, wrapping stays as written.
 
-Options have the same shape as in [Ordered](../ordered/README.md), with regular expressions allowed in `pathPattern`. The crate's README lists [the differences](../../crates/reordered/README.md#differences-from-the-typescript-package). Malformed documents and invalid options throw an `Error`. To skip Markdown files with invalid frontmatter, use `safeParse`, which sorts like `frontmatter` but returns `undefined` for them.
+Options have the same shape as in [Ordered](../ordered/README.md), with regular expressions allowed in `pathPattern`. The crate's README lists [the differences](../../crates/reordered/README.md#differences-from-the-typescript-package). Malformed documents and invalid options throw an `Error`. To skip Markdown files with invalid frontmatter, use `tryFrontmatter`, which sorts like `frontmatter` but returns `undefined` for them.
 
 ## Development
 

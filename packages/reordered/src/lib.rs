@@ -35,8 +35,8 @@ impl Sorter {
     }
 
     #[napi(catch_unwind)]
-    pub fn safe_parse(&self, text: Utf16String) -> Option<String> {
-        self.0.safe_parse(&decode(&text).ok()?)
+    pub fn try_frontmatter(&self, text: Utf16String) -> Option<String> {
+        self.0.try_frontmatter(&decode(&text).ok()?)
     }
 
     #[napi(catch_unwind)]
