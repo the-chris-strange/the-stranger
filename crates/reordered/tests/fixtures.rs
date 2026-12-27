@@ -99,6 +99,22 @@ fn sorts_text() {
 }
 
 #[test]
+fn wraps_yaml_strings_as_the_typescript_package_does() {
+    let sorter = Sorter::new(SortOptions {
+        yaml_line_width: Some(80),
+        ..Default::default()
+    })
+    .unwrap();
+    for case in load("yaml-wrapped.json") {
+        let expected = case["expected"].as_str().unwrap();
+        let output = sorter.yaml(case["input"].as_str().unwrap()).unwrap();
+        assert_eq!(output, expected, "{}", case["name"]);
+        let again = sorter.yaml(expected).unwrap();
+        assert_eq!(again, expected, "{} again", case["name"]);
+    }
+}
+
+#[test]
 fn sorts_package_json() {
     for case in load("package-json.json") {
         let first = match case.get("sortOrder") {

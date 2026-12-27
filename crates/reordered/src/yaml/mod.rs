@@ -7,6 +7,7 @@
 mod order;
 mod render;
 mod scalar;
+mod wrap;
 
 use std::str::FromStr;
 
@@ -22,7 +23,8 @@ type SyntaxToken = rowan::SyntaxToken<Lang>;
 impl Sorter {
     /// Sort every document in a YAML stream, moving its text without reformatting it.
     ///
-    /// Comments, tags, anchors and quoting stay as written. An anchor stays before its aliases,
+    /// Comments, tags, anchors and quoting stay as written, and so does line wrapping unless
+    /// [`SortOptions::yaml_line_width`](crate::SortOptions::yaml_line_width) is set. An anchor stays before its aliases,
     /// which can take precedence over the requested order.
     ///
     /// # Errors
@@ -33,10 +35,27 @@ impl Sorter {
             let message = "a carriage return is only supported before a line feed";
             return Err(Error::Parse(message.to_owned()));
         }
-        let file = YamlFile::from_str(text).map_err(|error| Error::Parse(error.to_string()))?;
-        check(file.syntax(), text)?;
+        let file = parse(text)?;
         let orders = order::orders(self, file.syntax())?;
-        Ok(render::render(file.syntax(), &orders))
+        let sorted = render::render(file.syntax(), &orders);
+        match self.yaml_line_width() {
+            Some(width) => Ok(wrap::wrap(parse(&sorted)?.syntax(), width)),
+            None => Ok(sorted),
+        }
+    }
+}
+
+fn parse(text: &str) -> Result<YamlFile, Error> {
+    let file = YamlFile::from_str(text).map_err(|error| Error::Parse(error.to_string()))?;
+    check(file.syntax(), text)?;
+    Ok(file)
+}
+
+/// The line ending to write, going by the first line.
+fn newline(source: &str) -> &'static str {
+    match source.split_once('\n') {
+        Some((line, _)) if line.ends_with('\r') => "\r\n",
+        _ => "\n",
     }
 }
 

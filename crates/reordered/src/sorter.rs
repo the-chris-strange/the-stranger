@@ -62,6 +62,12 @@ impl Sorter {
         })
     }
 
+    /// The width to rewrap YAML strings at, if they are to be rewrapped.
+    #[cfg(feature = "yaml")]
+    pub(crate) fn yaml_line_width(&self) -> Option<usize> {
+        self.options.yaml_line_width.filter(|&width| width > 0)
+    }
+
     /// The order to write an object's keys in, as positions in `keys`. `None` leaves it alone.
     pub(crate) fn object_order(&self, path: &[PathSegment], keys: &[String]) -> Option<Vec<usize>> {
         let rules = self.object_rules(path);

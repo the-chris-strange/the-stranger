@@ -74,6 +74,11 @@ export interface SortOptions {
   objectKeys?: ObjectKeyOptions & {
     overrides?: ObjectKeyOverride[]
   }
+  /**
+   * Rewrap YAML strings longer than this many characters, as `sortYamlString` in
+   * `@the-stranger/ordered` does at 80. Unset or 0 keeps the wrapping as written.
+   */
+  yamlLineWidth?: number
 }
 
 export type SortOrder = 'asc' | 'desc'

@@ -22,6 +22,8 @@ new PackageJsonSorter().sort('{ "version": "1.0.0", "name": "example" }')
 
 `Sorter` also has `json`, `yaml` and `frontmatter` methods. A `Sorter` validates its rules once, so reuse it across documents.
 
+Set `yamlLineWidth` to 80 to rewrap long YAML strings the way Ordered does. Without it, wrapping stays as written.
+
 Options have the same shape as in [Ordered](../ordered/README.md), with regular expressions allowed in `pathPattern`. The crate's README lists [the differences](../../crates/reordered/README.md#differences-from-the-typescript-package). Malformed documents and invalid options throw an `Error`.
 
 ## Development

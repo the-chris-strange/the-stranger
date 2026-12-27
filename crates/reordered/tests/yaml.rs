@@ -162,3 +162,59 @@ fn nested_aliases_cannot_expand_without_limit() {
     }
     assert!(matches!(sorter().yaml(&text), Err(Error::Parse(_))));
 }
+
+fn wrap(width: usize, text: &str) -> String {
+    let options = SortOptions {
+        yaml_line_width: Some(width),
+        ..Default::default()
+    };
+    Sorter::new(options).unwrap().yaml(text).unwrap()
+}
+
+#[test]
+fn strings_are_only_rewrapped_on_request() {
+    let text = "a: one two three four five six seven\nb: one\n  two\n";
+    assert_eq!(sorter().yaml(text).unwrap(), text);
+    assert_eq!(wrap(0, text), text);
+    assert_eq!(
+        wrap(30, text),
+        "a: one two three four five six\n  seven\nb: one two\n"
+    );
+}
+
+#[test]
+fn rewrapping_keeps_line_endings_and_comments() {
+    assert_eq!(
+        wrap(
+            30,
+            "b: 1\r\na: # why\r\n  one two three four five six seven\r\n"
+        ),
+        "a: # why\r\n  one two three four five six\r\n  seven\r\nb: 1\r\n"
+    );
+    assert_eq!(
+        wrap(
+            30,
+            "a: >-\r\n  one two three four five six seven\r\nb: 1\r\n"
+        ),
+        "a: >-\r\n  one two three four five six\r\n  seven\r\nb: 1\r\n"
+    );
+}
+
+#[test]
+fn rewrapping_avoids_changing_what_a_string_means() {
+    // A blank line after an escaped line break means different things to different parsers.
+    let text = "a: \"one two three four five six seven\\\n\n  eight\"\n";
+    assert_eq!(wrap(30, text), text);
+    // The parser would take the second line for the start of another document.
+    assert_eq!(
+        wrap(30, "- [one two three four five --- six seven eight]\n"),
+        "- [one two three four\n    five --- six seven eight]\n"
+    );
+    assert_eq!(
+        wrap(
+            30,
+            "- {a long key of thirty letters: ...\n\n    one two three four five six}\n"
+        ),
+        "- {a long key of thirty letters: ...\n\n    one two three four five\n    six}\n"
+    );
+}

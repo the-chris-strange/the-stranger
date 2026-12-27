@@ -21,6 +21,13 @@ pub struct SortOptions {
     /// the machine. It never reads the system locale.
     pub locale: Option<String>,
     pub object_keys: ObjectKeyOptions,
+    /// Rewrap YAML strings longer than this many characters, as the TypeScript package does at 80.
+    ///
+    /// Plain, quoted and folded (`>`) strings are rewrapped, and shorter ones that span several
+    /// lines are joined. Keys and literal (`|`) strings are not changed, and no value changes. A
+    /// line can be longer than this, because the indentation before a key is not counted and
+    /// plain text only breaks at spaces. Unset or 0 keeps the wrapping as written.
+    pub yaml_line_width: Option<usize>,
 }
 
 /// Default rules for object keys, with per-path overrides applied in order.

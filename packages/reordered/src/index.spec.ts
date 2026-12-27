@@ -55,6 +55,13 @@ describe('Sorter', () => {
     },
   )
 
+  it.each(loadFixtures<Fixture<string>>('yaml-wrapped.json'))(
+    'wraps YAML strings: $name',
+    ({ expected, input }) => {
+      expect(new Sorter({ yamlLineWidth: 80 }).yaml(input)).toBe(expected)
+    },
+  )
+
   it.each(loadFixtures<Fixture<string>>('frontmatter.json'))(
     'sorts frontmatter: $name',
     ({ expected, input, options }) => {

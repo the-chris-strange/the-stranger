@@ -89,6 +89,13 @@ describe('fixtures shared with the Rust crate', () => {
     },
   )
 
+  it.each(loadFixtures<Omit<TextFixture, 'options'>>('yaml-wrapped.json'))(
+    'wraps YAML strings: $name',
+    ({ expected, input }) => {
+      expect(sortYamlString(input)).toBe(expected)
+    },
+  )
+
   it.each(loadFixtures<TextFixture>('frontmatter.json'))(
     'sorts frontmatter: $name',
     ({ expected, input, options }) => {

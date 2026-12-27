@@ -8,19 +8,15 @@ use std::cell::Cell;
 use yaml_edit::SyntaxKind;
 
 use super::order::Orders;
-use super::{SyntaxNode, SyntaxToken, entries, is_flow};
+use super::{SyntaxNode, SyntaxToken, entries, is_flow, newline};
 
 pub(super) fn render(root: &SyntaxNode, orders: &Orders) -> String {
     let source = root.text().to_string();
     if orders.is_empty() {
         return source;
     }
-    let newline = match source.split_once('\n') {
-        Some((line, _)) if line.ends_with('\r') => "\r\n",
-        _ => "\n",
-    };
     let renderer = Renderer {
-        newline,
+        newline: newline(&source),
         orders,
         source: &source,
         written: Cell::new(0),

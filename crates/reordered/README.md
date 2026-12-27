@@ -52,6 +52,8 @@ A `Sorter` validates its rules once, so reuse it across documents.
 
 In YAML, a comment moves with the entry below it, or with the entry above it when it is indented further than the entries. An anchor stays before its aliases, even if the requested order says otherwise.
 
+Set `SortOptions::yaml_line_width` to also rewrap plain, quoted and folded (`>`) strings longer than that many characters. At 80, lines break where the TypeScript package breaks them, which includes splitting a double-quoted string without spaces, such as a long URL, with a backslash. Values never change.
+
 ### package.json
 
 `PackageJsonSorter` orders a manifest by the conventions of each field instead of by configurable rules. Pass the fields you want before the default order, `PACKAGE_JSON_ORDER`.
@@ -82,7 +84,7 @@ In serialized options, write a regular expression path pattern as `{ "regex": "^
 
 ## Differences from the TypeScript package
 
-- **Formatting is kept.** `sortJsonString` and `sortYamlString` rewrite indentation, spacing and some quoting; this crate only moves text.
+- **Formatting is kept.** `sortJsonString` and `sortYamlString` rewrite indentation, spacing and some quoting; this crate only moves text. It can also rewrap long YAML strings if you ask it to.
 - **Duplicate JSON keys and large numbers are kept.** `sortJsonString` goes through `JSON.parse`, which drops the first and rounds the second.
 - **Integer-like keys follow the requested order**, where JavaScript objects always put them first.
 - **The locale is explicit.** `locale` and `natural` sorting use the Unicode root order unless `SortOptions::locale` is set. The TypeScript package uses the runtime's locale.
