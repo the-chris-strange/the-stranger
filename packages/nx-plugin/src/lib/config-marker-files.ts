@@ -61,7 +61,7 @@ export const markerFiles = {
    * Common configuration files for [Jest](https://jestjs.io).
    */
   jest: [
-    ...withExtensions('jest.config', ['js', 'cjs', 'mjs', 'ts', 'cts', 'json']),
+    ...withExtensions('jest.config', [...scriptExtensions, 'json']),
     'jest.preset.cjs',
     'jest.preset.js',
     'jest.preset.ts',
