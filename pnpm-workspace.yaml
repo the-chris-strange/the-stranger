@@ -14,3 +14,7 @@ preferWorkspacePackages: true
 # mise owns the package-manager installation.
 pmOnFail: error
 runtimeOnFail: ignore
+
+# Use the workspace's Nx version, since the plugin still asks for Nx 22.
+overrides:
+  "@monodon/rust>@nx/devkit": $@nx/devkit

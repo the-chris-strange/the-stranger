@@ -65,7 +65,7 @@
       ],
       "options": {
         "command": "eslint .",
-        "ignore-pattern": "{packages,tools/nx-plugin}/**/*"
+        "ignore-pattern": "{packages,target,tools/nx-plugin}/**/*"
       }
     },
     "local-registry": {

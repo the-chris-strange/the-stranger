@@ -1,0 +1,52 @@
+[
+  {
+    "expected": "double: \"Tab\\tPlease provide some instructions to reproduce the issue in the\n  repo provided above, with as much detail as possible.\"\nplain: Please provide some instructions to reproduce the issue in the repo\n  provided above, with as much detail as possible.\nsingle: 'It''s: Please provide some instructions to reproduce the issue in the\n  repo provided above, with as much detail as possible.'\n",
+    "input": "plain: Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\nsingle: 'It''s: Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.'\ndouble: \"Tab\\tPlease provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\"\n",
+    "name": "wraps plain, single-quoted and double-quoted strings"
+  },
+  {
+    "expected": "a: \"three four\"\nb: one two\n",
+    "input": "b: one\n  two\na: \"three\n  four\"\n",
+    "name": "joins a string that fits on a line of its own"
+  },
+  {
+    "expected": "a: \"Please provide some instructions to reproduce the issue in the repo provided\n  above, with as much detail as possible.\n\n  Then stop.\n\n\n  Please provide some instructions to reproduce the issue in the repo provided\n  above, with as much detail as possible.\"\n",
+    "input": "a: \"Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\n\n  Then stop.\n\n\n  Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\"\n",
+    "name": "keeps line breaks that are part of the value"
+  },
+  {
+    "expected": "folded: >-\n  Please provide some instructions to reproduce the issue in the repo provided\n  above, with as much detail as possible. Please provide some instructions to\n  reproduce the issue in the repo provided above, with as much detail as\n  possible.\n\n  Next.\n    indented further than the Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\n  Last.\nliteral: |\n  Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\n",
+    "input": "folded: >-\n  Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\n  Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\n\n  Next.\n    indented further than the Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\n  Last.\nliteral: |\n  Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\n",
+    "name": "rewraps folded strings but not literal ones"
+  },
+  {
+    "expected": "long-long-long-long-long-long-long-long-long-long-long-long-long-long:\n  Please provide some instructions to reproduce the issue in the repo provided\n  above, with as much detail as possible.\n",
+    "input": "long-long-long-long-long-long-long-long-long-long-long-long-long-long: Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\n",
+    "name": "starts a string on a new line after a long key"
+  },
+  {
+    "expected": "a: &name !!str Please provide some instructions to reproduce the issue in the\n  repo provided above, with as much detail as possible.\nb: *name\n",
+    "input": "a: &name !!str Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\nb: *name\n",
+    "name": "counts an anchor and tag"
+  },
+  {
+    "expected": "a:\n  - b:\n      - Please provide some instructions to reproduce the issue in the repo\n        provided above, with as much detail as possible.\n",
+    "input": "a:\n  - b:\n      - Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible.\n",
+    "name": "wraps strings in nested sequences"
+  },
+  {
+    "expected": "a: \"https://example.com/path/path/path/path/path/path/path/path/path/path/path/\\\n  path/path/path/path/path/path/path/path/path/\"\n",
+    "input": "a: \"https://example.com/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/\"\n",
+    "name": "breaks a double-quoted string without spaces"
+  },
+  {
+    "expected": "a: Please provide some instructions to reproduce the issue in the repo provided\n  above, with as much detail as possible. # why\nb: 1\n",
+    "input": "b: 1\na: Please provide some instructions to reproduce the issue in the repo provided above, with as much detail as possible. # why\n",
+    "name": "keeps a comment after a string"
+  },
+  {
+    "expected": "a: https://example.com/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/\nlong key long key long key long key long key long key long key long key long key long key long key long key name: 1\n",
+    "input": "a: https://example.com/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/path/\nlong key long key long key long key long key long key long key long key long key long key long key long key name: 1\n",
+    "name": "leaves long keys and unbreakable plain text alone"
+  }
+]

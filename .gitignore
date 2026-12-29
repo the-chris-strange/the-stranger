@@ -71,3 +71,9 @@ Thumbs.db
 .nx/self-healing
 .nx/migrate-runs
 .vitest
+
+# rust
+/target
+
+# napi output
+/packages/reordered/native

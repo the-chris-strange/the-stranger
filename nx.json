@@ -14,6 +14,22 @@
   "namedInputs": {
     "default": ["{projectRoot}/**/*", "sharedGlobals"],
     "eslintConfigs": ["{workspaceRoot}/eslint.config.?([cm])[jt]s", "{projectRoot}/eslint.config.?([cm])[jt]s"],
+    "native": [
+      "{projectRoot}/**/*.rs",
+      "{projectRoot}/**/Cargo.*",
+      "{workspaceRoot}/Cargo.toml",
+      "{workspaceRoot}/Cargo.lock",
+      "{workspaceRoot}/rust-toolchain.toml",
+      {
+        "runtime": "node -p '`${process.platform}_${process.arch}`'"
+      },
+      {
+        "runtime": "rustc --version"
+      },
+      {
+        "externalDependencies": ["@monodon/rust", "@napi-rs/cli"]
+      }
+    ],
     "noEslintConfigs": ["!{workspaceRoot}/eslint.config.?([cm])[jt]s", "!{projectRoot}/eslint.config.?([cm])[jt]s"],
     "noTestFiles": [
       "!{projectRoot}/**/*.spec.?([cm])[jt]s?(x)",
@@ -35,6 +51,7 @@
   "nxCloudId": "67eeb7b904dc9617051c453f",
   "parallel": 7,
   "plugins": [
+    "@monodon/rust",
     {
       "plugin": "@nx/js/typescript",
       "options": {
@@ -129,8 +146,41 @@
     "build": {
       "outputs": ["{projectRoot}/dist"]
     },
+    "build-native": {
+      "cache": true,
+      "inputs": ["native", "^native", "{projectRoot}/package.json"]
+    },
+    "format-native": {
+      "cache": true,
+      "inputs": ["native"],
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "cargo fmt --check",
+      "configurations": {
+        "fix": {
+          "command": "cargo fmt"
+        }
+      }
+    },
+    "lint-native": {
+      "cache": true,
+      "inputs": ["native", "^native"],
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "command": "cargo clippy --locked --all-targets -- -D warnings"
+    },
     "test-ci--*/**": {
       "dependsOn": ["^build"]
+    },
+    "test-native": {
+      "cache": true,
+      "executor": "@monodon/rust:test",
+      "inputs": ["native", "^native", "{projectRoot}/README.md", "{workspaceRoot}/packages/ordered/fixtures/**/*"],
+      "options": {
+        "locked": true
+      }
     },
     "typecheck": {
       "cache": true,

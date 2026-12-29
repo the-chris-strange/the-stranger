@@ -1,0 +1,32 @@
+[package]
+name = "reordered"
+version = "0.0.0"
+description = "Sort JSON, YAML, Markdown frontmatter and package.json with per-path ordering rules, keeping comments and formatting."
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version = "1.88"
+# Unpublished until the port is complete.
+publish = false
+
+[features]
+default = ["frontmatter", "json", "package-json", "yaml"]
+frontmatter = ["yaml"]
+json = ["dep:jsonc-parser", "dep:serde", "dep:serde_json"]
+package-json = ["json"]
+serde = ["dep:serde", "serde/derive"]
+yaml = ["dep:rowan", "dep:yaml-edit"]
+
+[dependencies]
+icu_collator = "2.4"
+icu_locale_core = "2"
+jsonc-parser = { version = "0.34.2", default-features = false, features = ["cst"], optional = true }
+regress = "0.12"
+rowan = { version = "0.16", optional = true }
+ryu-js = "1"
+serde = { version = "1", optional = true }
+serde_json = { version = "1", optional = true }
+yaml-edit = { version = "0.3.6", optional = true }
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }

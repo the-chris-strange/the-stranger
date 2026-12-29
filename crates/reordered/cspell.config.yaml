@@ -1,0 +1,18 @@
+version: "0.2"
+import:
+  - ../../cspell.config.yaml
+ignoreWords:
+  - Cheung
+  - Cirkel
+  - Schlueter
+  - dgimsuvy
+  - feff
+  - fisker
+words:
+  - examplestyle
+  - jsnext
+  - npmpkgjsonlint
+  - regress
+  - rfind
+  - sendemail
+  - wireit

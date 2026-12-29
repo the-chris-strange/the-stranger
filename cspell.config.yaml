@@ -45,15 +45,21 @@ ignoreWords:
   - nxignore
 words:
   - archi
+  - cdylib
   - citty
+  - clippy
   - defu
   - dotenvx
   - ebnf
   - giget
   - globbify
   - lestranger
+  - napi
   - orcid
+  - peekable
   - preflights
+  - rustc
+  - serde
   - unprefix
   - unsets
   - unstub
