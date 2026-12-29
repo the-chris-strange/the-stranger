@@ -1,4 +1,4 @@
-import { type Tree, readJson, writeJson } from '@nx/devkit'
+import { type Tree, logger, NX_VERSION, readJson, writeJson } from '@nx/devkit'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { PackageJson } from 'type-fest'
@@ -83,5 +83,50 @@ describe('addDependenciesToProject', () => {
     }
 
     expect(readJson<PackageJson>(tree, projectPackage)).toMatchObject(expected)
+  })
+
+  it('uses default versions for packages the workspace does not depend on', () => {
+    const info = vi.spyOn(logger, 'info').mockReturnValue()
+
+    addDependenciesToProject(
+      tree,
+      [],
+      ['some-package', 'eslint', '@nx/eslint-plugin'],
+      projectPackage,
+    )
+
+    expect(readJson<PackageJson>(tree, projectPackage).devDependencies).toStrictEqual({
+      '@nx/eslint-plugin': NX_VERSION,
+      'eslint': '^10.0.0',
+      'some-package': '^1.2.3',
+    })
+    expect(info).toHaveBeenCalledExactlyOnceWith(
+      expect.stringContaining(`eslint@^10.0.0, @nx/eslint-plugin@${NX_VERSION}`),
+    )
+  })
+
+  it('prefers the workspace version to the default version', () => {
+    packageJson.devDependencies = { eslint: '10.1.0' }
+    writeJson(tree, 'package.json', packageJson)
+
+    addDependenciesToProject(tree, [], ['eslint'], projectPackage)
+
+    expect(readJson<PackageJson>(tree, projectPackage).devDependencies).toStrictEqual({
+      eslint: '10.1.0',
+    })
+  })
+
+  it('names every package that has no version, without changing the project', () => {
+    const before = tree.read(projectPackage, 'utf8')
+
+    expect(() => {
+      addDependenciesToProject(
+        tree,
+        ['unknown-a'],
+        ['eslint', 'unknown-b'],
+        projectPackage,
+      )
+    }).toThrow('The workspace does not depend on unknown-a, unknown-b')
+    expect(tree.read(projectPackage, 'utf8')).toBe(before)
   })
 })

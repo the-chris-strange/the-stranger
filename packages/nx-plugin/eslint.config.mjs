@@ -13,8 +13,8 @@ export default defineConfig(
       '@nx/dependency-checks': [
         'error',
         {
-          // Nx is the plugin host, even though runtime imports use devkit.
-          ignoredDependencies: ['nx'],
+          // Nx is the plugin host, even though runtime imports use devkit. Generated projects use the ESLint config.
+          ignoredDependencies: ['nx', '@the-stranger/eslint-config'],
           checkVersionMismatches: false,
           ignoredFiles: [
             '{projectRoot}/eslint.config.{ts,js,cjs,mjs}',

@@ -28,6 +28,10 @@ Generate a TypeScript library.
 
 Generate a [Vite](https://vitejs.dev) (or [Vitest](https://vitest.dev)) configuration file for a project.
 
+## Dependency versions
+
+Generators add the packages that their configuration needs to the project's `package.json`, using the versions in the workspace's root `package.json`. When the root doesn't declare a package, the generator uses a default version that this plugin supports and logs it. Use `--skipDependencies` to leave `package.json` unchanged.
+
 ## Sync Generators
 
 ### Sync Vitest configs

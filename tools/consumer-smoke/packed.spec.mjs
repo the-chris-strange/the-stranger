@@ -36,7 +36,9 @@ it('installs and loads the public package tarballs in an isolated consumer', asy
           const local = await readJson(
             join(root, 'packages', name.split('/', 2)[1], 'package.json'),
           )
-          expect(packed[field][name]).toBe(local.version)
+          expect(packed[field][name]).toBe(
+            range === 'workspace:^' ? `^${local.version}` : local.version,
+          )
         }
       }
       dependencies[manifest.name] = `file:./${entry.name}.tgz`
@@ -104,6 +106,11 @@ it('installs and loads the public package tarballs in an isolated consumer', asy
       addProjectConfiguration(tree, 'sample', { root: 'sample', projectType: 'library', targets: {} })
       await generate(tree, { project: 'sample', skipFormat: true })
       assert.ok(tree.exists('sample/cspell.config.yaml'))
+      const eslintConfig = generators['eslint-config']
+      const generateEslint = require(fileURLToPath(new URL(eslintConfig.factory + '.js', collections))).default
+      await generateEslint(tree, { skipFormat: true })
+      const { version } = JSON.parse(readFileSync('node_modules/@the-stranger/eslint-config/package.json', 'utf8'))
+      assert.equal(JSON.parse(tree.read('package.json', 'utf8')).devDependencies['@the-stranger/eslint-config'], '^' + version)
     `,
       ],
       { cwd, env },
