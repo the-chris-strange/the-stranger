@@ -1,4 +1,15 @@
-const viteMarkers = ['vite.config.mts', 'vite.config.ts'] as const
+const scriptExtensions = ['js', 'cjs', 'mjs', 'ts', 'cts', 'mts'] as const
+const dataExtensions = ['json', 'jsonc', 'yaml', 'yml'] as const
+
+const cspellMarkers = [
+  ...withExtensions('cspell', dataExtensions),
+  ...withExtensions('.cspell', ['json', 'jsonc']),
+  'cSpell.json',
+  '.cSpell.json',
+  ...withExtensions('cspell.config', [...dataExtensions, 'toml', ...scriptExtensions]),
+  ...withExtensions('.cspell.config', [...dataExtensions, 'toml', ...scriptExtensions]),
+] as const
+const viteMarkers = withExtensions('vite.config', scriptExtensions)
 
 /**
  * Common configuration files for various tools.
@@ -7,11 +18,24 @@ export const markerFiles = {
   /**
    * Common configuration files for [commitlint](https://commitlint.js.org).
    */
-  commitlint: ['commitlint.config.ts'],
+  commitlint: [
+    ...withExtensions('commitlint.config', scriptExtensions),
+    '.commitlintrc',
+    ...withExtensions('.commitlintrc', ['json', 'yaml', 'yml', ...scriptExtensions]),
+  ],
   /**
    * Common configuration files for [CSpell](https://cspell.org).
    */
-  cspell: ['cspell.config.yaml', 'cspell.json'],
+  cspell: [
+    ...cspellMarkers,
+    // CSpell doesn't look for these in `.config`.
+    '.cspell.yaml',
+    '.cspell.yml',
+    ...cspellMarkers.map(file => `.config/${file}` as const),
+    '.vscode/cspell.json',
+    '.vscode/cSpell.json',
+    '.vscode/.cspell.json',
+  ],
   /**
    * Common configuration files for [Cypress](https://www.cypress.io).
    */
@@ -23,18 +47,12 @@ export const markerFiles = {
   /**
    * Common configuration files for [ESLint](https://eslint.org).
    */
-  eslint: [
-    'eslint.config.cjs',
-    'eslint.config.js',
-    'eslint.config.mjs',
-    'eslint.config.ts',
-  ],
+  eslint: withExtensions('eslint.config', scriptExtensions),
   /**
    * Common configuration files for [Jest](https://jestjs.io).
    */
   jest: [
-    'jest.config.js',
-    'jest.config.ts',
+    ...withExtensions('jest.config', ['js', 'cjs', 'mjs', 'ts', 'cts', 'json']),
     'jest.preset.cjs',
     'jest.preset.js',
     'jest.preset.ts',
@@ -67,7 +85,18 @@ export const markerFiles = {
   /**
    * Common configuration files for [Prettier](https://prettier.io).
    */
-  prettier: ['prettier.config.js', '.prettierrc', '.prettierignore'],
+  prettier: [
+    ...withExtensions('prettier.config', scriptExtensions),
+    '.prettierrc',
+    ...withExtensions('.prettierrc', [
+      'json',
+      'json5',
+      'toml',
+      'yaml',
+      'yml',
+      ...scriptExtensions,
+    ]),
+  ],
   /**
    * Common configuration files for [rumdl](https://rumdl.dev).
    */
@@ -88,8 +117,8 @@ export const markerFiles = {
    * Common configuration files for [Vitest](https://vitest.dev).
    */
   vitest: [
-    'vitest.config.mts',
-    'vitest.config.ts',
+    ...withExtensions('vitest.config', scriptExtensions),
+    'vitest.workspace.mts',
     'vitest.workspace.ts',
     ...viteMarkers,
   ],
@@ -120,3 +149,10 @@ export const {
 } = markerFiles
 
 export default markerFiles
+
+function withExtensions<const Name extends string, const Extension extends string>(
+  name: Name,
+  extensions: readonly Extension[],
+) {
+  return extensions.map(extension => `${name}.${extension}` as const)
+}

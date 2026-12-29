@@ -30,6 +30,18 @@ describe('detectConfig', () => {
     expect(detectConfig(tree, 'vitest', root)).toBe(true)
   })
 
+  it('does not treat an ignore file as a Prettier config', () => {
+    tree.write(joinPathFragments(root, '.prettierignore'), '')
+    expect(detectConfig(tree, 'prettier', root)).toBe(false)
+  })
+
+  it.each(['commitlint.config.mts', 'prettier.config.mjs', 'jest.config.json'])(
+    'includes %s in the marker files',
+    file => {
+      expect(Object.values(markerFiles).flat()).toContain(file)
+    },
+  )
+
   it('returns false if no marker files are found', () => {
     expect(detectConfig(tree, 'eslint', root)).toBe(false)
   })
@@ -37,6 +49,6 @@ describe('detectConfig', () => {
   it('does not apply prefix if not provided', async () => {
     const spy = vi.spyOn(await import('./find-existing.js'), 'findExisting')
     detectConfig(tree, 'cspell')
-    expect(spy).toHaveBeenLastCalledWith(tree, 'cspell.config.yaml', 'cspell.json')
+    expect(spy).toHaveBeenLastCalledWith(tree, ...markerFiles.cspell)
   })
 })
