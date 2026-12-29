@@ -10,7 +10,7 @@ import { jestConfigGenerator } from '../jest-config/generator'
 import { viteConfigGenerator } from '../vite-config/generator'
 import { vitestConfigGenerator } from '../vitest-config/generator'
 import { addDependencies } from './dependencies'
-import { updateManifest } from './manifest'
+import { ensureManifest, updateManifest } from './manifest'
 
 /**
  * Generate a new library in the `packages` directory with the given name, along with ESLint and CSpell configurations and a test configuration for the specified test runner.
@@ -41,6 +41,7 @@ export async function libraryGenerator(tree: Tree, options: LibrarySchema) {
   })
 
   const projectConfig = readProjectConfiguration(tree, project)
+  ensureManifest(tree, projectConfig, project)
 
   if (bundler === 'vite') {
     await viteConfigGenerator(tree, {

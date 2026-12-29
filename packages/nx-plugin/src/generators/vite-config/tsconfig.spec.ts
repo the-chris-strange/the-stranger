@@ -148,6 +148,26 @@ describe('tsconfig generators', () => {
     expect(tsconfig.include).toContain('src/**/*.tsx')
   })
 
+  it.each([
+    ['preserve', undefined],
+    [undefined, 'react-jsx'],
+  ] as const)(
+    'sets build config jsx for react when the project sets %s',
+    async (jsx, expected) => {
+      options.react = true
+      const config = readConfig('tsconfig.json')
+      writeJson(
+        'packages/test/tsconfig.json',
+        { ...config, compilerOptions: { ...config.compilerOptions, jsx } },
+        tree,
+      )
+
+      await viteConfigGenerator(tree, options)
+
+      expect(readConfig('tsconfig.lib.json').compilerOptions?.jsx).toBe(expected)
+    },
+  )
+
   it('creates tsconfig.app.json if the project is an application', async () => {
     options.project = 'app-test'
     addProject(tree, { name: options.project, projectType: 'application' })

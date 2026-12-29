@@ -92,12 +92,14 @@ export async function publishPackages(
           if (!version.startsWith('workspace:')) continue
           const resolved = packed[field]?.[name]
           const workspaceVersion = versions.get(name)
-          if (!resolved || resolved !== workspaceVersion) {
+          const expected =
+            version === 'workspace:^' ? `^${workspaceVersion}` : workspaceVersion
+          if (!workspaceVersion || resolved !== expected) {
             throw new Error(
               `Packed workspace dependency ${name} for ${spec} must resolve to the workspace version.`,
             )
           }
-          dependencies.add(`${name}@${resolved}`)
+          dependencies.add(`${name}@${workspaceVersion}`)
         }
       }
       const integrity = `sha512-${createHash('sha512').update(readFileSync(tarball)).digest('base64')}`

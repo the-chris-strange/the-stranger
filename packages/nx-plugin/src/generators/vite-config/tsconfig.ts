@@ -46,6 +46,9 @@ export function generateTsc(tree: Tree, options: ViteConfigSchema) {
   }
 
   if (options.react) {
+    if (!baseConfig.config.compilerOptions.jsx) {
+      buildConfig.config.compilerOptions.jsx ??= 'react-jsx'
+    }
     buildConfig.config.include.push('src/**/*.tsx')
   }
 

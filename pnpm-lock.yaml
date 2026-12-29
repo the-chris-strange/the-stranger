@@ -632,6 +632,9 @@ importers:
 
   packages/nx-plugin:
     dependencies:
+      '@the-stranger/eslint-config':
+        specifier: workspace:^
+        version: link:../eslint-config
       '@the-stranger/ordered':
         specifier: workspace:*
         version: link:../ordered
