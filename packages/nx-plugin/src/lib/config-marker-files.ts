@@ -1,4 +1,5 @@
 const scriptExtensions = ['js', 'cjs', 'mjs', 'ts', 'cts', 'mts'] as const
+const stylelintExtensions = ['js', 'cjs', 'mjs', 'ts'] as const
 const dataExtensions = ['json', 'jsonc', 'yaml', 'yml'] as const
 
 const cspellMarkers = [
@@ -15,6 +16,14 @@ const viteMarkers = withExtensions('vite.config', scriptExtensions)
  * Common configuration files for various tools.
  */
 export const markerFiles = {
+  /**
+   * Common configuration files for [Biome](https://biomejs.dev).
+   */
+  biome: ['biome.json', 'biome.jsonc', '.biome.json', '.biome.jsonc'],
+  /**
+   * Common configuration files for [Bun](https://bun.sh).
+   */
+  bun: ['bun.lock', 'bun.lockb', 'bunfig.toml'],
   /**
    * Common configuration files for [commitlint](https://commitlint.js.org).
    */
@@ -62,6 +71,10 @@ export const markerFiles = {
    */
   markdownlint: ['.markdownlint-cli2.yaml', '.markdownlintrc'],
   /**
+   * Common lockfiles for [npm](https://docs.npmjs.com). `.npmrc` is excluded because pnpm also reads it.
+   */
+  npm: ['package-lock.json', 'npm-shrinkwrap.json'],
+  /**
    * Common configuration files for [Nx](https://nx.dev).
    */
   nx: ['nx.json', 'project.json', '.nxignore'],
@@ -78,6 +91,10 @@ export const markerFiles = {
     'oxlint.config.ts',
     'oxlint.config.mts',
   ],
+  /**
+   * Common configuration files for [Playwright](https://playwright.dev).
+   */
+  playwright: withExtensions('playwright.config', scriptExtensions),
   /**
    * Common configuration files for [pnpm](https://pnpm.io).
    */
@@ -98,6 +115,10 @@ export const markerFiles = {
     ]),
   ],
   /**
+   * Common configuration files for [Rollup](https://rollupjs.org).
+   */
+  rollup: withExtensions('rollup.config', ['js', 'cjs', 'mjs', 'ts']),
+  /**
    * Common configuration files for [rumdl](https://rumdl.dev).
    */
   rumdl: ['rumdl.toml', '.rumdl.toml'],
@@ -106,9 +127,32 @@ export const markerFiles = {
    */
   sst: ['sst.config.ts'],
   /**
+   * Common configuration files for [Storybook](https://storybook.js.org).
+   */
+  storybook: withExtensions('.storybook/main', [...scriptExtensions, 'jsx', 'tsx']),
+  /**
+   * Common configuration files for [Stylelint](https://stylelint.io).
+   */
+  stylelint: [
+    ...withExtensions('stylelint.config', stylelintExtensions),
+    '.stylelintrc',
+    ...withExtensions('.stylelintrc', ['json', 'yaml', 'yml', ...stylelintExtensions]),
+    '.config/stylelintrc',
+    ...withExtensions('.config/stylelintrc', [
+      'json',
+      'yaml',
+      'yml',
+      ...stylelintExtensions,
+    ]),
+  ],
+  /**
    * Common configuration files for [swc](https://swc.rs).
    */
   swc: ['.swcrc'],
+  /**
+   * Common configuration files for [tsdown](https://tsdown.dev).
+   */
+  tsdown: withExtensions('tsdown.config', [...scriptExtensions, 'json']),
   /**
    * Common configuration files for [Vite](https://vite.dev).
    */
@@ -129,20 +173,29 @@ export const markerFiles = {
 } as const
 
 export const {
+  biome,
+  bun,
+  commitlint,
   cspell,
   cypress,
   dprint,
   eslint,
   jest,
   markdownlint,
+  npm,
   nx,
   oxfmt,
   oxlint,
+  playwright,
   pnpm,
   prettier,
+  rollup,
   rumdl,
   sst,
+  storybook,
+  stylelint,
   swc,
+  tsdown,
   vite,
   vitest,
   yarn,
