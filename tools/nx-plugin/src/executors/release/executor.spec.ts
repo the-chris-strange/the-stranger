@@ -39,6 +39,7 @@ const uploads: { otp?: string; project: string }[] = []
 let root: string
 let fail: string | undefined
 let ciPassed: boolean
+let packedRange: string
 
 describe('release executor', () => {
   beforeEach(() => {
@@ -58,6 +59,7 @@ describe('release executor', () => {
     uploads.length = 0
     fail = undefined
     ciPassed = true
+    packedRange = '0.0.1'
     createClient.mockResolvedValue({ secrets: { resolve } })
     resolve.mockResolvedValue('012345')
 
@@ -82,7 +84,7 @@ describe('release executor', () => {
             ? manifests.ordered
             : {
                 ...manifests.chaotic,
-                dependencies: { '@the-stranger/ordered': '0.0.1' },
+                dependencies: { '@the-stranger/ordered': packedRange },
               },
         )
       }
@@ -184,6 +186,23 @@ describe('release executor', () => {
     expect(logger.error).toHaveBeenCalledWith(
       `Required workspace version ${ordered} is unavailable for ${chaotic}.`,
     )
+  })
+
+  it.each([
+    ['^0.0.1', true],
+    ['0.0.1', false],
+  ])('checks a caret workspace range packed as %s', async (range, success) => {
+    packedRange = range
+    writeFileSync(
+      join(root, 'packages/chaotic/package.json'),
+      JSON.stringify({
+        ...manifests.chaotic,
+        dependencies: { '@the-stranger/ordered': 'workspace:^' },
+      }),
+    )
+
+    await expect(run(selection)).resolves.toStrictEqual({ success })
+    expect(uploads).toHaveLength(success ? 2 : 0)
   })
 
   it('publishes in hosted OIDC mode without resolving an OTP', async () => {
