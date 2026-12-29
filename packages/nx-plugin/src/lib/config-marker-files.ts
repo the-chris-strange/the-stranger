@@ -48,6 +48,19 @@ export const markerFiles = {
    */
   nx: ['nx.json', 'project.json', '.nxignore'],
   /**
+   * Common configuration files for [Oxfmt](https://oxc.rs/docs/guide/usage/formatter).
+   */
+  oxfmt: ['.oxfmtrc.json', '.oxfmtrc.jsonc', 'oxfmt.config.ts', 'oxfmt.config.mts'],
+  /**
+   * Common configuration files for [Oxlint](https://oxc.rs/docs/guide/usage/linter).
+   */
+  oxlint: [
+    '.oxlintrc.json',
+    '.oxlintrc.jsonc',
+    'oxlint.config.ts',
+    'oxlint.config.mts',
+  ],
+  /**
    * Common configuration files for [pnpm](https://pnpm.io).
    */
   pnpm: ['pnpm-lock.yaml', 'pnpm-workspace.yaml'],
@@ -94,6 +107,8 @@ export const {
   jest,
   markdownlint,
   nx,
+  oxfmt,
+  oxlint,
   pnpm,
   prettier,
   rumdl,
