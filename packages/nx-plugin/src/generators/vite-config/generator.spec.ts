@@ -2,13 +2,17 @@ import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Tree } from '@nx/devkit'
 
+import type { addDependencies } from './dependencies'
 import type { ViteConfigSchema } from './schema'
 
 import { createTestTree } from '../../test/utils/create-test-tree'
 import { viteConfigGenerator } from './generator'
 
 vi.mock(import('./tsconfig.ts'))
-vi.mock(import('./dependencies.ts'))
+vi.mock(import('./dependencies.ts'), async importOriginal => ({
+  ...(await importOriginal()),
+  addDependencies: vi.fn<typeof addDependencies>(),
+}))
 
 describe('vite config generator', () => {
   let tree: Tree
@@ -38,7 +42,7 @@ describe('vite config generator', () => {
     options.swc = false
     await viteConfigGenerator(tree, options)
     expect(tree.read('packages/test/vite.config.mts', 'utf8')).toContain(
-      "import react from 'vite-plugin-react'",
+      "import react from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n",
     )
   })
 
@@ -47,7 +51,7 @@ describe('vite config generator', () => {
     options.swc = true
     await viteConfigGenerator(tree, options)
     expect(tree.read('packages/test/vite.config.mts', 'utf8')).toContain(
-      "import react from 'vite-plugin-react-swc'",
+      "import react from '@vitejs/plugin-react-swc'",
     )
   })
 

@@ -10,6 +10,8 @@ import type { PackageJson } from 'type-fest'
  */
 const DEFAULT_VERSIONS: Partial<Record<string, string>> = {
   '@jest/globals': '^30.0.0',
+  '@vitejs/plugin-react': '^6.0.0',
+  '@vitejs/plugin-react-swc': '^4.3.0',
   '@vitest/coverage-v8': '^5.0.0',
   'eslint': '^10.0.0',
   'jest': '^30.0.0',

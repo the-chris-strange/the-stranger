@@ -43,4 +43,39 @@ describe('library generator in a workspace without tool dependencies', () => {
       expect.arrayContaining([...expected]),
     )
   })
+
+  it.each([
+    [false, '@vitejs/plugin-react'],
+    [true, '@vitejs/plugin-react-swc'],
+  ])('configures the Vite React plugin when `swc` is %s', async (swc, plugin) => {
+    await libraryGenerator(tree, {
+      bundler: 'vite',
+      name: 'sample',
+      react: true,
+      skipFormat: true,
+      swc,
+    })
+
+    const { devDependencies, name } = readJson<PackageJson>(
+      tree,
+      'packages/sample/package.json',
+    )
+    expect(name).toBe('@proj/sample')
+    expect(
+      Object.keys(devDependencies ?? {}).filter(e => e.startsWith('@vitejs/')),
+    ).toStrictEqual([plugin])
+    expect(tree.read('packages/sample/vite.config.mts', 'utf8')).toContain(
+      `import react from '${plugin}'`,
+    )
+  })
+
+  it('creates a manifest for a library without a bundler', async () => {
+    await libraryGenerator(tree, { bundler: 'none', name: 'sample', skipFormat: true })
+
+    expect(readJson<PackageJson>(tree, 'packages/sample/package.json')).toMatchObject({
+      name: '@proj/sample',
+      private: true,
+      type: 'module',
+    })
+  })
 })

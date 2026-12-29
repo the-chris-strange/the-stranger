@@ -12,7 +12,7 @@ import type { ViteConfigSchema } from './schema'
 
 import { formatFiles } from '../../lib/format-files'
 import { owStrategy } from '../../lib/overwrite-strategy'
-import { addDependencies } from './dependencies'
+import { addDependencies, reactPlugin } from './dependencies'
 import { generateTsc } from './tsconfig'
 
 /**
@@ -35,7 +35,7 @@ export async function viteConfigGenerator(tree: Tree, options: ViteConfigSchema)
   const offset = offsetFromRoot(project.root)
   const paths = {
     buildOutput: joinPathFragments(offset, 'dist', project.root),
-    reactPlugin: options.swc ? 'vite-plugin-react-swc' : 'vite-plugin-react',
+    reactPlugin: reactPlugin(options.swc),
     viteCache: joinPathFragments(offset, 'node_modules/.vite', project.root),
   }
 

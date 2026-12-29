@@ -36,12 +36,12 @@ describe('vite-config generator package dependencies utility', () => {
         devDependencies: {
           '@nx/vite': version,
           '@nx/vitest': version,
+          '@vitejs/plugin-react': version,
+          '@vitejs/plugin-react-swc': version,
           '@vitest/coverage-v8': version,
           'nx': version,
           'vite': version,
           'vite-plugin-dts': version,
-          'vite-plugin-react': version,
-          'vite-plugin-react-swc': version,
           'vitest': version,
         },
         name: 'ws',
@@ -83,30 +83,30 @@ describe('vite-config generator package dependencies utility', () => {
     expect(spy).toHaveBeenCalledExactlyOnceWith(tree, [], expected, pkg)
   })
 
-  it("adds [ 'vite-plugin-react' ] when `react` is true", () => {
+  it("adds [ '@vitejs/plugin-react' ] when `react` is true", () => {
     options.react = true
     options.swc = false
     addDependencies(tree, options, pkg)
 
-    const expected = expect.arrayContaining(['vite-plugin-react'])
+    const expected = expect.arrayContaining(['@vitejs/plugin-react'])
     expect(spy).toHaveBeenCalledExactlyOnceWith(tree, [], expected, pkg)
   })
 
-  it("adds [ 'vite-plugin-react-swc' ] when `swc` and `react` are true", () => {
+  it("adds [ '@vitejs/plugin-react-swc' ] when `swc` and `react` are true", () => {
     options.react = true
     options.swc = true
     addDependencies(tree, options, pkg)
 
-    const expected = expect.arrayContaining(['vite-plugin-react-swc'])
+    const expected = expect.arrayContaining(['@vitejs/plugin-react-swc'])
     expect(spy).toHaveBeenCalledExactlyOnceWith(tree, [], expected, pkg)
   })
 
-  it("doesn't add [ 'vite-plugin-react-swc' ] when `react` is false", () => {
+  it("doesn't add [ '@vitejs/plugin-react-swc' ] when `react` is false", () => {
     options.react = false
     options.swc = true
     addDependencies(tree, options, pkg)
 
-    const expected = expect.not.arrayContaining(['vite-plugin-react-swc'])
+    const expected = expect.not.arrayContaining(['@vitejs/plugin-react-swc'])
     expect(spy).toHaveBeenCalledExactlyOnceWith(tree, [], expected, pkg)
   })
 })

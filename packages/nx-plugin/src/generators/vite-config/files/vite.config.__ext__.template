@@ -3,7 +3,9 @@ import { join } from 'node:path'
 import { nxCopyAssetsPlugin } from '@nx/vite/plugins/nx-copy-assets.plugin'
 import dts from 'vite-plugin-dts'
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin'
-<%_ if (react) { _%> import react from '<%= paths.reactPlugin %>' <%_ } _%>
+<%_ if (react) { _%>
+import react from '<%= paths.reactPlugin %>'
+<%_ } _%>
 import { defineConfig } from 'vite'
 
 export default defineConfig(() => ({
