@@ -48,6 +48,14 @@
         "cwd": "{projectRoot}"
       },
       "command": "tsc --build --emitDeclarationOnly"
+    },
+    "vitest:test": {
+      "inputs": [
+        "...",
+        {
+          "externalDependencies": ["@commitlint/cli", "cspell", "eslint", "jest", "nx", "prettier", "vite", "vitest"]
+        }
+      ]
     }
   }
 }
