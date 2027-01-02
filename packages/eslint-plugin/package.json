@@ -35,12 +35,12 @@
   },
   "devDependencies": {
     "@types/node": "^24.13.5",
-    "@vitest/coverage-v8": "5.0.5",
-    "eslint": "^10.14.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "^10.17.0",
     "eslint-plugin-eslint-plugin": "^7.6.2",
-    "jsonc-eslint-parser": "^3.3.0",
+    "jsonc-eslint-parser": "^3.3.2",
     "typescript": "6.0.3",
-    "vitest": "5.0.5"
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "@nx/eslint-plugin": ">=23 <25",
